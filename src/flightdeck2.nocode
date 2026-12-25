@@ -1,0 +1,2 @@
+# Zonas que no son codigo aunque el trazado pudiera llegar
+0x0000 0x4000   # pagina 0 del cartucho: jp 4010 en 0x0038, rotulos, dibujos, mapas y grabaciones; las llamadas a 0x00xx son a la BIOS

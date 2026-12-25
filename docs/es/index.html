@@ -1,0 +1,99 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight Deck II - desensamblado comentado</title>
+<style>
+:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
+  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;
+  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}
+:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;
+  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;
+  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;
+  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.w{max-width:1120px;margin:0 auto}
+.n{max-width:68ch}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+a{color:var(--cyan)}
+img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  padding:4rem 0 2rem;text-align:center}
+header.top img{width:min(100%,642px)}
+.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
+.claim b{color:var(--tinta);font-weight:400}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}
+.ficha b{color:var(--rojo);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}
+nav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  margin-bottom:1rem}
+section{margin-top:4.5rem;scroll-margin-top:1rem}
+section>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}
+.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cifra{background:var(--panel);padding:1.1rem}
+.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}
+.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}
+.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}
+.hall p{margin:0 0 1rem}
+pre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;
+  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}
+.par{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}
+.par figure{margin:0}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;
+  overflow-x:auto}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}
+th{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;color:var(--oro)}
+.nivel{margin-top:2rem}
+.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.nivel em{color:var(--cyan);font-style:normal}
+.sep{color:var(--suave);margin:0 .6rem}
+.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}
+.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;
+  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}
+.dir{font-variant-numeric:tabular-nums;color:var(--verde)}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+  color:var(--suave);font-size:12px}
+
+/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un
+   100% mal leido hace mas dano que no ponerlo. */
+.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;
+  padding:1rem 1.2rem;max-width:900px;border-radius:4px}
+.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin:1.5rem 0}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid var(--linea);border-radius:3px}
+.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
+td audio{min-width:270px}
+audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
+</style>
+<header class="top">
+  <img src="data:image/png;base64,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" alt="Flight Deck II">
+  <p class="claim">Un portaaviones, diez aviones y doce horas para encontrar una base escondida y bombardearla. Aqu&iacute; est&aacute;n <b>las ocho islas enteras</b>, los n&uacute;meros del despegue y del aterrizaje, la partida ganada y las cinco maneras de perder. Y su secreto: <b>para el juego y aprieta K, L, M y N a la vez</b>, y los cazas enemigos ya no te derriban.</p>
+  <p class="ficha">The Bytebusters y Aackosoft - <b>(c) 1986</b> - escrito por <b>Ben Kokx</b> - versi&oacute;n japonesa de <b>Pony Canyon</b> - <b>64 KB</b> - Volcado <b>3eee7c72...</b></p>
+</header>
+<p class="ficha" style="border:1px solid var(--oro);padding:.8em 1em;margin:1.5em 0">
+<b>Aqu&iacute; no hay capturas de otro emulador.</b> Cada imagen sale de <b>los datos de la ROM</b> o de <b>ejecutarla</b> en un emulador nuestro. Donde hay otra cosa, est&aacute; dicho.</p>
+<nav><a href="EL-JUEGO.html">El juego</a><a href="LA-CUBIERTA.html">La cubierta y el mar</a><a href="EL-VUELO.html">El vuelo</a><a href="LAS-ISLAS.html">Las islas</a><a href="GANAR-Y-PERDER.html">Ganar y perder</a><a href="LOS-DIBUJOS.html">Los dibujos</a><a href="EL-SONIDO.html">El sonido</a><a href="LOS-TEXTOS.html">Los textos</a><span style="opacity:.35">|</span><a href="SECRETOS-Y-FALLOS.html">Secretos y fallos</a><a href="OTRAS-VERSIONES.html">Otras versiones</a><span style="opacity:.35">|</span><a href="POR-DENTRO.html">Por dentro</a><a href="../" style="margin-left:auto;color:var(--oro)">In English</a></nav>
+<section id="numbers">
+  <h2>El cartucho en cifras</h2>
+  <div class="cifras"><div class="cifra"><b>100 %</b><span>del binario explicado</span></div><div class="cifra"><b>944</b><span>rutinas y etiquetas</span></div><div class="cifra"><b>51,0 %</b><span>del listado comentado</span></div><div class="cifra"><b>18.404</b><span>bytes de código</span></div><div class="cifra"><b>47.132</b><span>bytes de datos</span></div><div class="cifra"><b>0</b><span>bytes sin identificar</span></div></div>
+</section>
+<section id="pages"><h2>Lo que hay dentro</h2><div class="hall"><h3>El juego</h3><ul><li><a href="EL-JUEGO.html">El juego</a>: la misi&oacute;n, los controles y la flota.</li><li><a href="LA-CUBIERTA.html">La cubierta y el mar</a>: el cami&oacute;n, los ascensores, el barco y los misiles.</li><li><a href="EL-VUELO.html">El vuelo</a>: despegar, aterrizar y todo lo que puede salir mal.</li><li><a href="LAS-ISLAS.html">Las islas</a>: las ocho, el enemigo y el blanco.</li><li><a href="GANAR-Y-PERDER.html">Ganar y perder</a>: la partida entera y las cinco derrotas.</li><li><a href="LOS-DIBUJOS.html">Los dibujos</a>: los aviones, las explosiones y los r&oacute;tulos.</li><li><a href="EL-SONIDO.html">El sonido</a>: once voces digitalizadas, una m&uacute;sica y nueve ruidos.</li><li><a href="LOS-TEXTOS.html">Los textos</a>: los 26, con el r&oacute;tulo escondido.</li></ul></div><div class="hall"><h3>Curiosidades</h3><ul><li><a href="SECRETOS-Y-FALLOS.html">Secretos y fallos</a>: la trampa de la pausa, el r&oacute;tulo escondido y los fallos.</li><li><a href="OTRAS-VERSIONES.html">Otras versiones</a>: la cinta europea y los otros volcados.</li></ul></div><div class="hall"><h3>Por dentro</h3><ul><li><a href="POR-DENTRO.html">Por dentro</a>: rehacer la ROM, las cifras y la memoria.</li></ul></div></section>
+<footer><p>Esto es trabajo de documentación y preservación: el código y los gráficos siguen siendo de sus autores y de The Bytebusters, y la imagen del cartucho no se distribuye.</p></footer>

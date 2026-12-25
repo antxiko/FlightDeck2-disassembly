@@ -1,0 +1,5424 @@
+# Notas de Flight Deck II (Pony Canyon, 1986). L nombre, C comentario, B cabecera, D datos, F anchura
+B 0x4010 ===== LA INTERRUPCION CON LA PAGINA 0 DEL CARTUCHO =====
+B 0x4010 En 0x0038 del cartucho hay un jp a esta direccion: solo sirve si salta una interrupcion mientras la pagina 0 es el cartucho y no la BIOS.
+B 0x4013 ===== ARRANQUE =====
+B 0x404E La pagina 3 es la RAM, y el cartucho tambien tiene datos ahi: se leen byte a byte y se escriben en la RAM en la misma direccion.
+B 0x40FA ===== LA PARTIDA: LA CUBIERTA (F1) =====
+B 0x4195 ===== LA ANTENA DEL RADAR =====
+B 0x4236 ===== DE UNA PANTALLA A OTRA =====
+B 0x4261 ===== DANIOS, AVIONES Y FINALES =====
+B 0x437F ===== LA TRAMPA =====
+B 0x437F Con el juego parado (P), la fila 4 del teclado tiene que dar F0 -apretadas K, L, M y N, y sueltas O, P, Q y R- y las otras ocho filas FF.
+B 0x43DB ===== PREPARAR UNA PARTIDA =====
+B 0x44B5 El mapa vive en la pagina 0 del cartucho, donde ahora esta la BIOS: se cambia de ranura, se copia a la RAM y se vuelve a cambiar.
+B 0x4546 ===== LAS MANERAS DE PERDER =====
+B 0x476C ===== GOBERNAR EL BARCO =====
+B 0x4828 ===== EL VIENTO =====
+B 0x49D5 ===== EL BARCO AVANZA =====
+B 0x4A6E Los aviones que dan vueltas esperando para aterrizar (bit 1) van con el barco.
+B 0x4B45 ===== EL RELOJ =====
+B 0x4BAF ===== EL CAMION =====
+B 0x4BAF Antes de moverlo se le recortan los limites: 0xDE8D y 0xDEA1 dicen, segun la columna, hasta donde se puede subir y bajar, y las dos tablas siguientes hacen lo mismo con las filas. Asi no se cae de la cubierta.
+B 0x4CEB ===== EL TRABAJO DE CUBIERTA: SUBIR, DEJAR, RECOGER, BAJAR Y LANZAR =====
+B 0x50DC ===== CIFRAS DEL TABLERO =====
+B 0x5115 ===== EL TIEMPO QUE HACE =====
+B 0x5154 ===== EL MAPA AL AZAR =====
+B 0x51DA Codigo que no se ejecuta: pintaba los caracteres 0x30 a 0x33 de dos en dos en la fila 19, columna 15, en rojo oscuro sobre verde. No llega nadie: justo delante, 0x51D9 es un ret, y es lo que llaman los demas.
+B 0x51F9 ===== CHOQUES EN CUBIERTA =====
+B 0x52EB ===== EXPLOSIONES =====
+B 0x5455 ===== SPRITES QUE PARPADEAN EN LAS CARTAS =====
+B 0x5455 En la carta y en las islas, el cursor y el blanco los pinta la interrupcion: un cuadro si y otro no.
+B 0x5509 ===== LOS AVIONES QUE VUELAN =====
+B 0x5509 Cada avion son una columna de diez tablas, de diez en diez bytes desde 0xDCBA: con IX = 0xDCC4 + n, IX-0A avisado del borde, IX+00 estado, +0A taller, +14 rumbo, +1E y +28 combustible, +32 y +3C la X, +46 y +50 la Y, +5A cuenta, +64 si esta cerca del barco, +78 acelerador.
+B 0x591A ===== PUNTOS Y LETRAS =====
+B 0x59E1 ===== TECLADO Y MANDO =====
+B 0x5A16 Los bits: 0, izquierda; 1, derecha; 2, arriba; 3, abajo.
+B 0x5B05 ===== RECTAS =====
+B 0x5BA0 Codigo que no se ejecuta: escribiria un texto acabado en $ desde (D, E). Hace lo mismo que 0x710B.
+B 0x5BEF Codigo que no se ejecuta: llenaria de A la tabla de nombres, o los 14 KB en SCREEN 2.
+B 0x5C32 ===== LAS VOCES =====
+B 0x5C32 Las once grabaciones son de un bit: cada byte dice cuanto dura el altavoz arriba o abajo antes de cambiar, y un 0 alarga el tramo sin cambiar. Suenan en el volumen del canal A (15 o 0), con el ordenador parado.
+B 0x5CC8 ===== RANURAS =====
+B 0x5D49 Codigo que no se ejecuta: el final de 0x5D59, repetido.
+B 0x5DB0 ===== LA CARTA DE NAVEGACION (F2) =====
+B 0x5E59 ===== UN SPRITE LLEVADO CON LA PALANCA =====
+B 0x5F91 ===== DIBUJAR LA CARTA =====
+B 0x6087 ===== DAR RUMBO A UN AVION =====
+B 0x616F En cada cuadrante hay cuatro rumbos de 22,5 grados: se compara el doble del lado menor con el mayor.
+B 0x630B ===== COMBUSTIBLE =====
+B 0x637D ===== EL MAPA DE LAS ISLAS (F3) =====
+B 0x64C2 ===== FOTOGRAFIAR =====
+B 0x6523 ===== COGER UN AVION EN LAS ISLAS =====
+B 0x663B ===== DISPARAR, FOTOGRAFIAR Y BOMBARDEAR =====
+B 0x6858 ===== EL AVION ENEMIGO =====
+B 0x6BEF ===== EL BLANCO =====
+B 0x6C63 ===== EL FINAL BUENO =====
+B 0x6E21 ===== EL FINAL MALO =====
+B 0x6E76 ===== LA MEJOR MARCA =====
+B 0x6F61 ===== LA PRESENTACION =====
+B 0x7175 ===== EL DESPEGUE =====
+B 0x7175 El avion se ve por detras y hay que llevar dos cosas: la palanca a izquierda y derecha contra el viento de costado, y hacia abajo para levantar el morro al ritmo de la carrera. 0xE86D es la desviacion (0x64 es el centro), 0xE86E el morro y 0xE86F lo que lleva de carrera.
+B 0x78A1 ===== EL ATERRIZAJE =====
+B 0x78A1 La pantalla se ve desde la popa: luces que dicen si se va alto o bajo y a un lado o a otro. 0xE9C4 es lo recorrido (0 a 255), 0xE9C6 la altura -mas numero, mas abajo-, 0xE9C5 lo que se aparta de la linea y 0xE9C7 lo deprisa que sube o baja.
+B 0x7BA0 ===== HA ATERRIZADO =====
+B 0x7CAA ===== NO HA ATERRIZADO =====
+B 0x7EDE ===== LA VRAM =====
+B 0x7EDE Copias de las rutinas de la BIOS (SETRD, SETWRT, FILVRM, WRTVRM, RDVRM, CHGCLR, WRTVDP, LDIRMV, LDIRVM, CALPAT y CALATR), para no depender de que la pagina 0 sea la BIOS. Los puertos salen de 0x0006 y 0x0007.
+B 0x7EDE Resto: un `call` a 0xEBC2, que cerraria las interrupciones mientras durase la rutina de quien llama. Hay otro delante de 0x7EF6. Todos entran tres bytes mas alla.
+B 0x7F59 Codigo que no se ejecuta: las dos rutinas anteriores otra vez, sin di ni ei.
+B 0x7FE1 Codigo que no se ejecuta: jp a RDVDP de la BIOS.
+B 0x80A3 Codigo que no se ejecuta: de una direccion de la tabla de patrones al numero de sprite.
+B 0x8112 ===== LOS MISILES CONTRA EL BARCO =====
+B 0x8112 Si el barco se acerca a las islas (0xDD6F) le disparan. Son tres como mucho; cada uno, tres bytes en 0xEBD8: por que lados le falta llegar, y a que distancia esta en X y en Y.
+B 0x841C ===== LAS OLAS =====
+B 0xDF4B ===== TRUCOS CON LA PILA =====
+B 0xDF4B Un `call DF4B` al principio de una rutina hace que todos los registros menos A vuelvan intactos. Saca la direccion de vuelta, guarda los registros y llama desde aqui al resto de la rutina; cuando esta acaba, los recupera y vuelve al que la llamo. El `call` de 0xDF57 se escribe sobre la marcha: esto corre en la RAM.
+B 0xEBC2 Codigo que no se ejecuta: el mismo truco para cerrar y abrir las interrupciones. Solo lo llaman 0x7EDE y 0x7EF3, a los que no llega nadie.
+B 0xECCE ===== LA MUSICA =====
+B 0xECCE El motor trabaja desde la interrupcion con tres canales, nueve instrumentos en la bateria de 0xF076 y una tabla de frases en 0xC834. Cada paso son tres notas, una por canal; 80 quiere decir seguir igual.
+B 0xEDBC El FF de este `ld a,` es el volumen general: 0 calla la musica.
+L 0x4010 rst38 El destino de 0x0038
+L 0x4013 init INIT: la BIOS salta aqui
+L 0x4086 pregunta_mando Espera el 1 o el 2
+L 0x40FA partida_nueva 
+L 0x4109 cubierta Se vuelve aqui desde las otras dos pantallas con F1
+L 0x4110 bucle_cubierta Una vuelta de la pantalla de la cubierta
+L 0x416B fila6 Fila 6 del teclado: F1, F2 y F3
+L 0x4171 mira_f1 Z si F1 esta apretada
+L 0x4177 mira_f2 Z si F2 esta apretada
+L 0x417D mira_f3 Z si F3 esta apretada
+L 0x4183 mira_stop STOP abandona la partida
+L 0x4195 enciende_radar Los ocho dibujos de la antena de la torre, y a girar
+L 0x41AF apaga_radar La quita y repone los sprites de siempre
+L 0x41CB gira_radar Desde la interrupcion: el dibujo que toca
+L 0x4206 pinta_radar Fuera de la interrupcion: el sprite 31, si ha cambiado
+L 0x4217 guarda_sprites Los diez sprites de los aviones, de la VRAM a 0xDD8A
+L 0x4223 repone_sprites Al reves: de 0xDD8A a la VRAM
+L 0x4236 a_la_carta F2
+L 0x424C a_las_islas F3
+L 0x4261 pinta_danio La barra DAMAGE; con 32 puntos el barco se hunde
+L 0x42AD lineas_de_barra Las A lineas de abajo de un caracter, llenas
+L 0x42DB pausa Tecla P
+L 0x4346 rato_de_pausa Media vuelta del parpadeo. C si aprietan P
+L 0x436D sitio_de_pausa C, color, y DE, sitio, segun la pantalla
+L 0x437F trampa K + L + M + N en la pausa: el enemigo ya no derriba aviones
+L 0x43A4 cuenta_aviones La casilla PLANES: cuantos quedan
+L 0x43C9 mira_hora_limite 1 y 2 en las horas: doce horas justas
+L 0x43DB prepara todas las variables
+L 0x453E borra BC + 1 bytes a 0 desde HL
+L 0x4546 mira_final quedan aviones, bombarderos y bombas?
+L 0x4561 final_malo HL, el letrero
+L 0x4628 nada_en_marcha Ni remolque, ni ascensor, ni aviones aparcados
+L 0x463F pon_camion El camion, en su sitio y con sus limites
+L 0x4668 pinta_cubierta La pantalla del portaaviones, entera
+L 0x46FC pinta_cola Los aviones que hay abajo, en orden de subida
+L 0x475C corre_cola El primero ha subido: los demas avanzan un sitio
+L 0x476C gobierna A y S giran, W y Z aceleran y frenan (los cursores, si se juega con mando)
+L 0x478C a_babor 
+L 0x47C2 a_estribor 
+L 0x47F7 acelera 
+L 0x4813 frena 
+L 0x4828 cambia_fuerza Cuanto mas tarde es, mas a menudo cambia
+L 0x4863 descompone El viento respecto al barco: de costado (0xDE3F) y de frente (0xDE42)
+L 0x4913 gira_viento la direccion del viento
+L 0x491A gira_viento_ya la direccion, sin mirar la cuenta
+L 0x494A aguja_costado La aguja de X-WIND
+L 0x496A aguja_rumbo la aguja SHIP ANG
+L 0x4987 mueve_aguja Borra la linea BC-HL y pinta la del angulo D alrededor de la X A
+L 0x49D5 avanza el barco avanza
+L 0x4A6E mueve_a_los_que_esperan 
+L 0x4AA0 mira_zona Demasiado cerca de las islas?
+L 0x4B1A pinta_rumbo El barquito del centro del cuadro verde, en 16 rumbos
+L 0x4B45 interrupcion_reloj Gancho H.KEYI: cada dos cuadros, un segundo del juego
+L 0x4B6A pinta_reloj HH:MM:SS, si ha cambiado el segundo
+L 0x4BAF conduce El camion: se mueve, gira y arrastra el avion
+L 0x4C40 gira_camion Un octavo de vuelta, con lo que lleve detras
+L 0x4CAA motor_suena el motor del camion, en marcha
+L 0x4CBE motor_calla el motor del camion, callado
+L 0x4CCC calla Todos los registros a 0 y los tres canales cerrados
+L 0x4CEB faena Con el boton, segun donde este el camion
+L 0x4DC3 recoge El camion vacio: hay un avion aparcado debajo?
+L 0x4DEE en_que_plaza B = 3, 2 o 1 si (D, E) cae en una plaza; FF si no
+L 0x4E08 donde_el_avion La casilla del avion que va a remolque
+L 0x4E19 suelta Con un avion a remolque
+L 0x4E8A al_ascensor Bajarlo por el ascensor de la derecha
+L 0x4F2C a_la_catapulta Lanzarlo
+L 0x4FFF espera Unas 1.500 vueltas, sin parar el reloj
+L 0x5012 sube_ascensor Hay un avion en el ascensor de la izquierda
+L 0x5024 limpia_centro El cuadro verde vacio, con el barco y todo lo que vuela
+L 0x5084 crece Cuatro dibujos, del pequenio al grande
+L 0x509B mengua Los mismos, al reves
+L 0x50B4 rato_de_ascensor lo que dura un dibujo
+L 0x50C7 en_el_ascensor Z si el camion esta en el de la izquierda
+L 0x50DC pinta_velocidad SHIP VEL
+L 0x50E9 pinta_viento WIND VEL
+L 0x50F3 pinta_de_frente VEL
+L 0x50FD dos_cifras A, en decimal, en (D, E) y la de su izquierda
+L 0x5115 mira_tiempo Cambia con la hora
+L 0x511D pinta_tiempo WEATHER: tres dibujos por hora, en 0xDB4E
+L 0x5154 prepara_mapa Cuenta las casillas de tierra del mapa y dibuja la carta en pequenio
+L 0x51D9 nada Un ret. Detras queda la rutina que habia aqui
+L 0x51DA muerta_letrero 
+L 0x51F9 choques los choques
+L 0x5219 camion_contra_plaza esa plaza
+L 0x526F remolque_contra_plaza esa plaza, con el avion a remolque
+L 0x52B1 quita_de_cubierta El sprite A, y su plaza
+L 0x52EB explota El sprite C revienta. Si es de cubierta (2 a 8), 2 puntos de danio
+L 0x531E explotan_dos Los sprites C y B a la vez: 3 puntos de danio
+L 0x5385 explota_en_cubierta Igual, para el despegue que acaba mal: 3 puntos
+L 0x53C5 la_otra Cambia de una explosion a la otra
+L 0x53E2 empieza_explosion El sprite A
+L 0x540C dibujo_siguiente el dibujo que sigue
+L 0x541E acaba_explosion Repone los patrones E0 a FF
+L 0x543A ruido_explosion el ruido
+L 0x5441 rato_explosion lo que dura un dibujo de la explosion
+L 0x5455 pon_parpadeo Cambia el gancho H.KEYI, y guarda el que habia
+L 0x547D quita_parpadeo Lo repone, y deja los dos sprites escritos
+L 0x54AE interrupcion_parpadeo Un cuadro los esconde y al otro los pone
+L 0x54EF a_vram_a_pelo Escribe A en HL sin tocar las interrupciones
+L 0x5509 vuelan Mueve los diez y los pinta en la pantalla que toque
+L 0x551D un_avion 
+L 0x5586 taller Un avion que esta abajo, en reparacion
+L 0x55AC sigue_al_camion El avion a remolque se queda pegado
+L 0x55FE vuela El de HL esta en el aire
+L 0x5665 da_un_paso 
+L 0x56A8 mira_bordes Los que se salen del mar no vuelven
+L 0x56E5 se_pierde Se ha salido: perdido
+L 0x56EC avisa_borde Una sola vez por salida
+L 0x5713 mira_cerca Ha llegado al barco?
+L 0x5746 a_menos_de_10 
+L 0x574A a_menos_de_8 C si el avion IX esta cerca del barco en X y en Y
+L 0x577C pinta_avion Cada pantalla tiene su escala
+L 0x57DE en_la_carta Un pixel por cada 256
+L 0x57F9 en_el_radar En la cubierta, el cuadro verde, con el barco en el centro
+L 0x58E4 no_se_ve Su sprite, fuera
+L 0x58FB cambia_de_signo HL = -HL
+L 0x591A punto Un punto en X = D, Y = E: C = 0 lo pone, 1 lo quita, 2 lo invierte y 3 lo mira
+L 0x593A quita_punto 
+L 0x5949 invierte_punto 
+L 0x5954 sitio_del_punto HL, el byte de la VRAM, y C, el bit
+L 0x5972 letra El caracter A de la fuente HL, en la columna E y la fila D, de color C
+L 0x59B4 letra_en_screen1 Fila x 32 + columna
+L 0x59C9 colores A tinta, B fondo, C borde
+L 0x59E1 mira_boton_principal El boton con el que se empieza decide que mando manda (0xDF40)
+L 0x5A16 direccion A <> 0: la palanca del jugador, en bits; A = 0: las teclas del barco
+L 0x5A2D teclas_del_barco 
+L 0x5A82 boton A <> 0: el boton del jugador; A = 0: el segundo, M o N en el teclado y la barra si se juega con mando
+L 0x5AB3 marcador Lleva las decenas y pinta las ocho cifras de 0xDB97
+L 0x5AE6 casilla_de_sprite D y E, fila y columna del sprite B, en casillas de 8
+L 0x5B05 recta De (B, C) a (H, L), con el modo E de 0x591A
+L 0x5B93 cuanto_y_hacia_donde A = |H - L|; B = -1, 0 o 1
+L 0x5BA0 muerta_letras 
+L 0x5BB3 se_tocan A = 0 si los sprites B y C estan a menos de E en Y y de D en X
+L 0x5BEF muerta_rellena 
+L 0x5C10 apaga_pantalla sin imagen mientras se dibuja
+L 0x5C21 enciende_pantalla ya se puede ver
+L 0x5C32 voz Dice la grabacion A
+L 0x5CA1 guarda_psg Los 14 registros, a 0xDF9C
+L 0x5CB4 repone_psg los registros del PSG, como estaban
+L 0x5CC7 nada2 Un ret al que llaman dos sitios
+L 0x5CC8 rst38_cartucho Una interrupcion con el cartucho en la pagina 0: pone la BIOS, la atiende y vuelve
+L 0x5CE6 pon_bios La pagina 0, otra vez la BIOS
+L 0x5CF8 pon_cartucho La pagina 0, el cartucho
+L 0x5D09 pon_ranura Lo que hace ENASLT, sin la BIOS: ranura A en la pagina de H. Vuelve con las interrupciones cerradas
+L 0x5D49 muerta_ranura 
+L 0x5D59 lee_de_ranura A = el byte HL de la ranura A, este en la pagina que este. No usa la pila mientras cambia la pagina 3
+L 0x5DB0 carta 
+L 0x5DC8 bucle_carta 
+L 0x5E59 prepara_cursor BC y DE, limites en X e Y; HL, sitio; IX, pasos y color; IYL, sprite, y el bit 7 de IYH, quieto o animado
+L 0x5ED8 mueve_cursor A, los bits de la palanca
+L 0x5F1D cursor_izquierda a la izquierda
+L 0x5F36 cursor_derecha a la derecha
+L 0x5F4F cursor_arriba arriba
+L 0x5F6A cursor_abajo abajo
+L 0x5F85 y_del_cursor Mientras parpadea, la buena es la de la RAM: la VRAM puede tener D2
+L 0x5F91 pinta_carta dibuja la carta
+L 0x5FCE caracteres_carta Los de las dos cartas
+L 0x602B pinta_barco_carta el barco, en la carta
+L 0x605A pinta_islas_carta Los 16 caracteres 0xD0 a 0xDF, en 4 x 4
+L 0x6087 da_rumbo Se aprieta encima del avion, se arrastra y se suelta: el angulo es su nuevo rumbo
+L 0x6124 rumbo_nuevo El segundo apreton: hacia donde esta el cursor
+L 0x6258 cerca_del_cursor A = distancia mayor entre los sprites B y C, mas 1, si es menor que D y E; 0 si no
+L 0x62A9 flechas Los 16 dibujos de 8 x 8 para los rumbos, en los patrones de los aviones
+L 0x62C7 enemigo_en_carta el enemigo
+L 0x630B pinta_combustible Una barra de dos caracteres de alto por avion
+L 0x6371 caracter_de_barra De 0 a 127, a los caracteres B0 a B7
+L 0x637D islas 
+L 0x6380 bucle_islas 
+L 0x63D6 pinta_islas dibuja el mapa de las islas
+L 0x645E tierra_desconocida Un cuadro liso, el 0x91: hay que ir a verla
+L 0x6462 casilla_vista El caracter 0x28 + la casilla
+L 0x64C2 foto Los exploradores: la casilla que tienen debajo
+L 0x6523 coge_avion El boton coge el avion que haya bajo el cursor; el segundo (M o N) lo suelta
+L 0x65A3 pilota El cursor, o el avion cogido
+L 0x662D gira_derecha Un paso de 256
+L 0x6634 gira_izquierda 
+L 0x663B dispara 
+L 0x667E bomba 
+L 0x66C0 caen_bombas Las dos que puede haber en el aire
+L 0x66E2 bomba_cae Una de las que caen
+L 0x66F2 bomba_fallada explota sin dar en el blanco
+L 0x6717 blanco_destruido HAS GANADO
+L 0x6720 cerca_del_blanco A = 0 si el sprite C esta a menos de D y E del blanco de 0xDEFF
+L 0x6757 misil Sale un disparo del avion cogido, con su rumbo
+L 0x67A0 mueve_misiles Los ocho
+L 0x67C5 un_misil ese
+L 0x67DF misil_fuera Se ha salido
+L 0x6858 enemigo Uno cada vez, solo sobre las islas
+L 0x6897 azar_124 De 0 a 124, de cuatro en cuatro
+L 0x68BC enemigo_vuela sigue su camino
+L 0x690E busca_presa Cada 56 vueltas elige a cual de los aviones va a por el
+L 0x6915 busca_presa_ya a por cual va
+L 0x69B7 sitios_de_los_aviones Diez grupos (Y, X, patron, color) en 0xE6E0
+L 0x6A2D entre_64 HL / 64
+L 0x6A38 da_la_alarma El enemigo ha disparado: las voces 6, 8 y 9, y solo una vez
+L 0x6A5C revienta_en_islas Solo se ve si se mira esa pantalla
+L 0x6A76 enemigo_gira Cada 32 vueltas, 22,5 grados hacia su presa
+L 0x6AAD dispara_el_enemigo el disparo del enemigo
+L 0x6AF5 vuela_su_disparo 
+L 0x6B45 pinta_enemigo Sprites 30 y 31
+L 0x6B61 le_ha_dado En las islas se comparan los sprites; fuera, las posiciones calculadas
+L 0x6B92 alcanza_a_alguien El disparo enemigo contra los diez aviones
+L 0x6BB1 derribado 
+L 0x6BEF mira_mapa_completo Aparece cuando no queda ni una casilla de tierra o de costa sin fotografiar
+L 0x6C10 pinta_blanco Sprite 1, en la casilla que se sorteo en 0x44D8
+L 0x6C33 gira_blanco Dos dibujos que se turnan
+L 0x6C4B esconde_sprites Los 32, fuera
+L 0x6C63 final_bueno 
+L 0x6CBC aviones_que_quedan 
+L 0x6CD0 horas_que_faltan 12 menos la hora
+L 0x6CE4 danio_que_falta (32 - danio) / 2
+L 0x6CF5 suma_bonus A unidades; H puntos en la cifra L del marcador, por cada una
+L 0x6D45 cuatro_cuadros cuatro cuadros
+L 0x6D4E fuegos Tres cohetes a la vez, 16 y pico en total
+L 0x6DA5 cohete Un paso
+L 0x6DD6 otro_cohete quiza sale otro
+L 0x6E21 final_malo_2 HL, el letrero
+L 0x6E76 mira_marca 
+L 0x6EC6 lee_letra 
+L 0x6F2D espera_letra Con el letrero NEW HIGH SCORE parpadeando
+L 0x6F61 presentacion 
+L 0x6F6B otra_vez La pantalla, limpia
+L 0x6F6E presentacion_sola 
+L 0x6F7D pon_musica La unica que tiene el juego
+L 0x6FA4 bucle_presentacion 
+L 0x7009 empieza 
+L 0x701D cuadro_rotulo el rotulo FLIGHT DECK
+L 0x702F cuadro_nueva_york 
+L 0x7038 cuadro_caza 
+L 0x7041 cuadro_explorador 
+L 0x704A cuadro_bombardero 
+L 0x7053 cuadro_marca 
+L 0x707D cuadro HL, el dibujo; BC, lo que dura
+L 0x7097 fondo_presentacion el fondo
+L 0x70B2 fondo_y_firma El mismo fondo de la partida
+L 0x70D6 copia_cuadro De DE a la VRAM en HL: 8 filas de 16 caracteres
+L 0x710B texto_en_marco HL, un texto acabado en $; (D, E), fila y columna; C, color
+L 0x7138 colorea_cuadro Todo el cuadro del color A
+L 0x714C pantalla_final la pantalla de la presentacion, con los puntos
+L 0x7159 limpia_todo La pantalla de la presentacion, sin nada en marcha
+L 0x7175 despegue HL, el sprite del avion en la catapulta
+L 0x71A7 bucle_despegue 
+L 0x71CE espera_corta un respiro
+L 0x71E2 pinta_vista El rotulo y la pista en perspectiva
+L 0x7207 abanico Cuatro rectas que se van abriendo
+L 0x7237 cuatro_rectas las pinta
+L 0x725A marco_cuadro Los bordes redondeados del cuadro del centro
+L 0x7298 cuadro_azul El cuadro vacio, azul oscuro
+L 0x729C cuadro_verde El cuadro vacio, verde: el radar
+L 0x72A0 cuadro_blanco Vacio y en blanco
+L 0x72F9 empieza_despegue 
+L 0x7328 carrera 
+L 0x7381 pon_psg Los 14 registros desde HL
+L 0x7390 sonido_catapulta el silbido de la catapulta
+L 0x73AB sube_tono Un paso
+L 0x73D0 pausa_de_tono la espera, sin parar el juego
+L 0x73E0 motor_a_tope 
+L 0x7408 motor_de_aterrizaje el motor
+L 0x742A ruido_frenada 
+L 0x7431 ruido_al_azar El registro 6, entre 16 y 31
+L 0x743E tono_arriba el motor, mas agudo
+L 0x7445 tono_abajo el motor, mas grave
+L 0x744C motor_se_va El ultimo rugido, con envolvente
+L 0x7482 gasta_tiempo HL vueltas; cada 320 mueve los aviones
+L 0x74B8 despega Lo ha conseguido
+L 0x74DE se_estrella Se estrella al despegar: el avion y 3 puntos de danio
+L 0x74F4 acaba_despegue 
+L 0x7521 pon_en_el_aire El avion IX, a un paso del barco y con su rumbo
+L 0x7571 resto_de_cifras Prepara la fila, el color y el numero para unas cifras que nadie pinta: acaba en un ret
+L 0x7589 palanca_despegue 
+L 0x75CF a_la_izquierda menos desviacion
+L 0x75D9 a_la_derecha Hasta 224
+L 0x75E4 morro_arriba el morro sube
+L 0x7602 morro_abajo el morro baja
+L 0x761C pinta_avion_de_atras el avion, en su sitio y con sus avisos
+L 0x7645 mira_desvio Los dos avisos, y si pasa de 24, al suelo
+L 0x76AA encoge_avion el tamanio que toca
+L 0x76AD dibujo_de_atras 32 bytes por tamanio, ocho tamanios en 0xE88F
+L 0x76C0 estado_del_avion HL, el estado del avion a remolque (0xDCB5)
+L 0x76CC sprite_del_avion HL, su sprite en la VRAM
+L 0x76DA indicadores Dos columnas que se pintan con el color de cada linea: a la izquierda, el morro que lleva; a la derecha, el que hace falta
+L 0x774A empuja_viento El viento de costado aparta el avion
+L 0x779C cae Se ha torcido demasiado: cae al mar o al suelo
+L 0x7836 rato_de_caida mas ruido y mas prisa
+L 0x7846 sirena El tono sube y baja 17 pasos
+L 0x7874 pon_tono HL en los tres canales, algo desafinados
+L 0x7896 un_canal un canal
+L 0x78A1 aterriza El avion IX quiere bajar. C si no puede
+L 0x78C5 resta_uno En la VRAM
+L 0x78CD suma_uno 
+L 0x78D5 espera_aterrizaje 768 vueltas
+L 0x78D8 espera_de DE vueltas, sin parar el reloj
+L 0x7939 bucle_aterrizaje 
+L 0x7999 viento_de_lado 
+L 0x79EC palanca_aterrizaje 
+L 0x7A71 uno_menos un paso a la izquierda
+L 0x7A73 uno_mas un paso a la derecha
+L 0x7A75 pica Arriba: baja
+L 0x7A8C tira Abajo: sube
+L 0x7AA3 mira_popa C: se ha dado; A = 1 el agua, 2 la popa
+L 0x7AC0 mira_cubierta Z: ha tocado bien; C: mal
+L 0x7B0A se_ha_pasado C si hay que dar otra vuelta
+L 0x7B1E luces las lamparas
+L 0x7B82 color_de_sprites B sprites desde el E, del color D
+L 0x7B96 cuenta_bien Cada vez que va por la linea buena, un punto mas en la prima
+L 0x7BA0 aterrizado 
+L 0x7BAA frena_en_cubierta 
+L 0x7C1A camion_en_x Va a la X 168. Se mete a si misma en la pila: cada ret vuelve aqui
+L 0x7C2E camion_en_y Y ahora a la Y 39, igual
+L 0x7CAA estrellado A = 1 en el agua, 2 contra la popa, 3 en la cubierta
+L 0x7D0D se_va Se ha pasado: otra vuelta
+L 0x7D59 rueda Un pixel a la derecha, y uno arriba de cada ocho
+L 0x7D77 vuelve_a_cubierta La pantalla del portaaviones, como estaba
+L 0x7DE3 pinta_aproximacion El lateral del barco, las luces y la linea de bajada
+L 0x7EDE muerta_di1 
+L 0x7EE1 setrd Prepara la VRAM para leer desde HL
+L 0x7EF3 muerta_di2 
+L 0x7EF6 setwrt Prepara la VRAM para escribir desde HL
+L 0x7F0A filvrm Llena de A BC bytes desde HL
+L 0x7F25 wrtvrm A en HL
+L 0x7F26 wrtvrm_di 
+L 0x7F41 rdvrm A = lo que hay en HL
+L 0x7F42 rdvrm_di 
+L 0x7F59 muerta_wrtvrm 
+L 0x7F73 muerta_rdvrm 
+L 0x7F89 chgclr Tinta, fondo y borde, de 0xF3E9 a 0xF3EB
+L 0x7FB9 solo_borde el borde
+L 0x7FC2 wrtvdp B en el registro C
+L 0x7FC3 wrtvdp_di 
+L 0x7FE1 muerta_rdvdp 
+L 0x7FE4 ldirmv BC bytes de la VRAM (HL) a la RAM (DE)
+L 0x8001 ldirvm BC bytes de (HL) a la VRAM (DE)
+L 0x801F ldirvm_di Igual, y deja las interrupciones cerradas: para copiar desde la pagina 0 del cartucho
+L 0x803C lee_puertos Los puertos del VDP, de 0x0006 y 0x0007 a 0xEBC0
+L 0x8043 escribe WRTVRM
+L 0x8047 lee RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+L 0x805F sprite_a_ram Los 4 bytes del sprite A, a HL; A y HL pasan al siguiente
+L 0x8080 sprite_a_vram Al reves
+L 0x80A1 muerta_ret Dos ret sueltos
+L 0x80A3 muerta_numero_de_patron 
+L 0x80BF calatr HL, el sitio del sprite A en la VRAM
+L 0x80DC desempaqueta HL, parejas (veces, byte), a la VRAM en DE, hasta BC bytes
+L 0x8112 misiles_enemigos los misiles contra el barco
+L 0x8163 sale_misil De que lados viene
+L 0x8208 acerca_misil Dos pixeles por vuelta, o uno
+L 0x8351 alcanza_aparcado El de la plaza B
+L 0x83CC pon_misil su punto
+L 0x83D0 quita_misil 
+L 0x83D2 punto_del_misil En el cuadro verde, alrededor de (136, 140)
+L 0x83EB sin_signo HL = |HL|
+L 0x83FB azar_hasta_32 De 0 a A - 1
+L 0x8404 azar_hasta_64 un numero al azar que no llegue a A
+L 0x8413 ruido_si_se_puede En el despegue no
+L 0x841C olas Quince rizos de espuma alrededor del barco
+L 0x84B7 encoge_olas los rizos, un dibujo mas pequenios
+L 0x84D6 azar A, un numero al azar: el registro R, JIFFY y lo que salio antes
+L 0x84ED tabla_de_frases 0xC834, para el motor de la musica
+L 0xDF4B guarda_todo que los registros, salvo A, vuelvan como estaban
+L 0xEBC2 muerta_con_di (no se ejecuta)
+L 0xECCE interrupcion_musica Gancho H.KEYI: jp ECCE. El 0 de este `ld a,` lo cambia 0xECD4: es un cerrojo
+L 0xECF0 pon_nota El tono de la nota A en el canal B
+L 0xECFB wrtpsg E en el registro A, sin perder el estado de las interrupciones
+L 0xED40 abre_canal E: bit 0, tono; bit 3, ruido. En el registro 7, para el canal C
+L 0xED67 olvida_notas ninguna nota pendiente
+L 0xED76 tres_ceros tres bytes a 0
+L 0xED7D octava B, la octava, y A, la nota
+L 0xED87 periodo DE, el periodo de la nota A
+L 0xEDA4 ficha_instrumento HL, la del A
+L 0xEDB5 toca La nota A en el canal B
+L 0xEDE3 instrumento 
+L 0xEE34 byte_siguiente el byte de HL, al registro A
+L 0xEE35 byte_a_psg el byte siguiente, al registro siguiente
+L 0xEE3C nota_nueva La del canal B, si no la tiene ya
+L 0xEE45 nota_vieja La que hay que soltar
+L 0xEE6E cambia_notas Suelta las que ya no estan y pone las nuevas
+L 0xEE83 reparte Busca canal para la nota A
+L 0xEEDE encadena lo que manda la ficha
+L 0xEEF3 suelta_nota la suelta
+L 0xEF1B envolventes Lo que va pasando dentro de cada nota
+L 0xEF7B empieza_musica HL, la lista de trozos: por donde empieza y donde acaba cada uno, y 0000 al final
+L 0xEF8B trozo_siguiente el trozo que sigue
+L 0xEFA5 prepara_musica calla y arranca
+L 0xEFB5 para_musica 
+L 0xEFDB pon_gancho_musica cinco bytes en H.KEYI
+L 0xEFF6 dentro_del_trozo C si no ha llegado al final
+L 0xF009 avanza_frase avanza DE bytes
+L 0xF019 paso_siguiente Tres notas mas alla; si se acaba, el trozo siguiente
+L 0xF022 siguiente el paso que sigue
+L 0xF02B carga_paso Las tres notas de ahora, a 0xED31
+L 0xF036 guarda_paso Y las de antes, a 0xED37
+L 0xF045 volumen_general sin silenciar
+L 0xF04B calla_musica en silencio
+L 0xF063 paso_de_musica el paso que toca
+L 0xF176 guarda_registros Igual que 0xDF4B: el resto de la rutina que llama vuelve por 0xF19D, que los recupera
+L 0xF19D recupera_registros 
+L 0xF1B0 cuentas Seis cuentas: la primera lleva el paso
+L 0xF1D3 cambia_desplazamiento Escribe B dentro de la instruccion siguiente: (IX+01) pasa a ser (IX+B)
+L 0xF1DB pon_trozo Principio y final, de numero de paso a direccion
+L 0xF1EB direccion_de_paso 0xC834 + 3 x DE
+L 0xF1F5 sin_interrupciones Las cierra, y si estaban abiertas las abre al volver del que llama
+L 0xF201 con_interrupciones 
+C 0x4013 sin interrupciones mientras se reparten las ranuras
+C 0x4016 la pila, justo debajo del area de trabajo de la BIOS
+C 0x4019 todos los ganchos, de 0xFD9A a 0xFFC9, a C9 (ret)
+C 0x4026 la ranura en la que esta el cartucho: se mira la pagina 1, que es donde corre este codigo
+C 0x4029 bits 2 y 3 del puerto A8: la ranura de la pagina 1
+C 0x402D 0 a 3
+C 0x4035 EXPTBL: si esa ranura tiene subranuras
+C 0x4039 bit 7: expandida
+C 0x403A si no lo esta, basta el numero
+C 0x403D SLTTBL: lo que hay en el registro de subranuras
+C 0x4043 la subranura de la pagina 1
+C 0x4045 numero de ranura completo, como lo quiere la BIOS
+C 0x4046 0xF87C guarda la ranura mientras se copia
+C 0x4049 pagina 2 (0x8000-0xBFFF)...
+C 0x404B ...tambien del cartucho; la BIOS solo habia puesto la 1
+C 0x404E de 0xC000 a 0xF2FF: 13.056 bytes de rutinas, tablas y dibujos
+C 0x4051 A = la ranura del cartucho
+C 0x4054 lee (HL) del cartucho
+C 0x4057 y lo deja en la RAM, en la misma direccion
+C 0x405A hasta 0xF300: no pisa la pila ni las variables de la BIOS
+C 0x405F la ranura, a su sitio: lo que habia ahi acaba de ser pisado por la copia
+C 0x4065 LINL40: 38 columnas
+C 0x4067 otra de las que llegan
+C 0x406A borde rojo oscuro
+C 0x406F fondo azul claro
+C 0x4074 pantalla de texto para preguntar por el mando
+C 0x4077 "FLIGHT DECK", "Press [1] for keyboard control", "[2] for joystick control"
+C 0x407A el texto acaba en 0
+C 0x4080 otro caracter?
+C 0x4083 vacia el teclado antes de preguntar
+C 0x4086 espera una tecla
+C 0x4089 '1': teclado
+C 0x408D '2': mando
+C 0x408F cualquier otra, nada
+C 0x4091 0, teclado; 1, mando
+C 0x4096 y a la presentacion
+C 0x40FA todas las variables de la partida, y el mapa al azar
+C 0x40FD el camion remolcador
+C 0x4100 dibuja la pantalla del portaaviones
+C 0x4103 los aviones que hay abajo
+C 0x4106 un ret
+C 0x4109 los puntos de los misiles, a la vista
+C 0x410D el cuadro verde, vacio
+C 0x4110 el reloj, en la pantalla
+C 0x4113 aviones listos o perdidos
+C 0x4116 STOP vuelve a la presentacion
+C 0x4119 P: pausa
+C 0x411C el viento cambia de direccion
+C 0x411F y de fuerza
+C 0x4122 la barra de danios
+C 0x4125 el marcador, en la fila 2 desde la columna 2
+C 0x412E timon y velocidad del barco
+C 0x4131 se han cumplido las doce horas?
+C 0x4134 el camion
+C 0x4137 recoger, soltar, bajar o lanzar un avion
+C 0x413A choques sobre la cubierta
+C 0x413D se acabo la partida?
+C 0x4140 el tiempo que hace, si ha cambiado la hora
+C 0x4143 los aviones que vuelan
+C 0x4146 los misiles contra el barco
+C 0x4149 el barco avanza
+C 0x414C el avion enemigo
+C 0x414F su disparo
+C 0x4152 a quien persigue
+C 0x4155 y hacia donde gira
+C 0x4158 F2: la carta de navegacion
+C 0x415E F3: el mapa de las islas
+C 0x4164 los aterrizajes vuelven a estar permitidos
+C 0x4174 bit 5: F1
+C 0x417A bit 6: F2
+C 0x4180 bit 7: F3
+C 0x4183 fila 7
+C 0x4188 bit 4: STOP
+C 0x418B apaga el radar
+C 0x418E quita el gancho de los sprites que parpadean
+C 0x4191 tira la direccion de vuelta y vuelve a la presentacion
+C 0x4195 0xB634: los ocho dibujos
+C 0x4198 patrones 0xC0 a 0xDF
+C 0x41A1 en marcha
+C 0x41A9 hacia adelante, de cuatro en cuatro (un sprite de 16 x 16)
+C 0x41B6 el sprite 31, fuera
+C 0x41BE 0xA834: los 64 sprites
+C 0x41CA vuelve
+C 0x41D4 uno de cada ocho cuadros
+C 0x41DF se cumple la cuenta
+C 0x41E4 el patron del sprite 31
+C 0x41E7 el sentido
+C 0x41EC entre C0 y DF; al salirse, da la vuelta
+C 0x41F4 hay que pintarlo
+C 0x41FA cambia de sentido: la antena va y viene
+C 0x4206 ha cambiado?
+C 0x420F los cuatro bytes de 0xDD7E
+C 0x4212 sprite 31
+C 0x421A los sprites 0 a 9
+C 0x421D copia uno y HL y A pasan al siguiente
+C 0x422E y la rosa del rumbo
+C 0x4231 deja pintar los misiles
+C 0x4236 guarda los sprites de la cubierta
+C 0x4239 calla el motor
+C 0x423C 1: la carta
+C 0x4241 la voz 2
+C 0x4246 apaga el radar
+C 0x4249 y al bucle de la carta
+C 0x4252 2: las islas
+C 0x4257 la voz 0
+C 0x4261 ha cambiado?
+C 0x4266 solo se pinta en la cubierta
+C 0x426C 8 bytes de RAM, a 0: el dibujo de un caracter
+C 0x4279 columna 30, fila 16
+C 0x427C rojo oscuro sobre azul: 6 y 4
+C 0x4281 tres caracteres de alto: 24 lineas
+C 0x4283 el danio
+C 0x4286 A' lleva lo que queda por pintar
+C 0x4288 menos de lo que le toca a este caracter?
+C 0x4290 A = FF: caracter vacio
+C 0x4292 dibuja las lineas de este caracter y lo escribe
+C 0x4297 el de abajo
+C 0x429A ocho lineas menos
+C 0x42A1 y aqui se decide: con 32 (0x20) se hunde
+C 0x42A7 "SHIP DESTROYED GAME OVER"
+C 0x42AA y al final malo
+C 0x42B5 como mucho, siete
+C 0x42BA desde la ultima linea hacia arriba
+C 0x42BF llena
+C 0x42C4 hasta gastar A
+C 0x42CB el resto, vacias
+C 0x42DB fila 4
+C 0x42E0 bit 5: P
+C 0x42E3 lo que marca el reloj, aparte
+C 0x42EE calla el motor
+C 0x42F1 la trampa de la pausa se pierde cada vez que se vuelve a parar
+C 0x42F5 y la antena vuelve a su color negro
+C 0x42FD espera a que suelte la P
+C 0x4306 "PAUSED" en el color que le toca a cada pantalla
+C 0x4309 el fondo de siempre, en blanco
+C 0x430F donde lo escribe
+C 0x4315 espera un rato; C si se ha apretado P
+C 0x431A y ahora el hueco: el letrero parpadea
+C 0x4328 espera a que la suelte
+C 0x4331 el reloj sigue donde estaba: la interrupcion no ha parado de contar
+C 0x433C borra el letrero
+C 0x4346 0x1000 vueltas
+C 0x434C la antena sigue girando
+C 0x434F uno de cada 96
+C 0x4355 y las olas
+C 0x435A fila 4, para la P y para la trampa
+C 0x436A C a 0: no la han apretado
+C 0x4370 0, 1 o 2
+C 0x4376 tres bytes por pantalla: 0xDE1F
+C 0x437F solo K, L, M y N
+C 0x4383 las filas 8 a 0
+C 0x4386 la 4 no se vuelve a mirar
+C 0x438C fila A
+C 0x4390 FF: ninguna tecla
+C 0x4395 ACTIVADA: 0xDE0A a FF, que lee 0x6BB1 antes de dar un avion por derribado
+C 0x439A y la antena del radar, en rojo oscuro: la senial de que ha entrado
+C 0x43A4 diez aviones
+C 0x43AA FF: perdido
+C 0x43AF uno menos
+C 0x43B2 los diez?
+C 0x43B7 la cifra, en blanco sobre negro
+C 0x43BC fila 22, columna 28
+C 0x43C3 con los diez, el 10 es una sola letra: 0xD90A es el caracter -1 de la fuente
+C 0x43C9 las decenas de las horas
+C 0x43CF y las unidades
+C 0x43D5 "DEADLINE REACHED GAME OVER"
+C 0x43DE el sprite de la antena
+C 0x43E9 nada en marcha
+C 0x43EC al azar: 1 o 2
+C 0x43F5 el mapa siguiente, o el otro: nunca se repite el de la partida anterior
+C 0x43F8 ocho mapas
+C 0x43FB cuenta las islas y saca la carta en pequenio
+C 0x43FE pantalla de la cubierta, y las tres plazas libres
+C 0x4411 las dos cuentas de bombas
+C 0x441A la hora que se ve no es la de ahora: que la pinte
+C 0x441E JIFFY, la cuenta de cuadros de la BIOS, sirve de azar
+C 0x4426 fuerza del viento: 0 a 63
+C 0x442D direccion del viento
+C 0x4433 el primer enemigo tarda 31 vueltas en salir
+C 0x4438 el gancho H.KEYI: jp 4B45, el reloj
+C 0x4443 el marcador a 0
+C 0x444C los diez aviones, abajo y en orden
+C 0x4450 la cola de los que esperan abajo
+C 0x4453 1, 2, 3... 10
+C 0x4458 el estado inicial: tres listos y siete en el taller
+C 0x4463 al azar
+C 0x4468 lo que tarda cada uno en estar listo
+C 0x4470 un poco de azar mas, hasta 31
+C 0x447B rumbos
+C 0x4484 los que han cambiado de rumbo
+C 0x448D la cuenta fina del combustible, llena
+C 0x449A acelerador de cada avion
+C 0x44A3 la hora: 00:00:00
+C 0x44AC los tres misiles contra el barco, ninguno
+C 0x44B5 0x1000 + 256 x el mapa
+C 0x44C2 pagina 0: el cartucho
+C 0x44C9 256 bytes a 0xDBB3
+C 0x44CB pagina 0: la BIOS
+C 0x44D3 ninguna casilla fotografiada
+C 0x44D8 y el blanco: una casilla al azar
+C 0x44E2 tiene que valer entre 0x28 y 0x67: tierra adentro
+C 0x44E5 si no, otra
+C 0x44E9 su columna
+C 0x44EA x 8 pixeles
+C 0x44F2 X en la pantalla de las islas
+C 0x44F8 su fila
+C 0x44FC Y
+C 0x4501 el mapa de las islas empieza en (0x30, 0x30) del mar
+C 0x450A el barco sale de una de las cuatro esquinas
+C 0x4516 0xDE2A: la X
+C 0x4521 0xDE32: la Y
+C 0x4529 rumbo al azar
+C 0x452F nadie dispara
+C 0x4532 sin danios
+C 0x4535 parado
+C 0x4538 listo
+C 0x453F DE, el byte siguiente
+C 0x4540 el primero, a 0
+C 0x4543 y se arrastra
+C 0x4546 con una bomba cayendo no se decide nada
+C 0x4552 quedan aviones?
+C 0x4557 FF: perdido
+C 0x4558 FF + 1 da 0
+C 0x455B todos perdidos
+C 0x455E "ALL PLANES LOST GAME OVER"
+C 0x4565 quita el gancho de los sprites que parpadean
+C 0x4569 tira la direccion de vuelta
+C 0x456A la direccion a la que habria que volver
+C 0x456D los dos bombarderos, los aviones 9 y 10
+C 0x4570 el avion 9 sigue
+C 0x4577 el 10 sigue
+C 0x4579 "ALL BOMBERS LOST GAME OVER"
+C 0x457E las bombas que ha tirado cada uno
+C 0x4585 cuatro entre los dos: no quedan
+C 0x4589 "ALL BOMBS LOST GAME OVER"
+C 0x458C el letrero de las bombas
+C 0x463F limites X: 32 a 208
+C 0x4642 limites Y: 32 a 88
+C 0x4645 en (128, 80)
+C 0x4648 un paso de un pixel cada vez. El sitio y el color dan igual: los tapan los sprites del principio (0x46A3)
+C 0x464C sprite 0, sin animar
+C 0x4653 los dos puntos del reloj
+C 0x465B borra la aguja del rumbo, que se pinta con XOR
+C 0x4668 fondo azul, borde amarillo
+C 0x4671 INIGRP: SCREEN 2
+C 0x4674 E2: sprites de 16 x 16
+C 0x467C los dibujos del fondo, empaquetados
+C 0x4688 y sus colores
+C 0x4694 el cuadro del centro, vacio
+C 0x4697 los sprites
+C 0x46A3 los 32 sprites del principio
+C 0x46B1 la antena
+C 0x46B7 el tiempo que hace
+C 0x46BA las tres agujas: rumbo...
+C 0x46C6 ...viento...
+C 0x46D2 ...y viento de costado
+C 0x46DE al dia
+C 0x46F0 la barra de danios
+C 0x46FC diez huecos
+C 0x4701 hueco vacio?
+C 0x4703 hay alguien en la cola
+C 0x4705 columna 7 + 2 x hueco
+C 0x4709 dos caracteres por avion
+C 0x470E el 0x24 es un espacio
+C 0x4722 numero de avion, de 0 a 9
+C 0x4723 de 1-10 a 0-9
+C 0x472B el estado, a la pila
+C 0x472C bit 7: en el taller
+C 0x472F el color de su clase
+C 0x473A columna
+C 0x4740 negro sobre su color, listo
+C 0x4742 rojo oscuro: en el taller
+C 0x4744 el avion, en dos letras: 2D y 2E
+C 0x4762 nueve bytes
+C 0x4765 el ultimo sitio queda libre
+C 0x476C una de cada cuatro vueltas
+C 0x4774 lee las teclas del barco
+C 0x4777 bit 0: a babor
+C 0x477C bit 1: a estribor
+C 0x4781 bit 2: mas velocidad
+C 0x4786 bit 3: menos
+C 0x478C cuanto mas deprisa va, antes gira: (100 - velocidad) / 32 + 1
+C 0x478F sin moverse
+C 0x4790 cien menos la velocidad
+C 0x479E una vuelta como poco
+C 0x47A0 las vueltas que lleva pulsado
+C 0x47AD el rumbo: 256 en la vuelta entera
+C 0x47B0 un paso menos
+C 0x47B2 la rosa solo se repinta cada cuatro
+C 0x47B6 en las otras pantallas no hay rosa
+C 0x47BB la aguja
+C 0x47BE y el barco de la rosa
+C 0x47D6 su propia cuenta
+C 0x47E3 un paso mas
+C 0x47FE una de cada dos veces
+C 0x4801 hasta 99
+C 0x4805 100 seria pasarse
+C 0x480B la cifra, solo en la cubierta
+C 0x481D no baja de 0
+C 0x482D la hora: a cada hora le quedan ocho vueltas menos entre cambios
+C 0x4833 diez menos la hora
+C 0x4835 por ocho
+C 0x4839 recarga la cuenta
+C 0x483B y aun asi, la mitad de las veces no cambia
+C 0x4840 la fuerza
+C 0x4843 de 0 a 3 al azar
+C 0x4848 sube o baja
+C 0x4850 no baja de 0
+C 0x485A no llega a 100
+C 0x4866 direccion del viento menos rumbo
+C 0x486A que cuadrante
+C 0x486C en la otra mitad, al reves
+C 0x4878 el angulo dentro del cuadrante, de 1 a 32
+C 0x4882 fuerza x angulo...
+C 0x4887 tantas veces como el angulo
+C 0x488C ...entre 31
+C 0x488E resta 31 hasta que no se pueda
+C 0x4898 no puede pasar de la fuerza
+C 0x489D la fuerza es el limite
+C 0x48A3 lo mismo con un cuarto de vuelta mas
+C 0x48BF multiplica
+C 0x48CB divide
+C 0x48DF de proa o de popa?
+C 0x48EC de proa: el barco suma su media velocidad
+C 0x48F8 de popa: la resta
+C 0x4904 sin signo
+C 0x4906 como mucho, 99
+C 0x490F VEL, a la derecha
+C 0x4918 una de cada 32 vueltas
+C 0x491A y una de cada cuatro veces, ni eso
+C 0x491F al azar, entre -2 y +2
+C 0x4933 la direccion nueva
+C 0x4936 la X de su centro: 52
+C 0x4939 donde esta pintada
+C 0x493D y la otra punta
+C 0x4940 la borra y la pinta en su sitio nuevo
+C 0x494D viento menos rumbo
+C 0x498C 2: XOR, borra lo que habia
+C 0x4992 el angulo, de 0 a 63
+C 0x4996 los cuadrantes impares van al reves
+C 0x49A1 0xDB3D: un cuarto de circulo de radio 9
+C 0x49A9 desde el principio de la tabla
+C 0x49AB y el otro, desde el final
+C 0x49B3 el centro: linea 126
+C 0x49B5 segun el cuadrante, con un signo o con otro
+C 0x49BD hacia el otro lado
+C 0x49BF X
+C 0x49C0 desde el centro
+C 0x49CD Y
+C 0x49D1 y la pinta, tambien con XOR
+C 0x49D5 parado?
+C 0x49DA la cuenta que da el paso
+C 0x49DF 0x37 + 2 x velocidad: cuanto mas deprisa, menos vueltas entre pasos
+C 0x49E3 el paso en X y en Y para los 16 rumbos
+C 0x49ED el rumbo entre 4, en palabras
+C 0x49F9 un cuarto de vuelta mas para la X
+C 0x49FD en el circulo de 16
+C 0x4A02 paso en X
+C 0x4A08 paso en Y
+C 0x4A0E de momento, no se ha movido
+C 0x4A17 X nueva
+C 0x4A1B entre 0x0D y 0x73
+C 0x4A24 vale
+C 0x4A2B Y nueva
+C 0x4A2F entre 0x04 y 0x6A
+C 0x4A42 el borde del mar: el barco se para en seco
+C 0x4A49 y lo dicen: las voces 0, 3, 4 y 5
+C 0x4A55 repone el sonido
+C 0x4A66 en la carta, el barco se mueve por el dibujo
+C 0x4A74 bit 1: esperando
+C 0x4A7A su X
+C 0x4A7D el avion que espera
+C 0x4A80 lo que ha avanzado el barco
+C 0x4A88 su X nueva
+C 0x4A8B y su Y
+C 0x4A95 su Y nueva
+C 0x4A9E los diez
+C 0x4AA0 C juntara de que lados
+C 0x4AA9 al oeste de la esquina de las islas?
+C 0x4AAE a menos de 0x36 al este
+C 0x4AB6 bit 1
+C 0x4AC3 a menos de 0x16 al oeste
+C 0x4ACB bit 0
+C 0x4ADB a menos de 0x33 al sur
+C 0x4AE3 bit 3
+C 0x4AF0 a menos de 0x22 al norte
+C 0x4AF8 bit 2
+C 0x4AFC ya estaba dentro?
+C 0x4B05 acaba de entrar: voces 1, 8 y 9
+C 0x4B15 fuera: nadie le dispara
+C 0x4B1F dos sprites, uno encima del otro
+C 0x4B26 patrones 60 a 9C
+C 0x4B2D color 14, gris
+C 0x4B33 el patron
+C 0x4B38 X: 128
+C 0x4B3E Y: 132
+C 0x4B45 la antena
+C 0x4B48 uno de cada dos cuadros
+C 0x4B4F seis cifras
+C 0x4B51 desde las unidades de los segundos
+C 0x4B55 los topes: 10, 6, 10, 6, 10, 10
+C 0x4B58 una mas
+C 0x4B5E llega al tope?
+C 0x4B60 pasa a 0 y sigue con la de la izquierda
+C 0x4B6D de paso, la antena
+C 0x4B70 y las olas
+C 0x4B80 lo separa en tres parejas con los dos puntos en medio
+C 0x4B97 ocho letras
+C 0x4B9C fila 2, columna 23
+C 0x4BA1 amarillo sobre negro
+C 0x4BAF su Y
+C 0x4BB5 desde la 24, en casillas de 8
+C 0x4BC0 0xDFB2: los limites de ahora
+C 0x4BC7 el tope izquierdo para esta fila
+C 0x4BC9 ocho mas alla...
+C 0x4BCD ...el derecho
+C 0x4BCF su X
+C 0x4BD5 desde la 40, en casillas de 8
+C 0x4BE3 el tope de arriba para esta columna
+C 0x4BE6 21 mas alla...
+C 0x4BEA ...el de abajo
+C 0x4BEC la direccion de la palanca, en bits
+C 0x4BF2 si la aprietan, el motor suena
+C 0x4BF7 si no, se calla
+C 0x4BFC y lo mueve
+C 0x4BFF que mando se eligio
+C 0x4C02 GTSTCK: 1 a 8
+C 0x4C07 ocho direcciones: 0 es arriba...
+C 0x4C08 ...y el patron 0x40 mas 4 x la direccion contraria: marcha atras
+C 0x4C0D su patron
+C 0x4C13 ya mira ahi?
+C 0x4C17 D, donde mira; E, donde quiere mirar
+C 0x4C1D por que lado llega antes
+C 0x4C29 la diferencia
+C 0x4C2C mas de media vuelta: al reves
+C 0x4C30 gira de 45 en 45 grados a un lado
+C 0x4C38 o al otro
+C 0x4C44 los patrones del camion: 40 a 5C
+C 0x4C4D lleva algo?
+C 0x4C55 el sprite del avion
+C 0x4C5C del patron del camion...
+C 0x4C61 ...al del avion, que tiene 16 rumbos
+C 0x4C66 y su sitio: pegado al camion
+C 0x4C6D la direccion, en palabras
+C 0x4C74 0xDF02: ocho pares (dY, dX)
+C 0x4C7D de vuelta a la Y del camion
+C 0x4C81 Y del avion
+C 0x4C8E X del avion
+C 0x4C96 espera un poco entre octavo y octavo
+C 0x4C9B sin parar el reloj
+C 0x4CA5 mira ya donde queria?
+C 0x4CA8 si: vuelve al que llamo a 0x4BAF
+C 0x4CAD ya suena
+C 0x4CB7 14 registros del PSG
+C 0x4CC1 ya esta callado
+C 0x4CD4 registros 0 a 6
+C 0x4CDA registro 7: tonos y ruidos, fuera
+C 0x4CE0 y del 8 al 13
+C 0x4CEB hay un avion subiendo en el ascensor de la izquierda?
+C 0x4CF2 el boton de la vuelta anterior
+C 0x4CF8 hay que soltarlo antes de volver a apretar
+C 0x4D03 boton del mando elegido
+C 0x4D0D lleva un avion a remolque?
+C 0x4D14 esta en el ascensor de la izquierda?
+C 0x4D1A en cubierta caben tres: busca sprite libre
+C 0x4D1D busca un 0
+C 0x4D23 ocupado
+C 0x4D27 y que haya alguno abajo
+C 0x4D2C el ascensor se pone en marcha
+C 0x4D31 nada de misiles en el cuadro verde: va la foto del avion
+C 0x4D35 0x3800: la foto del caza (aviones 1 a 4), en la pagina 0 del cartucho
+C 0x4D3F 0xB834: la del explorador (5 a 8)
+C 0x4D46 0xC034: la del bombardero (9 y 10)
+C 0x4D49 la foto, en el cuadro verde
+C 0x4D50 borra lo que hubiera
+C 0x4D55 primero el dibujo
+C 0x4D59 y 0x400 mas alla, sus colores
+C 0x4D65 el sprite libre: 2, 3 o 4
+C 0x4D70 el avion visto desde arriba, pequenio: crecera al subir
+C 0x4D7D su sprite
+C 0x4D81 se ve primero abajo a la izquierda, en la casilla LIFT
+C 0x4D87 X
+C 0x4D8D patron
+C 0x4D93 y el color, el de la clase de avion
+C 0x4DA2 el nibble que toca
+C 0x4DB0 vuelve a la Y del sprite
+C 0x4DB6 el numero del avion
+C 0x4DBC sale de la cola
+C 0x4DC3 donde esta el camion
+C 0x4DC8 en cual de las tres plazas
+C 0x4DCB FF: en ninguna
+C 0x4DCE la plaza
+C 0x4DD6 y el avion que tiene
+C 0x4DDD a remolque
+C 0x4DE3 deja de estar aparcado
+C 0x4DE4 a remolque desde ahora
+C 0x4DE8 la plaza queda libre
+C 0x4DF3 columna, o la de al lado
+C 0x4E00 fila, o la de al lado
+C 0x4E08 su estado
+C 0x4E0B bits 2 y 3: su sprite
+C 0x4E19 donde cae el avion
+C 0x4E1C sobre una plaza?
+C 0x4E23 esta libre?
+C 0x4E32 se queda en ella
+C 0x4E3B en su estado: aparcado (bit 6)
+C 0x4E4A el camion queda libre
+C 0x4E4D el sprite, al centro de la plaza
+C 0x4E5F X e Y de la plaza, en casillas
+C 0x4E62 x 8 y dos mas
+C 0x4E7D patron 0: mirando arriba
+C 0x4E82 vuelve el cuadro verde
+C 0x4E8A columna 20, o la de al lado
+C 0x4E93 fila 8, o la de al lado
+C 0x4E9F un hueco en la cola
+C 0x4EA8 busca un 0
+C 0x4EB0 su sitio en la cola
+C 0x4EB4 su estado
+C 0x4EB9 el dibujo que ira menguando
+C 0x4EC5 su plaza de cubierta queda libre
+C 0x4ED7 su sprite
+C 0x4EE9 Y: 72
+C 0x4EEF X: 166
+C 0x4EF4 baja: cuatro dibujos, del grande al pequenio
+C 0x4EF7 y aparece en la casilla LIFT de la derecha
+C 0x4F05 sigue menguando
+C 0x4F08 y desaparece
+C 0x4F13 guarda el taller (bit 7) y su sitio
+C 0x4F1A entra en la cola
+C 0x4F2C el avion a remolque
+C 0x4F33 de 1-10 a 0-9
+C 0x4F36 bit 7: todavia en el taller; no puede salir
+C 0x4F3B columna 23, o la de al lado
+C 0x4F42 fila 6, o la de al lado
+C 0x4F49 su sprite
+C 0x4F53 mirando a la derecha
+C 0x4F59 X: 200
+C 0x4F60 Y: 60
+C 0x4F65 el camion se aparta: Y 60, X 216
+C 0x4F73 patron del camion
+C 0x4F79 el cuadro verde, vacio otra vez
+C 0x4F86 una espera
+C 0x4F89 el camion gira
+C 0x4F9B nueve pasos
+C 0x4F9D retrocede
+C 0x4FA8 gira y se queda
+C 0x4FB7 el sonido de la catapulta
+C 0x4FBB nadie aterriza mientras tanto
+C 0x4FC0 corre 48 pixeles
+C 0x4FC2 uno a la izquierda
+C 0x4FC5 y sube el tono
+C 0x4FCB la pantalla de despegue tiene sonido propio
+C 0x4FCF si algo va mal, se vuelve aqui
+C 0x4FD3 el despegue, en primer plano
+C 0x4FDA y ahora hay que soltar la palanca
+C 0x4FDC una de cada 40 vueltas
+C 0x4FDF el resto del juego no espera
+C 0x4FF0 sigue apretada?
+C 0x5012 no sube hasta que el camion se aparta
+C 0x5016 el avion
+C 0x501C no hay: nada que subir
+C 0x5031 busca plaza de cubierta
+C 0x5036 busca una plaza
+C 0x5038 ocupada
+C 0x503F 0, 1 o 2
+C 0x5043 se queda enganchado al camion desde ya
+C 0x5049 donde esta su estado
+C 0x504D su estado: a remolque (bit 4) y su sprite
+C 0x5057 el sprite, en los bits 2 y 3
+C 0x505D crece: cuatro dibujos
+C 0x5060 y sale en la cubierta: Y 72, X 76
+C 0x506E termina de crecer
+C 0x5071 mirando arriba
+C 0x508D 32 bytes: un sprite
+C 0x50AA 32 bytes atras
+C 0x50CF columna 9, o la de al lado
+C 0x50D6 fila 8, o la de al lado
+C 0x50DC fila 19, columna 3
+C 0x50FD decenas
+C 0x50FF cuantas veces cabe 10
+C 0x5104 y unidades
+C 0x5107 blanco sobre azul
+C 0x5115 lo pintado
+C 0x5118 las unidades de la hora: a las diez vuelve a valer 0
+C 0x5124 tres por hora
+C 0x5131 fila 22, columna 3
+C 0x5135 letra y, en 0xDED6, su color
+C 0x5139 el codigo de la letra desde 0x24
+C 0x5154 0xDA92: 16 x 16 puntos
+C 0x515D 0xE538: 32 x 32 puntos
+C 0x5166 el mapa, en la pagina 0 del cartucho
+C 0x516A cada fila son 16 bytes
+C 0x5179 16 filas
+C 0x517F C, el punto de la carta pequenia; E, los dos de la grande
+C 0x5183 16 casillas
+C 0x5187 pagina 0: el cartucho
+C 0x518B la casilla
+C 0x518F pagina 0: la BIOS
+C 0x5193 0x68 es agua
+C 0x5197 un punto en la pequenia
+C 0x519A y cuatro en la grande
+C 0x51A8 la siguiente casilla
+C 0x51AA dos puntos a la derecha
+C 0x51B0 el byte de al lado: 32 mas alla, que asi van los sprites
+C 0x51B7 un punto a la derecha
+C 0x51C1 dieciseis columnas
+C 0x51C3 la fila siguiente
+C 0x51F9 solo si la palanca se mueve
+C 0x5201 con un avion a remolque o sin el
+C 0x5208 el camion contra cada una de las tres plazas
+C 0x5219 vacia
+C 0x521C su estado
+C 0x522B y su sprite
+C 0x5232 a menos de 6 pixeles
+C 0x523A lo embiste: avion perdido
+C 0x523F la plaza queda libre
+C 0x5241 explota, y danio para el barco
+C 0x5245 fuera el sprite
+C 0x5250 con un avion a remolque
+C 0x525D su sprite
+C 0x5260 contra las tres plazas
+C 0x5288 a menos de 14 pixeles, avion contra avion
+C 0x5291 se pierden los dos
+C 0x529D los dos explotan
+C 0x52A0 y sus sprites, fuera
+C 0x52BE Y = D2: por debajo de la pantalla
+C 0x52C1 de sprite a plaza
+C 0x52D0 o el camion contra el avion aparcado
+C 0x52D3 a menos de 16
+C 0x52EE para el camion, mas despacio
+C 0x52F5 a partir del 9 son aviones en vuelo: sin danio
+C 0x52FC dos puntos
+C 0x530C el dibujo de la explosion en su sprite
+C 0x530F ocho dibujos
+C 0x531B y vuelve el dibujo de los sprites
+C 0x5324 la espera entre dibujos
+C 0x5328 tres puntos
+C 0x5338 se turnan las dos explosiones
+C 0x5352 otra vez el ruido
+C 0x53CC cambia los dibujos
+C 0x53D6 y los sprites
+C 0x53E2 el sprite 0 revienta con los dibujos que diga HL (el agua o los restos del avion); los demas, con los de siempre
+C 0x53E6 0xB734: los ocho dibujos de la explosion
+C 0x53EC patrones E0 a FF
+C 0x53F2 el patron del sprite
+C 0x5402 E0, el primero
+C 0x5408 y el ruido
+C 0x542D y si el motor sonaba, que vuelva a sonar
+C 0x5449 cada 256 vueltas, el reloj
+C 0x5455 ya esta puesto
+C 0x545A guarda el gancho de ahora
+C 0x5465 jp 54AE
+C 0x5492 el cursor
+C 0x549B y el blanco
+C 0x54A1 D2: nada que hacer parpadear
+C 0x54B5 par o impar
+C 0x54B9 par: fuera
+C 0x54BF D2 quiere decir que no esta
+C 0x54C6 el segundo
+C 0x54D3 y sigue con el gancho que habia
+C 0x54D6 impar: cada uno a su Y
+C 0x54F1 el puerto del VDP, que la BIOS deja en 0x0007
+C 0x54FA bit 6: para escribir
+C 0x5509 la cuenta del taller: una de cada 40 vueltas
+C 0x5511 diez aviones
+C 0x5516 pasos de mas que ya ha dado en esta vuelta
+C 0x5528 perdido?
+C 0x552C bit 5: en vuelo
+C 0x5531 bit 4: a remolque
+C 0x5538 bit 7: necesita taller
+C 0x553D en las islas se vuela con acelerador
+C 0x554C el del avion
+C 0x5554 negativo: va mas despacio
+C 0x5558 positivo: hasta tres pasos de mas
+C 0x555F ya los ha dado
+C 0x5562 otro paso
+C 0x556B y si frena, tarda mas en volver a moverse
+C 0x5571 le quita vueltas a su cuenta
+C 0x557B el avion siguiente
+C 0x5585 acaba con los diez
+C 0x5586 toca ya?
+C 0x558C aparcado en cubierta no se repara
+C 0x558F ni a remolque
+C 0x5592 una menos
+C 0x559A listo: bit 7 a 0
+C 0x55A1 que cambie de color en la cola
+C 0x55B3 solo en la cubierta
+C 0x55B8 su patron
+C 0x55BF el del camion
+C 0x55C6 rumbo contrario
+C 0x55D0 cuanto se separa
+C 0x55D9 el patron del avion
+C 0x55E3 su Y
+C 0x55F2 y su X
+C 0x5602 IX, su columna
+C 0x5604 su cuenta
+C 0x560A se mueve
+C 0x5613 vuelve a contar de una en una
+C 0x5616 COMBUSTIBLE: 3 menos en la cuenta fina
+C 0x561F y uno menos en la que se ve
+C 0x5624 a cero: se cae
+C 0x5627 y lo dicen: voces 6, 3, 4 y 10
+C 0x563B perdido
+C 0x5645 bit 1: da vueltas alrededor del barco
+C 0x564C el rumbo cambia solo
+C 0x564F no durante un despegue
+C 0x5655 ni fuera de la cubierta
+C 0x5659 intenta aterrizar
+C 0x565C en la cubierta, los que esperan no se mueven por el mar
+C 0x5665 el rumbo, en 16 partes
+C 0x5670 0xDF1E: 16 pasos en X, y 16 mas alla su signo
+C 0x5676 X
+C 0x5684 un cuarto de vuelta: para la Y
+C 0x5696 Y
+C 0x56AC fila 5
+C 0x56B4 fila 72h
+C 0x56BC columna 0A
+C 0x56C1 columna 77h
+C 0x56C6 lejos del borde, se olvida el aviso
+C 0x56D6 y mas alla...
+C 0x56F2 ya se ha avisado
+C 0x56FE voces 6, 4 y 2
+C 0x5713 bit 0: acaba de despegar
+C 0x571A a menos de 8
+C 0x571F ya lo sabiamos
+C 0x5725 empieza a dar vueltas
+C 0x5729 voces 6 y 7: avion dando vueltas
+C 0x573B el recien despegado tiene que alejarse a mas de 10...
+C 0x5740 ...para que se le vuelva a dejar aterrizar
+C 0x5752 la X de los dos
+C 0x5767 y la Y
+C 0x5783 la carta
+C 0x5787 las islas: desde su esquina
+C 0x5797 fuera de la zona, no se ve
+C 0x579D entre 64
+C 0x57A5 mas 65
+C 0x57AB y la Y igual
+C 0x57C9 mas 25
+C 0x57D2 al salir de las islas, el acelerador vuelve a 0
+C 0x57ED X + 68
+C 0x57F1 Y + 32
+C 0x5805 lo que le separa del barco
+C 0x5819 mas de 0x20 no cabe
+C 0x581F entre 128
+C 0x5821 siete veces entre dos
+C 0x5827 desde el centro, a un lado o a otro
+C 0x582F al otro lado del centro
+C 0x5848 al sur caben menos
+C 0x585D entre 128
+C 0x585F siete veces entre dos
+C 0x586D al otro lado del centro
+C 0x5875 si en el cuadro hay una foto, no se pinta
+C 0x5881 el numero del avion
+C 0x5885 sprites 9 a 18, del ultimo avion al primero
+C 0x5893 Y
+C 0x5897 X
+C 0x589D patron
+C 0x58A1 en las cartas, la flecha de su rumbo
+C 0x58B3 en la cubierta, un punto
+C 0x58BA que avion es
+C 0x58C3 cuatro de cada clase
+C 0x58C4 los cazas, azul claro (5)
+C 0x58C8 los exploradores, magenta (13)
+C 0x58D0 y los bombarderos, verde (12)
+C 0x58D9 en la cubierta, todos blancos
+C 0x58FC invierte los 16 bits
+C 0x5902 y suma uno
+C 0x5903 a la pila todos los registros
+C 0x590A la vuelta es 0x5912
+C 0x5910 y salta a IX
+C 0x591F 0
+C 0x5921 1
+C 0x5924 2
+C 0x5927 3
+C 0x593F todos menos ese
+C 0x5954 Y entre 8: el byte alto
+C 0x595C los 3 bits de abajo de Y: la linea
+C 0x5960 X, de 8 en 8
+C 0x5964 el numero de punto
+C 0x5968 el primero, 80
+C 0x596D y uno a la derecha cada vez
+C 0x5975 0xD902 o 0xD912
+C 0x597A SCRMOD
+C 0x597D en SCREEN 1, por la tabla de nombres
+C 0x5980 la direccion en la tabla de dibujos: fila x 256 + columna x 8
+C 0x5992 el dibujo: 8 bytes por letra
+C 0x599E su dibujo en la fuente
+C 0x59A3 a la VRAM
+C 0x59A6 y 0x2000 mas alla, el color
+C 0x59AF ocho lineas iguales
+C 0x59BF la tabla de nombres
+C 0x59DA la BIOS no esta de por medio: lo hace 0x7F89
+C 0x59E4 teclado o mando?
+C 0x59EA teclado: solo la barra
+C 0x59F2 mando: el del puerto 1...
+C 0x59F9 ...o el del 2
+C 0x5A1C el mando elegido
+C 0x5A1F GTSTCK
+C 0x5A24 de 1 a 8, a bits
+C 0x5A2D con mando, el barco va con los cursores
+C 0x5A36 nada
+C 0x5A39 fila 5
+C 0x5A3E bit 4: W
+C 0x5A45 mas velocidad
+C 0x5A4A fila 5
+C 0x5A4F bit 7: Z
+C 0x5A56 menos
+C 0x5A5B fila 2
+C 0x5A60 bit 6: A
+C 0x5A67 a babor
+C 0x5A6C fila 5
+C 0x5A71 bit 0: S
+C 0x5A78 a estribor
+C 0x5A88 el elegido
+C 0x5A8B GTTRIG
+C 0x5A92 A = 0
+C 0x5A9C con teclado
+C 0x5AA3 fila 4
+C 0x5AA9 bits 2 y 3: M y N
+C 0x5AB3 desde la ultima cifra
+C 0x5ABC se pasa de 9?
+C 0x5AC1 le quita diez
+C 0x5AC9 y suma uno a la de la izquierda
+C 0x5ACE siete cifras mas
+C 0x5AD3 ocho cifras
+C 0x5ADA amarillo oscuro sobre negro
+C 0x5AEE su Y en la VRAM
+C 0x5AF8 la X
+C 0x5B18 ordena las dos puntas
+C 0x5B1C cuanto en Y, y hacia donde
+C 0x5B2A cuanto en X
+C 0x5B34 de momento, pasos rectos
+C 0x5B3B la distancia mayor manda
+C 0x5B42 las cambia
+C 0x5B52 el error empieza en la mitad
+C 0x5B58 un punto por paso
+C 0x5B67 suma la menor
+C 0x5B71 llega a la mayor?
+C 0x5B7D si: paso en diagonal
+C 0x5B85 no: paso recto
+C 0x5B88 avanza
+C 0x5B95 iguales: 0
+C 0x5B9A a la derecha: 1
+C 0x5B9D a la izquierda: -1
+C 0x5BA3 acaba en $
+C 0x5BB0 la letra siguiente
+C 0x5BC7 la Y de los dos
+C 0x5BD3 sin signo
+C 0x5BD7 lejos: 1
+C 0x5BDF y la X
+C 0x5BFB SCREEN 1: 768 nombres
+C 0x5C05 lo demas: 14 KB
+C 0x5C13 R1 sin el bit 6
+C 0x5C29 R1 con el bit 6
+C 0x5C37 periodo 0 en el canal A...
+C 0x5C3F ...y tonos y ruidos cerrados: solo queda el volumen
+C 0x5C4D 0xDF6F: principio y final de cada una
+C 0x5C51 cuatro bytes por grabacion
+C 0x5C5A principio
+C 0x5C60 final
+C 0x5C66 pagina 0: el cartucho, que ahi estan siete de las once
+C 0x5C69 registro 8: volumen del canal A
+C 0x5C6D sin interrupciones hasta el final
+C 0x5C70 empieza arriba
+C 0x5C73 el tramo: tantas vueltas
+C 0x5C74 15 o 0
+C 0x5C79 y la proxima, al reves
+C 0x5C7E cada vuelta son 49 ciclos: 13,7 microsegundos
+C 0x5C87 un 0: el tramo siguiente sigue igual
+C 0x5C8B lo deshace
+C 0x5C93 el siguiente
+C 0x5C9A pagina 0: la BIOS
+C 0x5C9D y silencio
+C 0x5CCD la ranura de la BIOS
+C 0x5CD0 pagina 0
+C 0x5CD5 la rutina de interrupcion de la BIOS
+C 0x5CD8 la del cartucho
+C 0x5CEF pagina 0
+C 0x5CFC su ranura
+C 0x5D0A la ranura
+C 0x5D0D a los bits 6 y 7, que son los de la pagina 3
+C 0x5D14 la subranura
+C 0x5D17 la pagina
+C 0x5D1E mascara
+C 0x5D21 lleva los bits a su pagina
+C 0x5D2D otra pagina mas
+C 0x5D30 pone la ranura en la pagina 3 un momento...
+C 0x5D39 ...para llegar a su registro de subranuras
+C 0x5D3E y cambia la que toca
+C 0x5D43 y la ranura en la pagina pedida
+C 0x5D49 como el final de 0x5D59
+C 0x5D4F y el registro 0xFFFF
+C 0x5D5A el juego de registros de reserva: la pila puede desaparecer
+C 0x5D5C igual que 0x5D09
+C 0x5D74 dos bits por pagina
+C 0x5D83 pagina 3: esa ranura
+C 0x5D96 y la pagina de HL
+C 0x5D99 lee
+C 0x5DA1 y deja todo como estaba
+C 0x5DB3 las 16 flechas de los aviones
+C 0x5DB6 el barco
+C 0x5DB9 las islas, en pequenio
+C 0x5DBC boton suelto y ningun avion elegido
+C 0x5DC3 una de cada tres vueltas mueve el barco
+C 0x5DC8 la palanca mueve el cursor
+C 0x5DD0 P: pausa
+C 0x5DD3 elegir un avion y darle rumbo
+C 0x5DDF el marcador
+C 0x5DE8 el reloj
+C 0x5DF7 el enemigo, tambien aqui
+C 0x5DFA el combustible de cada uno
+C 0x5E00 F1: la cubierta
+C 0x5E05 F3: las islas
+C 0x5E0A las cuentas
+C 0x5E14 los aviones
+C 0x5E19 los misiles contra el barco
+C 0x5E1F una de cada tres
+C 0x5E24 el timon
+C 0x5E27 el barco
+C 0x5E2A y su dibujo
+C 0x5E2F vuelve a la cubierta
+C 0x5E42 la voz 1
+C 0x5E4A pasa a las islas
+C 0x5E53 la voz 0
+C 0x5E6B el paso en X
+C 0x5E73 el paso en Y
+C 0x5E81 el color
+C 0x5E92 el sprite
+C 0x5EA1 Y
+C 0x5EA8 X
+C 0x5EAF patron
+C 0x5EBA color
+C 0x5EC0 cambia de color al moverse?
+C 0x5EC9 tambien para la interrupcion que lo hace parpadear
+C 0x5EE3 si no es fijo, el color va cambiando
+C 0x5EF3 una vuelta si y otra no
+C 0x5EFE izquierda
+C 0x5F06 derecha
+C 0x5F0D arriba
+C 0x5F13 abajo
+C 0x5F24 un paso
+C 0x5F2B hasta el limite
+C 0x5F63 la interrupcion pinta esta Y
+C 0x5F94 que el reloj se vuelva a pintar
+C 0x5F99 INIT32: SCREEN 1
+C 0x5F9F tinta 15, fondo 1, borde 10
+C 0x5FAA 0xE5B9: el cursor, una mira
+C 0x5FB6 limites del cursor en la carta
+C 0x5FBF un pixel cada vez, color 15
+C 0x5FC3 sprite 0, patron F8
+C 0x5FD1 las letras
+C 0x5FDA 0xDFE0: caracteres 0x25 en adelante
+C 0x5FE6 los de 0x92 en adelante, la costa
+C 0x5FF2 y los de 0xE8 en adelante
+C 0x5FFE los colores de SCREEN 1: uno por cada 8 caracteres
+C 0x600A 0xB034: la pantalla de la carta
+C 0x6016 los sprites
+C 0x6022 los dos puntos del reloj son otro caracter
+C 0x602B su dibujo segun el rumbo
+C 0x6036 patron
+C 0x603D blanco
+C 0x6042 X: un pixel por cada 256, mas 64
+C 0x604E la Y la pinta la interrupcion
+C 0x605A columna de las islas
+C 0x6066 fila
+C 0x6072 cuatro columnas
+C 0x6076 de cuatro filas
+C 0x6087 el boton, la vuelta anterior
+C 0x608D sigue apretado?
+C 0x6099 hay avion elegido?
+C 0x609E la marca del avion sigue con el
+C 0x60A1 sprite 31
+C 0x60AA el avion ya no esta en la carta
+C 0x60AE se olvida
+C 0x60C9 acaba de apretar
+C 0x60D4 ya habia uno elegido?
+C 0x60DA busca el avion mas cercano al cursor
+C 0x60DD los sprites 10 a 19, a menos de 8
+C 0x60E6 este no
+C 0x60E9 mas lejos que otro
+C 0x60EC de momento, este
+C 0x60F4 ninguno
+C 0x60F7 lo apunta
+C 0x6106 donde esta su sprite
+C 0x6109 y lo marca en blanco con el sprite 31
+C 0x6124 el avion
+C 0x6130 el cursor
+C 0x6146 cuanto en X
+C 0x614A y hacia que lado
+C 0x6157 cuanto en Y
+C 0x6168 los cuatro cuadrantes
+C 0x6176 mas ancho que alto
+C 0x618A mas alto que ancho
+C 0x619C el cursor, por encima
+C 0x61A5 el doble del menor
+C 0x61B1 y al reves
+C 0x61C3 el avion, a la izquierda
+C 0x61DF mas alto que ancho
+C 0x61F1 arriba y a la izquierda
+C 0x61FA el doble del menor
+C 0x6206 y al reves
+C 0x6215 H, de 0 a 15
+C 0x6219 x 4: el patron de la flecha
+C 0x6222 x 16: el rumbo
+C 0x6227 de numero de sprite a numero de avion
+C 0x6237 su rumbo
+C 0x6238 y avisa de que ha cambiado
+C 0x6241 bit 1...
+C 0x6248 lo apunta en 0xDD28, junto al bit de cerca del barco
+C 0x624B ya no hay avion elegido
+C 0x626C la Y
+C 0x626D la marca va 4 pixeles corrida
+C 0x6277 sin signo
+C 0x6289 la X
+C 0x628E la marca va corrida
+C 0x6293 sin signo
+C 0x629C la mayor de las dos
+C 0x62AB 0xE5E3
+C 0x62B2 ocho bytes en el primer cuarto
+C 0x62BB y los otros tres, vacios
+C 0x62C7 bit 7: hay enemigo
+C 0x62CD D2: no se ve
+C 0x62D4 cuatro veces mas pequenio que en las islas
+C 0x62E2 sprite 9
+C 0x6301 rojo oscuro
+C 0x630B una de cada 64 vueltas
+C 0x6312 diez aviones
+C 0x631C en vuelo?
+C 0x6322 perdido?
+C 0x6328 su sitio en la pantalla: 0xE663
+C 0x632E 255 a 0
+C 0x6333 mas de la mitad
+C 0x6337 llena la de abajo y mide la de arriba
+C 0x633C el de arriba
+C 0x6340 el de abajo, en la fila siguiente
+C 0x635D no vuela: las dos vacias
+C 0x6371 32 valores por dibujo
+C 0x637B del B0 en adelante
+C 0x6380 el reloj
+C 0x6383 el marcador
+C 0x638C los aviones
+C 0x638F los misiles contra el barco
+C 0x6392 danios
+C 0x6395 pausa
+C 0x6398 el cursor, o el avion elegido
+C 0x639B el barco sigue su camino
+C 0x639E elegir y soltar avion
+C 0x63A7 disparo, foto o bomba
+C 0x63AA los disparos propios
+C 0x63AD las bombas que caen
+C 0x63BC el enemigo, a sus dos sprites
+C 0x63BF combustible
+C 0x63C2 STOP
+C 0x63C5 el blanco parpadea
+C 0x63CB F1: la cubierta
+C 0x63CE F2: la carta
+C 0x63D9 SCREEN 1
+C 0x63DF ningun avion elegido
+C 0x63E3 las bombas no siguen cayendo si se cambia de pantalla
+C 0x63EA que se repinte el reloj
+C 0x63F0 0xBA00: 768 bytes de una foto. Es un resto: 0x640C los tapa enseguida con la pantalla buena, y la pantalla esta apagada
+C 0x63FC los ocho disparos, ninguno
+C 0x640C 0xE678: el cursor, un punto
+C 0x6418 0xE71C: las dos caras del blanco
+C 0x6424 limites del cursor en las islas
+C 0x643B las 256 casillas del mapa
+C 0x643E fila 4, columna 9
+C 0x6444 16 filas
+C 0x6447 16 columnas
+C 0x644C ya fotografiada: se ve tal cual
+C 0x6450 0x68 o mas: agua, tal cual
+C 0x6454 de 0x28 a 0x67: tierra sin fotografiar
+C 0x6456 menos de 0x28: costa
+C 0x646D baja una fila
+C 0x647D vuelve a la cubierta
+C 0x6492 la voz 1
+C 0x6495 los aceleradores, a cero
+C 0x64A5 pasa a la carta
+C 0x64AF la voz 2
+C 0x64C2 donde esta el avion
+C 0x64CE fila del mapa
+C 0x64DA columna
+C 0x64DF su casilla
+C 0x64E9 agua: nada
+C 0x64EB ya hecha: nada
+C 0x64EF bit 7: vista
+C 0x64F3 10 puntos
+C 0x64F8 IY: era nueva
+C 0x64FD si era nueva, mira si ya estan todas
+C 0x6505 su sitio en la tabla de nombres
+C 0x6517 y la pinta como es
+C 0x651F y actualiza la carta pequenia
+C 0x6523 hay uno cogido?
+C 0x6529 el segundo boton, la vuelta anterior
+C 0x6539 acaba de apretarlo
+C 0x653F suelta el avion
+C 0x6547 no hay ninguno
+C 0x6558 el boton
+C 0x6562 busca el mas cercano a menos de 16
+C 0x657F 1 a 10
+C 0x6585 donde esta su rumbo
+C 0x6592 espera a que se suelte el boton antes de disparar
+C 0x659A el cursor deja de verse: color 1, negro
+C 0x65A3 ninguno cogido
+C 0x65A9 la palanca mueve el cursor
+C 0x65B1 el cursor va encima del avion
+C 0x65BF su Y
+C 0x65C5 el avion ya no esta
+C 0x65CC la interrupcion la pinta
+C 0x65D9 la palanca
+C 0x65DB izquierda
+C 0x65E0 derecha
+C 0x65E4 abajo
+C 0x65E8 arriba
+C 0x65ED cada 64 vueltas
+C 0x65F5 vuelve a contar
+C 0x65FA su acelerador
+C 0x6608 hasta 3
+C 0x660D frenar
+C 0x6628 hasta -2
+C 0x663B hace falta un avion cogido
+C 0x6640 el boton, la vuelta anterior
+C 0x6651 lo acaba de apretar
+C 0x665B que avion es
+C 0x6664 cazas: del 1 al 4
+C 0x666A bombarderos: 9 y 10
+C 0x666F exploradores: del 5 al 8
+C 0x6670 si un enemigo ha disparado, un misil...
+C 0x667A ...y si no, una foto
+C 0x6683 las que ha tirado: dos por avion
+C 0x668F una mas
+C 0x6692 y cayendo
+C 0x669A sus sprites: 2 y 3
+C 0x669E desde donde esta el avion
+C 0x66B4 patron F4: el circulo grande
+C 0x66BA azul claro
+C 0x66C0 144 vueltas entre dibujos
+C 0x66D1 esta cayendo?
+C 0x66E2 el patron: cada vez mas pequenia
+C 0x66E5 FC, el ultimo: ha llegado abajo
+C 0x66E9 a menos de 8 pixeles del blanco?
+C 0x66FB explota
+C 0x66FE la explosion le ha sumado dos puntos de danio al barco: se los quita
+C 0x6711 el circulo siguiente
+C 0x671D al final bueno
+C 0x672D el blanco
+C 0x6734 su Y no se lee de la VRAM: parpadea
+C 0x6735 la Y del sprite C
+C 0x6738 la del blanco
+C 0x673B sin signo
+C 0x6742 y la X
+C 0x6749 la X
+C 0x674C sin signo
+C 0x675C uno por avion
+C 0x6760 ya hay uno en el aire
+C 0x6763 su rumbo de ahora
+C 0x676E en 16 partes
+C 0x6774 bit 7: en marcha
+C 0x6776 su sprite: del 20 en adelante
+C 0x6782 desde donde esta el avion
+C 0x6794 un punto
+C 0x679A negro
+C 0x67A0 cada dos vueltas
+C 0x67A7 ocho, sprites 20 a 27
+C 0x67B7 en marcha?
+C 0x67C9 su rumbo
+C 0x67D2 los pasos, en 0xE6AD
+C 0x67D8 Y
+C 0x67DB por arriba
+C 0x67EC por abajo
+C 0x67F7 X
+C 0x67FA por la izquierda
+C 0x67FE por la derecha
+C 0x6812 contra el enemigo, el sprite 30
+C 0x6815 los de los cazas dan a 8 pixeles...
+C 0x681F ...y los de los exploradores, a 2
+C 0x6825 le ha dado?
+C 0x6829 revienta
+C 0x682E el enemigo, fuera
+C 0x6833 y tambien su disparo
+C 0x6836 se acabo la alarma
+C 0x683D el siguiente tarda 127 vueltas
+C 0x6842 su disparo, parado
+C 0x684A 200 puntos
+C 0x6858 una de cada 32 vueltas
+C 0x685F 0xE6C2: bit 7, esta; el resto, el rumbo o lo que falta para que salga
+C 0x6867 falta menos
+C 0x6869 sale por uno de los cuatro lados, al azar
+C 0x6871 por arriba...
+C 0x6875 Y 25, rumbo 8: hacia abajo
+C 0x687B ...o por abajo: Y 151, rumbo 0
+C 0x6885 por la izquierda: X 66, rumbo 4
+C 0x688B o por la derecha: X 192, rumbo 12
+C 0x688F y la otra coordenada, al azar
+C 0x68A2 0xE6C4: Y, X, patron y color
+C 0x68AB ya esta aqui
+C 0x68B1 su patron
+C 0x68B5 negro
+C 0x68B8 y busca a quien perseguir
+C 0x68C2 0xE6CC: el paso en Y; cuatro bytes mas alla, en X
+C 0x68C8 Y
+C 0x68D1 X
+C 0x68D8 sigue sobre las islas?
+C 0x68E7 se ha ido
+C 0x68EB se acabo la alarma
+C 0x68EF lo quita de las islas
+C 0x68F7 y de la carta
+C 0x68FF el siguiente tarda entre 64 y 127
+C 0x6909 su sitio nuevo
+C 0x6915 no hay enemigo
+C 0x691B donde esta cada avion
+C 0x691E IX, las diez distancias
+C 0x6924 IY contara los que hay
+C 0x6935 D2: no vuela sobre las islas
+C 0x693A tan lejos como se pueda
+C 0x6947 ninguno
+C 0x694E sigue recto
+C 0x6957 distancia en Y
+C 0x695F y en X
+C 0x6967 la mayor de las dos
+C 0x6974 busca la mas pequenia
+C 0x697A mas lejos que el de antes?
+C 0x6980 este, de momento
+C 0x6986 cuatro bytes por avion
+C 0x698B compara los dos lados: gira hacia el mayor
+C 0x698F a que distancia en Y
+C 0x6993 sin signo
+C 0x6998 y en X
+C 0x699B sin signo
+C 0x69A1 al este (4) o al oeste (12)
+C 0x69AB al sur (8) o al norte (0)
+C 0x69B3 0xE714: el rumbo que quiere
+C 0x69BE en las islas basta con leer los sprites 10 a 19
+C 0x69CB en las otras pantallas se calculan
+C 0x69D5 perdido
+C 0x69DC en tierra
+C 0x69E0 su X desde la esquina de las islas
+C 0x69F4 fuera: D2
+C 0x69F8 los cuatro bytes de otro avion
+C 0x6A05 entre 64, y al borde de la pantalla
+C 0x6A30 seis veces entre dos
+C 0x6A3F los exploradores ya no fotografian: disparan
+C 0x6A44 en las islas se ve, no hace falta decirlo
+C 0x6A64 un punto de momento
+C 0x6A6F y el patron, de vuelta
+C 0x6A8E que lado queda mas cerca
+C 0x6A99 a la izquierda
+C 0x6A9D a la derecha
+C 0x6A9F de 0 a 15
+C 0x6AA6 y su patron
+C 0x6AAD ya tiene un disparo en el aire?
+C 0x6AC7 la mitad de las veces no
+C 0x6ACC algun avion a menos de 32?
+C 0x6ADA sale con el rumbo que lleva
+C 0x6AE0 y avisa
+C 0x6AE3 desde donde esta el
+C 0x6AEF un punto negro
+C 0x6AF5 una de cada dos vueltas
+C 0x6AFC los mismos pasos que los de los aviones
+C 0x6B1B si se sale de las islas, se pierde
+C 0x6B3E su sitio
+C 0x6B41 da a alguno?
+C 0x6B54 con su disparo, dos
+C 0x6B56 0xE6C4 y 0xE6C8, seguidos
+C 0x6B73 la Y del avion
+C 0x6B79 la X
+C 0x6B80 sin signo
+C 0x6B82 lejos
+C 0x6B8A sin signo
+C 0x6B8C lejos
+C 0x6B90 a tiro
+C 0x6B92 sprites 10 a 19
+C 0x6B95 a menos de 7 pixeles
+C 0x6BB1 LA TRAMPA: con 0xDE0A distinto de 0 no pasa nada
+C 0x6BB6 de sprite a avion
+C 0x6BC0 perdido
+C 0x6BC5 y un sprite menos
+C 0x6BE2 se acabo la alarma
+C 0x6BEF ya ha salido
+C 0x6BF5 las 256 casillas
+C 0x6BFA por debajo de 0x68: tierra sin fotografiar
+C 0x6C01 completo
+C 0x6C06 lo dicen: voces 9 y 0
+C 0x6C16 la interrupcion lo hace parpadear, y las bombas se miden con el
+C 0x6C63 la pantalla de la presentacion
+C 0x6C66 el cuadro de Nueva York entera
+C 0x6C6C fuegos artificiales
+C 0x6C72 cuadro de resultados, en azul sobre verde
+C 0x6C77 "BONUS"
+C 0x6C80 "PLANES..200X"
+C 0x6C86 los aviones que quedan
+C 0x6C89 2 centenas por cada uno
+C 0x6C92 "HOURS...100X"
+C 0x6C98 las horas que faltaban para las doce
+C 0x6C9B 1 centena
+C 0x6CA4 "DAMAGE...20X"
+C 0x6CAA la mitad de lo que le quedaba al barco
+C 0x6CAD 2 decenas
+C 0x6CB6 256 cuadros
+C 0x6CB9 y a ver si es la mejor marca
+C 0x6CC4 diez estados
+C 0x6CC8 uno menos
+C 0x6CD0 las decenas de la hora
+C 0x6CD7 por diez
+C 0x6CDC y las unidades
+C 0x6CDF de doce
+C 0x6CE4 los danios
+C 0x6CE9 de 32
+C 0x6CF0 la mitad
+C 0x6CF2 nada
+C 0x6CFB en decimal
+C 0x6D1B A x H
+C 0x6D27 de una en una, con su pitido
+C 0x6D4E sus dibujos, encima de los de los aviones
+C 0x6D63 entre 16 y 31 cohetes
+C 0x6D6A los tres, libres
+C 0x6D73 los tres, por turno
+C 0x6D7A FF: libre
+C 0x6D84 tres cuadros
+C 0x6D90 y al final, que acaben los que hay
+C 0x6DB3 los ocho dibujos, vistos
+C 0x6DC6 sube un pixel
+C 0x6DCC el dibujo
+C 0x6DD6 no quedan
+C 0x6DD9 y a veces, ni aun asi
+C 0x6DE6 Y
+C 0x6DF5 X
+C 0x6E00 una de las dos clases
+C 0x6E0E color al azar
+C 0x6E18 suena la explosion
+C 0x6E25 el cuadro de Nueva York
+C 0x6E2C fila 7: por que se ha perdido
+C 0x6E34 50 cuadros
+C 0x6E3A 80 destellos: solo cambian los colores
+C 0x6E3C azul claro sobre negro... 
+C 0x6E41 ...rojo oscuro y gris...
+C 0x6E46 ...rojo claro y blanco
+C 0x6E4D "NEW YORK  LOST"
+C 0x6E58 "MISSION FAILED"
+C 0x6E64 256 cuadros
+C 0x6E67 el fondo, limpio
+C 0x6E7E cifra a cifra, desde la primera
+C 0x6E82 menor: a la presentacion
+C 0x6E89 iguales: tampoco
+C 0x6E8C mejor: la nueva marca
+C 0x6E97 la musica, desde el principio
+C 0x6EAC 14 espacios
+C 0x6EB9 vacia el teclado
+C 0x6EC9 borrar
+C 0x6ECD RETURN
+C 0x6ED2 espacio
+C 0x6ED6 el punto, que sale como un hueco
+C 0x6EDA las cifras
+C 0x6EE2 a mayusculas
+C 0x6EE8 y las letras
+C 0x6EF0 cabe?
+C 0x6EF6 al nombre
+C 0x6EFA el codigo en la fuente
+C 0x6F18 nada que borrar
+C 0x6F1D una a la izquierda
+C 0x6F30 si la musica ha acabado, otra vez
+C 0x6F3A 32 lecturas si y 32 no
+C 0x6F55 CHSNS: hay tecla?
+C 0x6F5A CHGET
+C 0x6F61 la pila de aqui, para volver a ella desde donde sea
+C 0x6F68 los puertos del VDP
+C 0x6F6E 16 cuadros
+C 0x6F7D cuadros por paso
+C 0x6F8E 0xC834: la tabla de frases
+C 0x6FA0 en marcha
+C 0x6FA4 si la musica ha acabado, otra vez
+C 0x6FB2 lo que falta para cambiar de cuadro
+C 0x6FBD el siguiente
+C 0x6FC4 al acabar vuelve al principio del bucle
+C 0x6FC8 1: Nueva York
+C 0x6FCD 2: el caza
+C 0x6FD2 3: el explorador
+C 0x6FD7 4: el bombardero
+C 0x6FDC 5: la mejor marca
+C 0x6FE1 0: el rotulo FLIGHT DECK
+C 0x6FE8 la barra o un boton: a jugar
+C 0x6FF2 cada 56 vueltas
+C 0x6FFA durante la primera presentacion la interrupcion no mueve la antena: lo hace esta linea
+C 0x7009 algun boton?
+C 0x700E deja la direccion de vuelta
+C 0x700F calla la musica
+C 0x7015 desde ahora la mueve la interrupcion
+C 0x701A y a jugar
+C 0x701D azul oscuro
+C 0x7020 lo que dura
+C 0x7026 0x0C00
+C 0x7056 "HIGH SCORE"
+C 0x7061 la marca
+C 0x706A y de quien
+C 0x7084 0x0E48: fila 14, columna 9
+C 0x708B y 0x400 mas alla, los colores
+C 0x7097 SCREEN 2
+C 0x70CA "BY D.ARON AND B.KOKX", en la fila 23
+C 0x70DA por debajo de 0x4000 esta en la pagina 0 del cartucho
+C 0x70E4 cambia de ranura
+C 0x70E8 ocho filas
+C 0x70ED 128 bytes
+C 0x70F3 la fila siguiente del dibujo...
+C 0x70F5 ...y 256 mas alla en la VRAM
+C 0x7104 la BIOS, a su sitio
+C 0x7107 y el marco
+C 0x710C acaba en $
+C 0x710F el punto es la letra 0 de 0xD902: un hueco del color de la tinta
+C 0x7113 de ASCII al numero de letra
+C 0x711C en SCREEN 1, dos mas alla
+C 0x715C sin antena
+C 0x7166 empieza por el rotulo
+C 0x7171 el barco del fondo, a 32: las olas se mueven
+C 0x7175 para volver de golpe
+C 0x7179 deja HL como estaba
+C 0x717F el color del avion
+C 0x718B su X
+C 0x7195 que avion es
+C 0x719E el motor coge fuerza
+C 0x71A1 la pantalla
+C 0x71A4 los dos indicadores
+C 0x71A7 la carrera
+C 0x71AA el viento
+C 0x71AD la palanca
+C 0x71B0 ruido
+C 0x71B3 una de cada 16 vueltas, el resto del juego
+C 0x71E5 azul claro sobre negro
+C 0x71EA de ASCII a la fuente de 0xD912
+C 0x71FC ocho lineas a un lado...
+C 0x7203 ...y siete al otro
+C 0x720A el reloj, entre recta y recta
+C 0x7212 los cuatro extremos del principio
+C 0x7223 las separa
+C 0x723D X e Y de una punta
+C 0x7243 y las de la otra
+C 0x724C la recta siguiente
+C 0x72A2 filas 14 a 21
+C 0x72A5 el borde izquierdo
+C 0x72B5 columnas 10 a 23
+C 0x72C5 y el derecho
+C 0x72DA los bordes
+C 0x72DD los sprites que caian dentro, fuera
+C 0x72F9 los sprites, guardados
+C 0x7302 el avion visto por detras: sprites 5, 6 y 7
+C 0x730E sin desviacion, sin morro y sin carrera
+C 0x7328 a cada paso, menos espera: acelera
+C 0x7346 comprueba si se ha estrellado
+C 0x734F un paso mas; al pasar de 255, en el aire
+C 0x7356 uno de cada ocho
+C 0x735C se ve tambien arriba, en la cubierta
+C 0x735F si va torcido, arriba se nota
+C 0x7370 un pixel a la derecha
+C 0x7378 uno de cada 32: el avion se ve mas pequenio
+C 0x7399 y 96 pasos para subir el tono
+C 0x73B5 los tres canales, algo separados
+C 0x73E9 envolvente en los canales A y C
+C 0x73F9 ruido en el canal B
+C 0x747A dieciseis mil vueltas... y otras cuantas
+C 0x749E el que esta en la catapulta no se toca mientras tanto
+C 0x74A0 los demas aviones siguen volando
+C 0x74AE una vuelta menos
+C 0x74BF su columna
+C 0x74C8 en el aire (bit 5)
+C 0x74CD sale desde el barco
+C 0x74D0 el deposito, lleno
+C 0x74D8 100 puntos
+C 0x74F8 la plaza de su sprite, libre
+C 0x750D repone los sprites
+C 0x7513 el avion ya no esta en la cubierta
+C 0x751C y vuelve de golpe a 0x4FD6
+C 0x7521 los 16 pasos del barco
+C 0x753A X
+C 0x754F Y
+C 0x755A se mueve ya
+C 0x755E acaba de salir: aun no puede aterrizar
+C 0x7562 sin acelerador
+C 0x756A y con el rumbo del barco
+C 0x7589 una de cada 32 vueltas
+C 0x75A0 como estaban
+C 0x75A7 izquierda
+C 0x75AD derecha
+C 0x75B4 arriba: baja el morro
+C 0x75BB abajo: lo sube
+C 0x75C1 algo ha cambiado?
+C 0x75E4 no antes de 32 de carrera
+C 0x75F5 y el motor cambia de tono
+C 0x761C la mitad de la desviacion, mas 80
+C 0x762C se va alejando: sube un pixel cada ocho pasos
+C 0x763D los tres sprites, a la misma altura
+C 0x7645 A4 y AC: las rayas
+C 0x7649 cuanto se aparta de 0x64
+C 0x7650 a que lado
+C 0x7656 menos de 8: bien
+C 0x765B 24 o mas
+C 0x765E se estrella
+C 0x7664 A0: centrado
+C 0x7666 EL MORRO: cuenta desde 32 de carrera
+C 0x766D hasta 48, basta con 8
+C 0x767C despues, la mitad de lo que pasa de 48
+C 0x767F por debajo o por encima
+C 0x7687 por encima: el aviso contrario
+C 0x768B menos de 8: bien
+C 0x7690 24 o mas
+C 0x7693 se estrella
+C 0x769B el aviso de lado
+C 0x76A2 y el de altura
+C 0x76AD 32 bytes por dibujo
+C 0x76C4 de 1-10 a 0-9
+C 0x76CF los bits 2 y 3: cuatro bytes por sprite
+C 0x76DD 32 lineas: una por cada 8
+C 0x76E2 el morro, entre 8
+C 0x76ED la carrera, desde 32, entre 16
+C 0x76F4 la carrera, entre 16
+C 0x7701 azul y rojo oscuros
+C 0x7708 esa linea
+C 0x770E la otra columna
+C 0x7712 su color, no su dibujo: 0x2000 mas alla...
+C 0x7715 ...y el dibujo, medio byte
+C 0x7718 de abajo arriba
+C 0x7721 salta a la fila de caracteres de encima
+C 0x7729 el de la derecha
+C 0x7739 y el de la izquierda
+C 0x774A cuanto mas viento de frente, menos espera
+C 0x774D espera
+C 0x776D la fuerza, entre 32
+C 0x777B de que lado sopla
+C 0x7782 a la derecha
+C 0x7790 a la izquierda
+C 0x779E solo ruido
+C 0x77A5 el motor, a tope
+C 0x77BA volumen con envolvente
+C 0x77CE una vez
+C 0x77D7 perdido
+C 0x77DA baja hasta la linea 159
+C 0x77EF ya
+C 0x77F3 un pixel
+C 0x77FF y se hace mas grande: se nos viene encima
+C 0x780B el ruido, cada vez mas grave
+C 0x7820 cada vez mas deprisa
+C 0x783A ocho vueltas por paso
+C 0x7854 al reves
+C 0x7862 baja
+C 0x7884 dos menos
+C 0x788B y uno mas
+C 0x78A4 con algo entre manos en la cubierta, no
+C 0x78AA quien es
+C 0x78AE hace falta una de las tres plazas de cubierta
+C 0x78C3 que siga esperando
+C 0x78E5 ni con un avion a remolque
+C 0x78EB para volver de golpe
+C 0x78F5 su sprite en la cubierta
+C 0x7903 que avion es
+C 0x790E y su color
+C 0x791A la pantalla
+C 0x7920 sin apartarse, sin subir ni bajar
+C 0x792D y a la altura justa
+C 0x7939 no sube de la linea 34
+C 0x7948 su sitio en la pantalla
+C 0x7954 768 vueltas
+C 0x795A el viento de costado
+C 0x795D la palanca
+C 0x7960 las luces
+C 0x7963 ha llegado a la cubierta?
+C 0x7966 mal: se estrella
+C 0x7969 bien: aterrizado
+C 0x796C se ha dado contra la popa o el agua?
+C 0x7972 se ha pasado?
+C 0x797B una de cada cuatro
+C 0x7983 avanza
+C 0x798A una de cada ocho
+C 0x7999 lo que tarda depende del viento de frente
+C 0x79BC la fuerza, entre 8
+C 0x79C6 de donde sopla
+C 0x79CD aparta el avion
+C 0x79DF al pasar por 0 la palanca vuelve a llevarlo por el centro
+C 0x79EC una de cada cinco vueltas
+C 0x7A07 si nadie lo aguanta, el avion acaba cayendo
+C 0x7A18 la palanca
+C 0x7A1F patron 0x11 x 4: el avion recto
+C 0x7A22 izquierda
+C 0x7A2C el patron con el morro a un lado
+C 0x7A33 derecha
+C 0x7A38 arriba y abajo, una vez si y otra no
+C 0x7A4A arriba
+C 0x7A4E abajo
+C 0x7A58 su patron
+C 0x7A61 la altura cambia con lo deprisa que sube o baja
+C 0x7A79 mas deprisa
+C 0x7AA3 a partir de 0xCA esta la popa
+C 0x7AAA la altura de la cubierta
+C 0x7AB7 antes, el agua: linea 0x66
+C 0x7AC0 a partir de 0xDA hay cubierta debajo
+C 0x7ACB a que altura esta de ella
+C 0x7AD3 menos de 2: la toca
+C 0x7AE1 todavia vuela
+C 0x7AE5 sube o baja?
+C 0x7AEC bajando a 12 o mas, se parte
+C 0x7AF0 y tiene que ir por la linea
+C 0x7AF9 a menos de 2
+C 0x7AFD aterrizado
+C 0x7B00 subiendo, igual
+C 0x7B06 A = 3: estrellado en la cubierta
+C 0x7B0A a la 0xF1 se acaba el barco
+C 0x7B16 o se ha apartado 16 o mas
+C 0x7B1E 14, gris: bien; 6, rojo oscuro: mal
+C 0x7B2C menos de 2: centrado
+C 0x7B30 amarillo: corrige hacia ahi
+C 0x7B32 los colores de cuatro sprites
+C 0x7B41 el color esta en el cuarto byte
+C 0x7B47 las de altura, apagadas
+C 0x7B4F la altura buena para este punto: 0xEA80
+C 0x7B58 y la que lleva
+C 0x7B64 alto o bajo
+C 0x7B6C bien?
+C 0x7B73 un poco
+C 0x7B7B mas
+C 0x7B80 mucho
+C 0x7BA0 100 puntos
+C 0x7BA4 vuelve la cubierta
+C 0x7BA7 frena: cada paso, mas espera
+C 0x7BB3 el tono baja
+C 0x7BC7 hasta la X 160
+C 0x7BCF la frenada
+C 0x7BDD su estado: a remolque (bit 4) y al taller (bit 7)
+C 0x7BEF lo que tardara el taller: de 16 a 79...
+C 0x7BF4 ...mas el doble del color de su clase
+C 0x7BFD el camion viene a por el
+C 0x7C0B y ocupa una plaza
+C 0x7C0F la pila de antes
+C 0x7C21 su X
+C 0x7C27 le falta
+C 0x7C2B le sobra
+C 0x7C2D ya: fuera esa vuelta
+C 0x7C41 llego
+C 0x7C45 mirando arriba
+C 0x7C4D LA PRIMA: medio punto por cada vuelta en la linea buena
+C 0x7C58 de uno en uno, con pitido
+C 0x7C77 silencio
+C 0x7C7A y sigue la partida
+C 0x7C80 a la izquierda
+C 0x7C8A a la derecha
+C 0x7C94 hacia abajo
+C 0x7C9B mirando abajo
+C 0x7C9F hacia arriba
+C 0x7CB4 al agua
+C 0x7CC1 los dibujos del chapuzon
+C 0x7CC8 explota
+C 0x7CCD contra la popa
+C 0x7CCF los dibujos de los restos
+C 0x7CD9 tres puntos de danio
+C 0x7CE6 en la cubierta: explota alli mismo, con 2 puntos de danio
+C 0x7CF4 vuelve la cubierta
+C 0x7CF7 sin avion
+C 0x7D03 perdido
+C 0x7D1C el motor sube de tono
+C 0x7D2F hasta que sale por arriba o por la derecha
+C 0x7D41 ya no se ve
+C 0x7D49 el rugido
+C 0x7D50 y vuela otra vez, a un paso del barco; el deposito sigue como estaba
+C 0x7D7D los sprites guardados
+C 0x7D95 la cola
+C 0x7DAB el avion, al principio de la pista
+C 0x7DAE tanto como se haya apartado
+C 0x7DBB X
+C 0x7DC1 mirando a la derecha
+C 0x7DC5 su color
+C 0x7DCB y su punto del radar, fuera
+C 0x7DE3 sin antena
+C 0x7DEE guarda los 32 sprites
+C 0x7DFA y los esconde
+C 0x7E05 0xD25B: aviones de lado, luces, chapuzon y la popa
+C 0x7E11 borra de la fila 4 a la 12
+C 0x7E1E azul claro para el cielo
+C 0x7E26 a la derecha, el costado del cuadro
+C 0x7E49 estrellas o destellos: puntos sueltos
+C 0x7E54 cada uno en su byte
+C 0x7E5A los de abajo, sobre el agua
+C 0x7E71 el cuadro del centro, para las luces
+C 0x7E74 las siete lamparas apagadas
+C 0x7E8E 0xEB80: 16 sprites, 15 luces... y la popa, los tres ultimos
+C 0x7E9A el avion, todavia no
+C 0x7EAD algunos colores no se ven sobre el cielo: 5 pasa a 7...
+C 0x7EB7 ...12 a 3...
+C 0x7EBD ...y 13 a 9
+C 0x7EC6 la linea buena, punto a punto
+C 0x7ECA su altura
+C 0x7ED7 de 16 en 16
+C 0x7EE6 el puerto de datos
+C 0x7EE8 y el siguiente: el de ordenes
+C 0x7EEC bits 6 y 7 a 0: leer
+C 0x7F05 bit 6: escribir
+C 0x7F0E lo que falta
+C 0x7F17 uno a uno
+C 0x7F1A DE cuenta hacia atras
+C 0x7F33 bit 6: escribir
+C 0x7F42 lo mismo que RDVRM
+C 0x7F8D SCREEN 0: tinta y fondo van al registro 7
+C 0x7F91 los demas: el borde
+C 0x7F96 y si es SCREEN 1, ademas la tabla de colores
+C 0x7F97 los colores de SCREEN 1
+C 0x7F9E tinta x 16 + fondo
+C 0x7FA5 32 bytes
+C 0x7FBD registro 7
+C 0x7FCF bit 7: es un registro
+C 0x7FD7 y su copia, desde 0xF3DF
+C 0x7FF4 uno a uno
+C 0x7FF6 DE cuenta
+C 0x8012 uno a uno
+C 0x8014 DE cuenta
+C 0x8030 escribe uno
+C 0x8032 DE cuenta
+C 0x804D 0x1B00?
+C 0x8053 parpadea?
+C 0x805A la buena esta en 0xDEFE
+C 0x8069 la Y, que puede estar parpadeando
+C 0x8070 y los otros tres
+C 0x8072 los otros tres bytes
+C 0x8093 los otros tres bytes
+C 0x80A3 la direccion menos el principio de la tabla...
+C 0x80B3 ...entre 32
+C 0x80C1 MSB de la tabla de atributos
+C 0x80CE x 4
+C 0x80DE BC, lo que falta
+C 0x80F5 las veces
+C 0x80F8 el byte
+C 0x80FC uno menos
+C 0x8110 fin
+C 0x8112 una de cada 16 vueltas
+C 0x811F fuera de la zona, la cadencia vuelve a empezar
+C 0x8125 37 vueltas entre disparos
+C 0x812F los tres
+C 0x8134 en marcha?
+C 0x8145 hueco: si esta en la zona...
+C 0x814B ...y ya toca...
+C 0x8154 cada vez disparan antes: 6 vueltas menos
+C 0x815B hasta 7
+C 0x8166 61 pixeles a la derecha
+C 0x8170 o a la izquierda
+C 0x8176 32 por debajo
+C 0x817C o 28 por encima
+C 0x8185 en que lado esta mas lejos
+C 0x8196 respecto al centro de las islas
+C 0x81A3 el valor absoluto
+C 0x81C5 y en Y
+C 0x81C8 la mayor de las dos distancias llega entera; la otra, al azar
+C 0x81CE manda la X
+C 0x81D4 hasta 32
+C 0x81DE hasta 28
+C 0x81E7 manda la Y
+C 0x81EE hasta 61
+C 0x81FF lo apunta
+C 0x820D donde estaba
+C 0x820E borra el punto
+C 0x8211 ha llegado por la derecha?
+C 0x821D por la izquierda?
+C 0x8229 por abajo?
+C 0x8232 por arriba?
+C 0x823B ha llegado al centro?
+C 0x823F no: el punto nuevo
+C 0x8247 SI: dos puntos de danio
+C 0x8257 la explosion
+C 0x825A en un sitio al azar de la cubierta
+C 0x8265 X
+C 0x8269 hasta 168
+C 0x826C Y
+C 0x8276 hasta 80
+C 0x8279 se ve en la cubierta?
+C 0x8281 sprite 28
+C 0x828F su sitio
+C 0x829C 0xAE34: los ocho dibujos
+C 0x82A9 cuatro cuadros cada uno
+C 0x82C2 llevaba un avion a remolque?
+C 0x82C8 su sprite
+C 0x82D5 a menos de 10
+C 0x82E0 lo ha alcanzado
+C 0x82EF fuera
+C 0x82FF su plaza, libre
+C 0x8309 perdido
+C 0x831B y la explosion, fuera
+C 0x8328 y los que estaban aparcados?
+C 0x8335 el sonido que habia
+C 0x8357 0xEBE4: Y y X de las tres plazas
+C 0x835F a menos de 10 en Y
+C 0x8369 y en X
+C 0x8376 lo ha alcanzado
+C 0x8379 12 cuadros de ruido
+C 0x8384 que avion era
+C 0x8390 su sprite
+C 0x8393 de cual de los tres sprites
+C 0x8397 el siguiente
+C 0x839E su plaza y su sprite, libres
+C 0x83A6 perdido
+C 0x83AD fuera el sprite
+C 0x83C3 si no se ve la cubierta, en la copia
+C 0x83D2 si hay una foto, no
+C 0x83D7 ni en las cartas
+C 0x83ED negativo?
+C 0x83F1 0 menos HL
+C 0x83FC el tope
+C 0x83FE al azar, 0 a 31
+C 0x8400 baja hasta que quepa
+C 0x840B hasta que quepa
+C 0x841C solo en la cubierta
+C 0x8421 ni en el aterrizaje
+C 0x8426 cada cuanto
+C 0x8433 los que hay, un dibujo mas
+C 0x843A la hora...
+C 0x8440 ...y la velocidad...
+C 0x844C ...hacen que nazcan antes
+C 0x8458 y en que orden
+C 0x8465 un hueco
+C 0x8475 una fila, de 4 a 12
+C 0x8482 las columnas de mar de cada fila, en 0xEC64: 1F acaba cada una
+C 0x8485 cada lista acaba en 1F
+C 0x848E salta la lista entera
+C 0x8492 una al azar
+C 0x849B avanza B columnas
+C 0x84A5 vuelta a empezar la lista
+C 0x84AC nueve dibujos por delante: del 8 al 0
+C 0x84B2 fila y columna
+C 0x84BB quince
+C 0x84C3 un dibujo menos
+C 0x84C9 0xEC1C: nueve dibujos, el 0 vacio
+C 0x84CF la ola siguiente
+C 0x84D9 mezcla con JIFFY
+C 0x84E2 y con lo que salio la vez anterior
+C 0x84EC A, el resultado
+C 0xDF4C la direccion se mete en el call de mas abajo
+C 0xDF50 a la pila
+C 0xDF57 el resto de la rutina que ha llamado aqui
+C 0xDF5A y a su sitio
+C 0xECCE el cerrojo
+C 0xECD0 ya esta dentro
+C 0xECD2 cierra
+C 0xECD7 toca paso nuevo?
+C 0xECDA musica en marcha?
+C 0xECE0 cambia las notas
+C 0xECE3 volumenes y deslizamientos
+C 0xECE6 y las cuentas
+C 0xECE9 abre
+C 0xECED y sigue con el gancho de antes
+C 0xECF3 registros 0 y 1, 2 y 3 o 4 y 5
+C 0xECF9 el byte alto
+C 0xECFB el registro
+C 0xECFF si las interrupciones estaban abiertas
+C 0xED07 lo estaban: ya las ha abierto la BIOS
+C 0xED08 si estaban cerradas, que sigan
+C 0xED43 lo ultimo que se escribio en el registro 7: se guarda dentro de la propia instruccion
+C 0xED4B lleva los dos bits a su canal
+C 0xED51 una vez por canal
+C 0xED57 en el registro, 0 es abierto
+C 0xED76 un 0
+C 0xED7D de doce en doce
+C 0xED7F resta 12 y sube de octava
+C 0xED84 lo que se paso
+C 0xED8D 0xED0A: la octava mas grave
+C 0xED9A cada octava, la mitad
+C 0xEDA5 ocho bytes por instrumento, desde 0xF076
+C 0xEDB1 mas la tabla
+C 0xEDB5 FF: nada
+C 0xEDC0 0: silencio
+C 0xEDC4 de 80 en adelante, un instrumento
+C 0xEDC8 una nota: su tono
+C 0xEDCB solo tono
+C 0xEDD1 0xED28: el volumen
+C 0xEDD7 cierra el canal
+C 0xEDDD registros 8, 9 y 10
+C 0xEDE9 80 a secas: seguir igual
+C 0xEDEC su ficha
+C 0xEDEF la nota siguiente, si la hay
+C 0xEDF3 lo que pasa cuando acaba
+C 0xEDFE una nota de verdad?
+C 0xEE07 con tono
+C 0xEE0E con ruido
+C 0xEE12 registro 6
+C 0xEE1D los abre
+C 0xEE22 volumen 16: con la envolvente
+C 0xEE2A registros 11, 12 y 13
+C 0xEE55 bit 7: instrumento
+C 0xEE5B esta en la otra lista?
+C 0xEE5E entre las tres de la otra lista
+C 0xEE68 no es esa
+C 0xEE6E los tres canales
+C 0xEE70 el canal B
+C 0xEE7A el canal B
+C 0xEE8B los instrumentos prefieren uno que ya lleve envolvente
+C 0xEEA6 un canal libre y callado
+C 0xEEA9 un hueco
+C 0xEEB3 su volumen
+C 0xEEBC el siguiente
+C 0xEEBF o cualquiera libre
+C 0xEEC4 un hueco cualquiera
+C 0xEEC8 el siguiente
+C 0xEECD suya
+C 0xEEE0 nada
+C 0xEEE5 suena?
+C 0xEEFA el volumen, a que baje poco a poco
+C 0xEF00 o lo que diga su ficha
+C 0xEF21 busca un canal con envolvente
+C 0xEF28 16: con envolvente
+C 0xEF2D el siguiente
+C 0xEF32 y lo que sigue
+C 0xEF39 los que bajan de volumen a mano
+C 0xEF45 la cuenta, otra vez
+C 0xEF52 lo que baja cada vez
+C 0xEF5A llega a cero: cierra el canal
+C 0xEF6C registros 8, 9 y 10
+C 0xEF70 el registro del canal
+C 0xEF73 el siguiente
+C 0xEF81 la lista
+C 0xEF84 el gancho
+C 0xEF8E principio
+C 0xEF91 0000: se acabo
+C 0xEF95 final
+C 0xEFA1 calla
+C 0xEFA8 volumen general
+C 0xEFB1 FF: suena
+C 0xEFB8 calla los tres canales
+C 0xEFBF 0xED2C: FF si suena
+C 0xEFC8 ya estaba puesto el gancho
+C 0xEFCD guarda el gancho que habia en 0xEFF1
+C 0xEFD8 y pone el suyo
+C 0xEFE6 lo repone
+C 0xEFF7 el final
+C 0xF001 el principio de la tabla
+C 0xF00D DE bytes mas alla
+C 0xF013 no pasa del final
+C 0xF014 se queda ahi
+C 0xF031 las tres de ahora
+C 0xF03F tres bytes
+C 0xF057 los tres canales, en silencio
+C 0xF063 las notas de antes
+C 0xF066 toca?
+C 0xF06F avanza
+C 0xF17D la vuelta
+C 0xF186 y sigue por donde iba el que llamo
+C 0xF19D en el orden contrario
+C 0xF1B5 cuantos cuadros lleva
+C 0xF1B8 cuadros por paso
+C 0xF1BF otra vez desde 0
+C 0xF1C1 un paso mas
+C 0xF1C8 las demas, hacia 0
+C 0xF1C9 otra cuenta
+C 0xF1CD una menos
+C 0xF1EC por tres
+C 0xF1F5 el indicador P dice si estaban abiertas
+C 0xF1F7 no lo estaban: nada que hacer
+C 0xF1F8 la vuelta pasara por 0xF201
+C 0xF1FE cerradas
+C 0xF201 abiertas otra vez
+C 0x4032 0xFCC1: la ranura de la BIOS
+C 0x4062 0xD880: la ranura del cartucho
+C 0x406C 0xF3EA: fondo
+C 0x4071 0xF3E9: tinta
+C 0x4093 0xD881: teclado (0) o mando (1)
+C 0x410A 0xDECC: 1: hay una foto en el cuadro verde
+C 0x412B -> Lleva las decenas y pinta las ocho cifras de 0xDB97
+C 0x4165 0xDD64: 1: nadie puede aterrizar
+C 0x4171 -> Fila 6 del teclado
+C 0x4177 -> Fila 6 del teclado
+C 0x417D -> Fila 6 del teclado
+C 0x419E -> BC bytes de
+C 0x41A3 0xDD88: FF: la antena gira
+C 0x41A6 0xDD87: 1: hay que pintarla
+C 0x41AB 0xDD89: hacia que lado va
+C 0x41B0 0xDD88: FF: la antena gira
+C 0x41B3 0xDD87: 1: hay que pintarla
+C 0x41BB -> Al reves
+C 0x41C1 los patrones de los sprites
+C 0x41C7 -> BC bytes de
+C 0x41CC 0xDD88: FF: la antena gira
+C 0x41D8 0xDD86: los cuadros de la antena
+C 0x41E0 0xDD86: los cuadros de la antena
+C 0x41F5 0xDD87: 1: hay que pintarla
+C 0x41FF 0xDD89: hacia que lado va
+C 0x420C 0xDD87: 1: hay que pintarla
+C 0x4217 0xDD8A: los sprites guardados
+C 0x4223 0xDD8A: los sprites guardados
+C 0x4229 -> Al reves
+C 0x4232 0xDECC: 1: hay una foto en el cuadro verde
+C 0x423E 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x4243 -> Dice la grabacion A
+C 0x424C -> Los diez sprites de los aviones, de la VRAM a 0xDD8A
+C 0x424F -> el motor del camion, callado
+C 0x4254 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x4258 -> Dice la grabacion A
+C 0x425B -> La quita y repone los sprites de siempre
+C 0x4272 -> BC + 1 bytes a 0 desde HL
+C 0x4276 0xDD79: 1: hay que repintar la barra
+C 0x427E 0xDD71: las ocho lineas del caracter de la barra
+C 0x428D -> Las A lineas de abajo de un caracter, llenas
+C 0x4294 -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x42E6 0xDBA0: las decenas de las horas
+C 0x42F2 0xDE0A: la trampa: FF, el enemigo no derriba
+C 0x42F7 0xDD81: su color
+C 0x42FA 0xDD7D: el color de la antena, el original
+C 0x4312 -> HL, un texto acabado en $
+C 0x431D 0xDE18: el hueco de PAUSED
+C 0x4320 -> HL, un texto acabado en $
+C 0x4323 -> Media vuelta del parpadeo
+C 0x4334 0xDBA0: las decenas de las horas
+C 0x433F 0xDE18: el hueco de PAUSED
+C 0x4342 -> HL, un texto acabado en $
+C 0x4364 -> K + L + M + N en la pausa
+C 0x436D 0xDE1F: color, columna y fila en cada pantalla
+C 0x4397 0xDE0A: la trampa: FF, el enemigo no derriba
+C 0x439C 0xDD81: su color
+C 0x439F 0xDD7D: el color de la antena, el original
+C 0x43A7 0xDCC4: los estados de los diez aviones
+C 0x43BF -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x43C4 0xD90A: la letra 10
+C 0x43DB -> Un ret al que llaman dos sitios
+C 0x43E1 0xDD7E: el sprite de la antena
+C 0x43F2 0xDBAE: el mapa en uso
+C 0x43FF 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x4402 0xDB94: los tres sprites de cubierta
+C 0x4405 0xDB95: el segundo
+C 0x4408 0xDB96: el tercero
+C 0x440B 0xE718: su disparo
+C 0x440E 0xE71B: 1: ya ha salido el blanco
+C 0x4414 0xE6A0: las bombas del avion 10
+C 0x4417 0xEC1B: 1: no hay mar
+C 0x441B 0xDED5: la hora del tiempo pintado
+C 0x4423 0xDE3F: el viento de costado
+C 0x442A 0xDE41: la fuerza del viento
+C 0x4430 0xDE40: la direccion del viento
+C 0x4435 0xE6C2: el enemigo
+C 0x4449 -> BC + 1 bytes a 0 desde HL
+C 0x445B 0xDD46: los estados del principio
+C 0x446C 0xFC9E: JIFFY
+C 0x4481 -> BC + 1 bytes a 0 desde HL
+C 0x448A -> BC + 1 bytes a 0 desde HL
+C 0x4490 0xDCE3: la del segundo avion
+C 0x44A0 -> BC + 1 bytes a 0 desde HL
+C 0x44A9 -> BC + 1 bytes a 0 desde HL
+C 0x44B2 -> BC + 1 bytes a 0 desde HL
+C 0x44BF 0xDBB3: el mapa
+C 0x44C5 -> La pagina 0, el cartucho
+C 0x44D0 0xDBB3: el mapa
+C 0x44DB 0xFC9E: JIFFY
+C 0x44F4 0xDE28: la X del blanco
+C 0x44FE 0xDE29: la Y del blanco
+C 0x4504 0xDBAF: la X de la esquina de las islas
+C 0x4507 0xDBB1: la Y de la esquina de las islas
+C 0x4513 0xDE2A: las X de salida
+C 0x451A 0xDD65: la X del barco
+C 0x451E 0xDE32: las Y de salida
+C 0x4525 0xDD67: la Y del barco
+C 0x452B 0xDD6D: el rumbo del barco
+C 0x454C 0xE6A2: la bomba del 10 esta cayendo
+C 0x4554 0xDCC4: los estados de los diez aviones
+C 0x4562 -> el motor del camion, callado
+C 0x4582 0xE6A0: las bombas del avion 10
+C 0x4629 0xDCB5: el avion a remolque
+C 0x462C 0xDEC7: 1: hay un avion en el ascensor
+C 0x462F 0xDECC: 1: hay una foto en el cuadro verde
+C 0x4632 0xDEC8: el boton estaba apretado
+C 0x4635 0xDCB6: los aviones aparcados
+C 0x4638 0xDCB7: el de la plaza 2
+C 0x463B 0xDCB8: el de la plaza 1
+C 0x4650 -> BC y DE, limites en X e Y
+C 0x4655 0xDBA8: los dos puntos
+C 0x4658 0xDBAB: los otros dos puntos
+C 0x465F 0xDE47: y la otra
+C 0x4664 -> De
+C 0x466E -> A tinta, B fondo, C borde
+C 0x4676 0xF3E0: copia del registro 1
+C 0x4682 la tabla de nombres
+C 0x4685 -> HL, parejas
+C 0x468B la tabla de colores
+C 0x468E la tabla de nombres
+C 0x4691 -> HL, parejas
+C 0x469A los patrones de los sprites
+C 0x46A0 -> BC bytes de
+C 0x46A6 el sprite 0: la Y
+C 0x46AC -> Al reves
+C 0x46B4 -> Un ret
+C 0x46BE 0xDE47: y la otra
+C 0x46C3 -> De
+C 0x46CA 0xDE4B: y la otra
+C 0x46CF -> De
+C 0x46D6 0xDE4F: y la otra
+C 0x46DB -> De
+C 0x46E4 -> SHIP VEL
+C 0x46E7 -> WIND VEL
+C 0x46EA -> VEL
+C 0x46ED -> La casilla PLANES
+C 0x46F2 0xDD79: 1: hay que repintar la barra
+C 0x46F5 -> La barra DAMAGE
+C 0x46F8 -> El barquito del centro del cuadro verde, en 16 rumbos
+C 0x46FE 0xDD32: la cola
+C 0x4712 0xD912: las letras
+C 0x4715 -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x471B -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x4724 0xDCC4: los estados de los diez aviones
+C 0x4748 0xD912: las letras
+C 0x474B -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x4751 0xD912: las letras
+C 0x4754 -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x475C 0xDD33: el segundo de la cola
+C 0x475F 0xDD32: la cola
+C 0x4768 0xDD3B: el ultimo de la cola
+C 0x47A4 0xDE3D: la cuenta de babor
+C 0x47AA 0xDE3D: la cuenta de babor
+C 0x47C2 0xDD6E: la velocidad del barco
+C 0x47DA 0xDE3C: la cuenta de estribor
+C 0x47E0 0xDE3C: la cuenta de estribor
+C 0x47EB 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x47F0 -> la aguja SHIP ANG
+C 0x47F3 -> El barquito del centro del cuadro verde, en 16 rumbos
+C 0x47F7 0xDE3B: la cuenta del acelerador
+C 0x47FB 0xDE3B: la cuenta del acelerador
+C 0x4808 0xDD6E: la velocidad del barco
+C 0x480F -> SHIP VEL
+C 0x4813 0xDE3B: la cuenta del acelerador
+C 0x4817 0xDE3B: la cuenta del acelerador
+C 0x4823 0xDD6E: la velocidad del barco
+C 0x4828 0xDE44: la cuenta del cambio de fuerza
+C 0x4854 -> WIND VEL
+C 0x4860 -> WIND VEL
+C 0x4863 0xDD6D: el rumbo del barco
+C 0x487C 0xDE41: la fuerza del viento
+C 0x4895 0xDE41: la fuerza del viento
+C 0x48A0 0xDD6D: el rumbo del barco
+C 0x48BB 0xDE41: la fuerza del viento
+C 0x48D4 0xDE41: la fuerza del viento
+C 0x48DC 0xDE42: el viento de frente
+C 0x48E2 0xDE40: la direccion del viento
+C 0x48F2 0xDE42: el viento de frente
+C 0x48FE 0xDE42: el viento de frente
+C 0x490C 0xDE42: el viento de frente
+C 0x4913 0xDE43: la cuenta del cambio de direccion
+C 0x4930 0xDE40: la direccion del viento
+C 0x4943 0xDE49: una punta de la del viento
+C 0x4947 0xDE4B: y la otra
+C 0x494A 0xDD6D: el rumbo del barco
+C 0x4951 0xDE3E: el viento respecto al rumbo
+C 0x4955 0xDB3C: el centro de la aguja de costado
+C 0x4958 0xDE4D: una punta de la de costado
+C 0x495C 0xDE4F: y la otra
+C 0x495F -> Borra la linea BC-HL y pinta la del angulo D alrededor de la X A
+C 0x4962 0xDE4D: una punta de la de costado
+C 0x4966 0xDE4F: y la otra
+C 0x496A -> El viento respecto al barco
+C 0x496D 0xDE45: una punta de la aguja del rumbo
+C 0x4971 0xDE47: y la otra
+C 0x4974 0xDD6D: el rumbo del barco
+C 0x4978 0xDB3A: el centro de la aguja del rumbo
+C 0x497B -> Borra la linea BC-HL y pinta la del angulo D alrededor de la X A
+C 0x497E 0xDE45: una punta de la aguja del rumbo
+C 0x4982 0xDE47: y la otra
+C 0x498F -> De
+C 0x49E7 0xDE56: los pasos del barco
+C 0x4A11 0xDD69: lo que se ha movido en X
+C 0x4A14 0xDD6B: lo que se ha movido en Y
+C 0x4A28 0xDD65: la X del barco
+C 0x4A39 0xDD6B: lo que se ha movido en Y
+C 0x4A3D 0xDD67: la Y del barco
+C 0x4A43 0xDD6E: la velocidad del barco
+C 0x4A46 -> Los 14 registros, a 0xDF9C
+C 0x4A4F -> Dice la grabacion A
+C 0x4A58 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x4A5C -> SHIP VEL
+C 0x4A5F 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x4A63 -> El barquito del centro del cuadro verde, en 16 rumbos
+C 0x4A6B -> el barco, en la carta
+C 0x4A6E 0xDCC4: los estados de los diez aviones
+C 0x4A85 su X, el byte bajo
+C 0x4A8E su Y, el byte alto
+C 0x4A91 0xDD6B: lo que se ha movido en Y
+C 0x4A96 su Y, el byte bajo
+C 0x4A99 su Y, el byte alto
+C 0x4AA2 0xDD65: la X del barco
+C 0x4AA5 0xDBAF: la X de la esquina de las islas
+C 0x4ABC 0xDD65: la X del barco
+C 0x4ACF 0xDD67: la Y del barco
+C 0x4AD2 0xDBB1: la Y de la esquina de las islas
+C 0x4AE9 0xDD67: la Y del barco
+C 0x4B01 0xDD6F: si esta en la zona de las islas, y por que lados
+C 0x4B07 -> Dice la grabacion A
+C 0x4B0C -> Dice la grabacion A
+C 0x4B11 -> Dice la grabacion A
+C 0x4B16 0xDD6F: si esta en la zona de las islas, y por que lados
+C 0x4B1A 0xDECC: 1: hay una foto en el cuadro verde
+C 0x4B30 -> WRTVRM
+C 0x4B35 -> WRTVRM
+C 0x4B3B -> WRTVRM
+C 0x4B41 -> WRTVRM
+C 0x4B6A -> que los registros, salvo A, vuelvan como estaban
+C 0x4B73 0xDBA5: las unidades de los segundos
+C 0x4B77 0xDE7D: el segundo pintado
+C 0x4B7D 0xDE7D: el segundo pintado
+C 0x4B83 0xDBA0: las decenas de las horas
+C 0x4BA6 -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x4BB2 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x4BC3 0xDE8D: las orillas izquierda y derecha
+C 0x4BD2 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x4BE0 0xDE9D: las orillas de arriba y abajo
+C 0x4BEE -> A <> 0
+C 0x4BF3 -> el motor del camion, en marcha
+C 0x4BF8 -> el motor del camion, callado
+C 0x4C10 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x4C33 -> Un octavo de vuelta, con lo que lleve detras
+C 0x4C3B -> Un octavo de vuelta, con lo que lleve detras
+C 0x4C47 el patron del sprite 0
+C 0x4C4A -> WRTVRM
+C 0x4C4E 0xDCB5: el avion a remolque
+C 0x4C57 -> HL, su sprite en la VRAM
+C 0x4C63 -> WRTVRM
+C 0x4C6A -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x4C7E -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x4C85 -> WRTVRM
+C 0x4C8B -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x4C92 -> WRTVRM
+C 0x4C9D -> HH
+C 0x4CAA -> que los registros, salvo A, vuelvan como estaban
+C 0x4CB4 0xDE8C: 1: el motor suena
+C 0x4CBA -> Los 14 registros desde HL
+C 0x4CBE -> que los registros, salvo A, vuelvan como estaban
+C 0x4CC7 0xDE8C: 1: el motor suena
+C 0x4CCC -> que los registros, salvo A, vuelvan como estaban
+C 0x4CFA -> A <> 0
+C 0x4CFF 0xDEC8: el boton estaba apretado
+C 0x4D05 -> A <> 0
+C 0x4D0A 0xDEC8: el boton estaba apretado
+C 0x4D2E 0xDEC7: 1: hay un avion en el ascensor
+C 0x4D38 0xDD32: la cola
+C 0x4D61 -> De DE a la VRAM en HL
+C 0x4D73 los patrones E0 a FF
+C 0x4D79 -> BC bytes de
+C 0x4D83 -> WRTVRM
+C 0x4D89 -> WRTVRM
+C 0x4D8F -> WRTVRM
+C 0x4D97 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x4DAD -> WRTVRM
+C 0x4DB3 0xDECA: su sprite
+C 0x4DB9 0xDEC9: el avion que sube
+C 0x4DBF -> Los aviones que hay abajo, en orden de subida
+C 0x4DC5 -> D y E, fila y columna del sprite B, en casillas de 8
+C 0x4DD2 0xDCB6: los aviones aparcados
+C 0x4DE0 -> HL, el estado del avion a remolque
+C 0x4DF0 0xDECF: las tres plazas
+C 0x4E15 -> D y E, fila y columna del sprite B, en casillas de 8
+C 0x4E38 -> HL, el estado del avion a remolque
+C 0x4E51 0xDECF: las tres plazas
+C 0x4E6B -> WRTVRM
+C 0x4E7A -> WRTVRM
+C 0x4E7F -> WRTVRM
+C 0x4E83 0xDECC: 1: hay una foto en el cuadro verde
+C 0x4E86 -> El cuadro verde vacio, con el barco y todo lo que vuela
+C 0x4E9C -> HL, el estado del avion a remolque
+C 0x4EBC los patrones E0 a FF
+C 0x4EC2 -> BC bytes de
+C 0x4ED1 0xDB94: los tres sprites de cubierta
+C 0x4EE1 -> WRTVRM
+C 0x4EE6 0xDECA: su sprite
+C 0x4EEB -> WRTVRM
+C 0x4EF1 -> WRTVRM
+C 0x4EFC -> WRTVRM
+C 0x4F02 -> WRTVRM
+C 0x4F0D -> WRTVRM
+C 0x4F17 0xDCB5: el avion a remolque
+C 0x4F1E 0xDCB5: el avion a remolque
+C 0x4F21 -> Los aviones que hay abajo, en orden de subida
+C 0x4F25 0xDECC: 1: hay una foto en el cuadro verde
+C 0x4F28 -> El cuadro verde vacio, con el barco y todo lo que vuela
+C 0x4F4F el patron del sprite 2
+C 0x4F55 -> WRTVRM
+C 0x4F5C -> WRTVRM
+C 0x4F62 -> WRTVRM
+C 0x4F67 el sprite 0: la Y
+C 0x4F6A -> WRTVRM
+C 0x4F70 -> WRTVRM
+C 0x4F76 -> WRTVRM
+C 0x4F7A 0xDECC: 1: hay una foto en el cuadro verde
+C 0x4F7D -> El cuadro vacio, verde
+C 0x4F80 -> El barquito del centro del cuadro verde, en 16 rumbos
+C 0x4F83 -> los misiles contra el barco
+C 0x4F8E -> WRTVRM
+C 0x4F91 -> Unas 1
+C 0x4F96 -> WRTVRM
+C 0x4FA0 -> Unas 1
+C 0x4FA5 -> En la VRAM
+C 0x4FAC -> WRTVRM
+C 0x4FAF -> Unas 1
+C 0x4FB4 -> WRTVRM
+C 0x4FB8 -> el silbido de la catapulta
+C 0x4FBD 0xDD64: 1: nadie puede aterrizar
+C 0x4FCC 0xDE8C: 1: el motor suena
+C 0x4FD6 0xDECD: la pila, para volver del despegue
+C 0x4FE2 -> los misiles contra el barco
+C 0x4FE5 -> el barco avanza
+C 0x4FE8 -> HH
+C 0x4FF7 -> Unas 1
+C 0x4FFB 0xDD64: 1: nadie puede aterrizar
+C 0x4FFF -> que los registros, salvo A, vuelvan como estaban
+C 0x5008 -> HH
+C 0x501D 0xDEC7: 1: hay un avion en el ascensor
+C 0x5020 -> HH
+C 0x5024 -> El cuadro vacio, verde
+C 0x5027 -> El barquito del centro del cuadro verde, en 16 rumbos
+C 0x502A -> Mueve los diez y los pinta en la pantalla que toque
+C 0x502D -> los misiles contra el barco
+C 0x5033 0xDB94: los tres sprites de cubierta
+C 0x5046 0xDCB5: el avion a remolque
+C 0x504A -> HL, el estado del avion a remolque
+C 0x505A 0xDEC7: 1: hay un avion en el ascensor
+C 0x5065 -> WRTVRM
+C 0x506B -> WRTVRM
+C 0x5077 -> WRTVRM
+C 0x507A -> HH
+C 0x507D -> Mueve los diez y los pinta en la pantalla que toque
+C 0x5080 -> los misiles contra el barco
+C 0x5084 los patrones E0 a FF
+C 0x5087 0xDABA: el avion en los cuatro tamanios
+C 0x5090 -> BC bytes de
+C 0x5095 -> lo que dura un dibujo
+C 0x509B los patrones E0 a FF
+C 0x509E 0xDB1A: el tamanio mas grande
+C 0x50A7 -> BC bytes de
+C 0x50AE -> lo que dura un dibujo
+C 0x50B4 -> que los registros, salvo A, vuelvan como estaban
+C 0x50BD -> HH
+C 0x50C7 -> que los registros, salvo A, vuelvan como estaban
+C 0x50CC -> D y E, fila y columna del sprite B, en casillas de 8
+C 0x50DF 0xDD6E: la velocidad del barco
+C 0x50E2 -> A, en decimal, en
+C 0x50E5 -> El viento respecto al barco
+C 0x50EC 0xDE41: la fuerza del viento
+C 0x50EF -> A, en decimal, en
+C 0x50F6 0xDE42: el viento de frente
+C 0x50F9 -> A, en decimal, en
+C 0x5109 0xD912: las letras
+C 0x510C -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x5111 -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x511D 0xDBA1: las unidades de las horas
+C 0x5121 0xDED5: la hora del tiempo pintado
+C 0x5126 0xDB4B: tres bytes antes de la tabla del tiempo
+C 0x513E 0xDED6: los colores del tiempo
+C 0x5144 0xD912: las letras
+C 0x5149 -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x515A -> BC + 1 bytes a 0 desde HL
+C 0x5163 -> BC + 1 bytes a 0 desde HL
+C 0x5172 0xDA92: la carta de 16 x 16 puntos
+C 0x5175 0xE538: la carta de 32 x 32 puntos
+C 0x5188 -> La pagina 0, el cartucho
+C 0x51E1 0xD912: las letras
+C 0x51EA -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x520A 0xDCB6: los aviones aparcados
+C 0x520D -> esa plaza
+C 0x5211 -> esa plaza
+C 0x5215 -> esa plaza
+C 0x5220 0xDCC4: los estados de los diez aviones
+C 0x5235 -> A = 0 si los sprites B y C estan a menos de E en Y y de D en X
+C 0x5249 0xDECC: 1: hay una foto en el cuadro verde
+C 0x524C -> El cuadro verde vacio, con el barco y todo lo que vuela
+C 0x5263 -> esa plaza, con el avion a remolque
+C 0x5267 -> esa plaza, con el avion a remolque
+C 0x526B -> esa plaza, con el avion a remolque
+C 0x5276 0xDCC4: los estados de los diez aviones
+C 0x528B -> A = 0 si los sprites B y C estan a menos de E en Y y de D en X
+C 0x529A 0xDCB5: el avion a remolque
+C 0x52A1 -> El sprite A, y su plaza
+C 0x52A5 -> El sprite A, y su plaza
+C 0x52A9 0xDECC: 1: hay una foto en el cuadro verde
+C 0x52AC -> El cuadro verde vacio, con el barco y todo lo que vuela
+C 0x52B8 el sprite 0: la Y
+C 0x52C8 0xDB94: los tres sprites de cubierta
+C 0x52D6 -> A = 0 si los sprites B y C estan a menos de E en Y y de D en X
+C 0x52E3 -> El sprite C revienta
+C 0x52E7 -> El sprite A, y su plaza
+C 0x52EB -> que los registros, salvo A, vuelvan como estaban
+C 0x5301 0xDD70: los danios
+C 0x5304 0xDD79: 1: hay que repintar la barra
+C 0x5308 0xDEDF: la espera entre dibujos
+C 0x5312 -> lo que dura un dibujo de la explosion
+C 0x5315 0xDEE1: el dibujo de la explosion
+C 0x531E -> que los registros, salvo A, vuelvan como estaban
+C 0x532D 0xDD70: los danios
+C 0x5330 0xDD79: 1: hay que repintar la barra
+C 0x5335 -> El sprite A
+C 0x533D -> El sprite A
+C 0x5340 -> el dibujo que sigue
+C 0x5343 -> lo que dura un dibujo de la explosion
+C 0x5346 -> el dibujo que sigue
+C 0x5349 -> lo que dura un dibujo de la explosion
+C 0x534C -> el dibujo que sigue
+C 0x534F -> lo que dura un dibujo de la explosion
+C 0x5355 -> Los 14 registros desde HL
+C 0x5358 -> el dibujo que sigue
+C 0x535B -> Cambia de una explosion a la otra
+C 0x535E -> el dibujo que sigue
+C 0x5361 -> Cambia de una explosion a la otra
+C 0x5364 -> lo que dura un dibujo de la explosion
+C 0x5367 0xDEE1: el dibujo de la explosion
+C 0x536D -> Cambia de una explosion a la otra
+C 0x5370 -> el dibujo que sigue
+C 0x5373 -> lo que dura un dibujo de la explosion
+C 0x5376 -> el dibujo que sigue
+C 0x5379 -> lo que dura un dibujo de la explosion
+C 0x537C -> el dibujo que sigue
+C 0x537F -> lo que dura un dibujo de la explosion
+C 0x5385 -> que los registros, salvo A, vuelvan como estaban
+C 0x538B 0xDEDF: la espera entre dibujos
+C 0x538F 0xDD70: los danios
+C 0x5394 0xDD70: los danios
+C 0x5397 0xDD79: 1: hay que repintar la barra
+C 0x539C -> El sprite A
+C 0x539F -> Cambia de una explosion a la otra
+C 0x53A4 -> El sprite A
+C 0x53A7 0xDEE7: el sonido de la explosion
+C 0x53AA -> Los 14 registros desde HL
+C 0x53AD -> el dibujo que sigue
+C 0x53B0 -> Cambia de una explosion a la otra
+C 0x53B3 -> el dibujo que sigue
+C 0x53B6 -> Cambia de una explosion a la otra
+C 0x53B9 -> lo que dura un dibujo de la explosion
+C 0x53BC 0xDEE1: el dibujo de la explosion
+C 0x53C5 0xDEE1: el dibujo de la explosion
+C 0x53C9 0xDEE2: el de la otra
+C 0x53D0 0xDEE2: el de la otra
+C 0x53D3 0xDEE3: su sprite
+C 0x53DA 0xDEE5: el sprite de la otra
+C 0x53DD 0xDEE3: su sprite
+C 0x53E9 los patrones E0 a FF
+C 0x53EF -> BC bytes de
+C 0x53FA el sprite 0: la Y
+C 0x5405 0xDEE3: su sprite
+C 0x540C 0xDEE1: el dibujo de la explosion
+C 0x540F 0xDEE3: su sprite
+C 0x5412 -> WRTVRM
+C 0x5415 0xDEE1: el dibujo de la explosion
+C 0x541A 0xDEE1: el dibujo de la explosion
+C 0x5421 los patrones E0 a FF
+C 0x5427 -> BC bytes de
+C 0x542A -> lo que dura un dibujo de la explosion
+C 0x5433 0xDE8C: 1: el motor suena
+C 0x5436 -> el motor del camion, en marcha
+C 0x543A 0xDEE7: el sonido de la explosion
+C 0x543D -> Los 14 registros desde HL
+C 0x5441 -> que los registros, salvo A, vuelvan como estaban
+C 0x5444 0xDEDF: la espera entre dibujos
+C 0x544B -> HH
+C 0x545D 0xDEF6: el gancho de antes
+C 0x5468 0xFD9A: el gancho H.KEYI
+C 0x5474 0xDEF5: 1: hay sprites que parpadean
+C 0x547D 0xDEF5: 1: hay sprites que parpadean
+C 0x5482 0xDEF6: el gancho de antes
+C 0x5485 0xFD9A: el gancho H.KEYI
+C 0x548F 0xDEFC: el sprite del cursor
+C 0x5495 -> Escribe A en HL sin tocar las interrupciones
+C 0x5498 0xDEFF: el sprite del blanco o del barco
+C 0x549E -> Escribe A en HL sin tocar las interrupciones
+C 0x54A3 0xDEFE: la Y del cursor
+C 0x54A6 0xDF01: su Y
+C 0x54AA 0xDEF5: 1: hay sprites que parpadean
+C 0x54AE 0xDEFB: cuadro par o impar
+C 0x54B2 0xDEFB: cuadro par o impar
+C 0x54BC 0xDEFE: la Y del cursor
+C 0x54C3 -> Escribe A en HL sin tocar las interrupciones
+C 0x54C9 0xDF01: su Y
+C 0x54D0 -> Escribe A en HL sin tocar las interrupciones
+C 0x54D9 0xDEFE: la Y del cursor
+C 0x54DE -> Escribe A en HL sin tocar las interrupciones
+C 0x54E1 0xDEFF: el sprite del blanco o del barco
+C 0x54E4 0xDF01: su Y
+C 0x54E9 -> Escribe A en HL sin tocar las interrupciones
+C 0x5513 0xDCC4: los estados de los diez aviones
+C 0x5517 0xDF1A: pasos de mas ya dados
+C 0x551A 0xDF1B: 1: se ha movido
+C 0x551D 0xDF16: el avion de esta vuelta
+C 0x5520 0xDF18: los que quedan
+C 0x5534 -> El avion a remolque se queda pegado
+C 0x553A -> Un avion que esta abajo, en reparacion
+C 0x5544 0xDF16: el avion de esta vuelta
+C 0x555C 0xDF1A: pasos de mas ya dados
+C 0x5565 0xDF18: los que quedan
+C 0x5572 0xDF16: el avion de esta vuelta
+C 0x557E 0xDF18: los que quedan
+C 0x55A5 -> Los aviones que hay abajo, en orden de subida
+C 0x55AC -> que los registros, salvo A, vuelvan como estaban
+C 0x55B0 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x55C3 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x55DE -> WRTVRM
+C 0x55E6 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x55E9 el estado del avion
+C 0x55ED -> WRTVRM
+C 0x55F3 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x55FA -> WRTVRM
+C 0x560C 0xDF1B: 1: se ha movido
+C 0x560F su cuenta
+C 0x5618 la cuenta fina del combustible
+C 0x5629 -> Dice la grabacion A
+C 0x562E -> Dice la grabacion A
+C 0x5633 -> Dice la grabacion A
+C 0x5638 -> Dice la grabacion A
+C 0x563F -> los registros del PSG, como estaban
+C 0x5678 su X, el byte bajo
+C 0x567E su X, el byte bajo
+C 0x5681 su X, el byte alto
+C 0x5687 su X, el byte alto
+C 0x5690 0xDF1E: los 16 pasos
+C 0x569C su Y, el byte bajo
+C 0x569F su Y, el byte alto
+C 0x56A5 su Y, el byte alto
+C 0x56A9 0xDF12: 1: esta en el borde
+C 0x56B1 -> Una sola vez por salida
+C 0x56B6 -> Una sola vez por salida
+C 0x56B9 su X, el byte alto
+C 0x56BE -> Una sola vez por salida
+C 0x56C3 -> Una sola vez por salida
+C 0x56CC ya avisado del borde
+C 0x56D0 su Y, el byte alto
+C 0x56DA su X, el byte alto
+C 0x56E5 el estado del avion
+C 0x56EF 0xDF12: 1: esta en el borde
+C 0x56F8 0xDD64: 1: nadie puede aterrizar
+C 0x5704 -> Dice la grabacion A
+C 0x5709 -> Dice la grabacion A
+C 0x570E -> Dice la grabacion A
+C 0x572E -> Dice la grabacion A
+C 0x5733 -> Dice la grabacion A
+C 0x5736 -> los registros del PSG, como estaban
+C 0x574C 0xDF13: la distancia en X
+C 0x574F 0xDF14: la distancia en Y
+C 0x5755 0xDD66: el byte alto de la X del barco
+C 0x575F 0xDF13: la distancia en X
+C 0x576A 0xDD68: el byte alto de la Y del barco
+C 0x5774 0xDF14: la distancia en Y
+C 0x577C 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x578B su X, el byte bajo
+C 0x578E su X, el byte alto
+C 0x57A8 0xDF1C: la X en la pantalla
+C 0x57AF su Y, el byte bajo
+C 0x57B2 su Y, el byte alto
+C 0x57CC 0xDF1D: la Y en la pantalla
+C 0x57DE su X, el byte bajo
+C 0x57E1 su X, el byte alto
+C 0x57E4 su Y, el byte bajo
+C 0x57E7 su Y, el byte alto
+C 0x57F3 0xDF1D: la Y en la pantalla
+C 0x57F9 el estado del avion
+C 0x5808 su X, el byte bajo
+C 0x580B su X, el byte alto
+C 0x5816 -> HL = -HL
+C 0x5834 0xDF1C: la X en la pantalla
+C 0x5837 0xDD67: la Y del barco
+C 0x583A su Y, el byte bajo
+C 0x583D su Y, el byte alto
+C 0x5872 0xDF1D: la Y en la pantalla
+C 0x587B 0xDECC: 1: hay una foto en el cuadro verde
+C 0x5890 0xDF1D: la Y en la pantalla
+C 0x589A -> WRTVRM
+C 0x589E 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x58A8 su rumbo
+C 0x58B5 -> WRTVRM
+C 0x58BC 0xDCC4: los estados de los diez aviones
+C 0x58D3 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x58DC -> WRTVRM
+C 0x58E7 el sprite 9
+C 0x58F4 -> WRTVRM
+C 0x591A -> que los registros, salvo A, vuelvan como estaban
+C 0x592A -> A = lo que hay en HL
+C 0x592F -> HL, el byte de la VRAM, y C, el bit
+C 0x5932 -> A = lo que hay en HL
+C 0x5936 -> A en HL
+C 0x593A -> HL, el byte de la VRAM, y C, el bit
+C 0x5941 -> A = lo que hay en HL
+C 0x5945 -> A en HL
+C 0x5949 -> HL, el byte de la VRAM, y C, el bit
+C 0x594C -> A = lo que hay en HL
+C 0x5950 -> A en HL
+C 0x5972 -> que los registros, salvo A, vuelvan como estaban
+C 0x5999 0xDF3E: la fuente
+C 0x59C4 -> A en HL
+C 0x59C9 -> que los registros, salvo A, vuelvan como estaban
+C 0x59CD 0xF3E9: tinta
+C 0x59D1 0xF3EA: fondo
+C 0x59D5 0xF3EB: borde
+C 0x59E1 -> que los registros, salvo A, vuelvan como estaban
+C 0x5A04 0xDF40: el mando elegido
+C 0x5A0A 0xDF40: el mando elegido
+C 0x5A0F 0xDF40: el mando elegido
+C 0x5A16 -> que los registros, salvo A, vuelvan como estaban
+C 0x5A27 0xDF41: de GTSTCK a bits
+C 0x5A42 0xDF4A: los bits de las teclas del barco
+C 0x5A47 0xDF4A: los bits de las teclas del barco
+C 0x5A53 0xDF4A: los bits de las teclas del barco
+C 0x5A58 0xDF4A: los bits de las teclas del barco
+C 0x5A64 0xDF4A: los bits de las teclas del barco
+C 0x5A69 0xDF4A: los bits de las teclas del barco
+C 0x5A75 0xDF4A: los bits de las teclas del barco
+C 0x5A7A 0xDF4A: los bits de las teclas del barco
+C 0x5A7D 0xDF4A: los bits de las teclas del barco
+C 0x5A82 -> que los registros, salvo A, vuelvan como estaban
+C 0x5A93 0xD881: teclado (0) o mando (1)
+C 0x5AD7 0xD912: las letras
+C 0x5ADC -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x5AEB el sprite 0: la Y
+C 0x5AEF -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x5AFA -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x5B05 -> que los registros, salvo A, vuelvan como estaban
+C 0x5B09 0xDF6E: el modo de pintar
+C 0x5B0C 0xDF62: un extremo de la recta
+C 0x5B10 0xDF6C: el otro extremo
+C 0x5B1F 0xDF68: la distancia mayor
+C 0x5B23 0xDF66: el paso recto
+C 0x5B26 0xDF64: el paso en diagonal
+C 0x5B2D 0xDF69: la menor
+C 0x5B31 0xDF65: su X
+C 0x5B35 0xDF67: su X
+C 0x5B38 0xDF6B: su byte alto
+C 0x5B45 0xDF68: la distancia mayor
+C 0x5B49 0xDF66: el paso recto
+C 0x5B4C 0xDF65: su X
+C 0x5B4F 0xDF67: su X
+C 0x5B55 0xDF6A: el error
+C 0x5B5A 0xDF62: un extremo de la recta
+C 0x5B5F 0xDF6E: el modo de pintar
+C 0x5B64 -> Un punto en X = D, Y = E
+C 0x5B6A 0xDF69: la menor
+C 0x5B74 0xDF68: la distancia mayor
+C 0x5B80 0xDF64: el paso en diagonal
+C 0x5BA0 -> que los registros, salvo A, vuelvan como estaban
+C 0x5BA8 0xD912: las letras
+C 0x5BAB -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x5BB3 -> que los registros, salvo A, vuelvan como estaban
+C 0x5BBC el sprite 0: la Y
+C 0x5BC8 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x5BCD -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x5BDC -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x5BE1 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x5BEF -> que los registros, salvo A, vuelvan como estaban
+C 0x5BF3 0xFCAF: el modo de pantalla
+C 0x5C08 los patrones de los sprites
+C 0x5C0B -> Llena de A BC bytes desde HL
+C 0x5C10 -> que los registros, salvo A, vuelvan como estaban
+C 0x5C14 0xF3E0: copia del registro 1
+C 0x5C1C -> B en el registro C
+C 0x5C21 -> que los registros, salvo A, vuelvan como estaban
+C 0x5C25 0xF3E0: copia del registro 1
+C 0x5C2D -> B en el registro C
+C 0x5C32 -> que los registros, salvo A, vuelvan como estaban
+C 0x5C7B 0xDF9B: 15 o 0
+C 0x5C90 0xDF9B: 15 o 0
+C 0x5CA1 -> que los registros, salvo A, vuelvan como estaban
+C 0x5CA5 0xDF9C: los registros guardados
+C 0x5CB4 -> que los registros, salvo A, vuelvan como estaban
+C 0x5CB8 0xDF9C: los registros guardados
+C 0x5CD2 -> Lo que hace ENASLT, sin la BIOS
+C 0x5CDD -> Lo que hace ENASLT, sin la BIOS
+C 0x5CEA 0xFCC1: la ranura de la BIOS
+C 0x5D01 -> Lo que hace ENASLT, sin la BIOS
+C 0x5DB0 -> dibuja la carta
+C 0x5DBD 0xE5D9: el boton estaba apretado
+C 0x5DC0 0xE5DA: el avion elegido, en numero de sprite
+C 0x5DC5 0xDFB1: de tres en tres
+C 0x5DCA -> A <> 0
+C 0x5DCD -> A, los bits de la palanca
+C 0x5DD6 -> quedan aviones, bombarderos y bombas?
+C 0x5DD9 -> La barra DAMAGE
+C 0x5DDC -> 1 y 2 en las horas
+C 0x5DE5 -> Lleva las decenas y pinta las ocho cifras de 0xDB97
+C 0x5DEB -> Uno cada vez, solo sobre las islas
+C 0x5DEE -> el disparo del enemigo
+C 0x5DF1 -> Cada 56 vueltas elige a cual de los aviones va a por el
+C 0x5DF4 -> Cada 32 vueltas, 22,5 grados hacia su presa
+C 0x5DFD -> STOP abandona la partida
+C 0x5E0E 0xDFB1: de tres en tres
+C 0x5E21 0xDFB1: de tres en tres
+C 0x5E32 -> El camion, en su sitio y con sus limites
+C 0x5E35 -> La pantalla del portaaviones, entera
+C 0x5E38 -> Los aviones que hay abajo, en orden de subida
+C 0x5E3B -> Al reves
+C 0x5E3F 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x5E44 -> Dice la grabacion A
+C 0x5E4F 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x5E59 -> que los registros, salvo A, vuelvan como estaban
+C 0x5E5C 0xDFB2: los limites en X
+C 0x5E60 0xDFB4: los limites en Y
+C 0x5E64 0xDFB6: la Y del principio
+C 0x5E6D 0xDFB8: el paso en X
+C 0x5E7B 0xDFB9: el paso en Y
+C 0x5E8F 0xDFBB: el color
+C 0x5E9A el sprite 0: la Y
+C 0x5E9E 0xDFBD: su sprite en la VRAM
+C 0x5EA4 -> WRTVRM
+C 0x5EAB -> WRTVRM
+C 0x5EB6 -> WRTVRM
+C 0x5EBD -> WRTVRM
+C 0x5EC3 0xDFBC: si es fijo
+C 0x5EC6 0xDFBD: su sprite en la VRAM
+C 0x5ECC 0xDFB6: la Y del principio
+C 0x5ECF 0xDEFE: la Y del cursor
+C 0x5ED4 0xDFBF: una vuelta si y otra no
+C 0x5ED8 -> que los registros, salvo A, vuelvan como estaban
+C 0x5EDD 0xDFBC: si es fijo
+C 0x5EEA -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x5EF0 -> WRTVRM
+C 0x5EF8 0xDFBF: una vuelta si y otra no
+C 0x5F01 -> a la izquierda
+C 0x5F08 -> a la derecha
+C 0x5F0F -> arriba
+C 0x5F15 -> abajo
+C 0x5F1D 0xDFBD: su sprite en la VRAM
+C 0x5F21 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x5F32 -> WRTVRM
+C 0x5F36 0xDFBD: su sprite en la VRAM
+C 0x5F3A -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x5F3D 0xDFB8: el paso en X
+C 0x5F44 0xDFB3: el limite derecho
+C 0x5F4B -> WRTVRM
+C 0x5F4F 0xDFBD: su sprite en la VRAM
+C 0x5F52 -> Mientras parpadea, la buena es la de la RAM
+C 0x5F55 0xDFB9: el paso en Y
+C 0x5F5C 0xDFB4: los limites en Y
+C 0x5F66 -> WRTVRM
+C 0x5F6A 0xDFBD: su sprite en la VRAM
+C 0x5F6D -> Mientras parpadea, la buena es la de la RAM
+C 0x5F70 0xDFB9: el paso en Y
+C 0x5F77 0xDFB5: el limite de abajo
+C 0x5F7E 0xDEFE: la Y del cursor
+C 0x5F81 -> WRTVRM
+C 0x5F85 0xDEF5: 1: hay sprites que parpadean
+C 0x5F89 0xDEFE: la Y del cursor
+C 0x5F8D -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x5F91 -> sin imagen mientras se dibuja
+C 0x5F96 0xDE7D: el segundo pintado
+C 0x5F9C -> Los 32, fuera
+C 0x5FA4 -> A tinta, B fondo, C borde
+C 0x5FA7 -> Los de las dos cartas
+C 0x5FAD los patrones F8 a FB
+C 0x5FB3 -> BC bytes de
+C 0x5FC7 -> BC y DE, limites en X e Y
+C 0x5FCA -> Cambia el gancho H
+C 0x5FCE 0xD912: las letras
+C 0x5FD7 -> BC bytes de
+C 0x5FE3 -> BC bytes de
+C 0x5FEF -> BC bytes de
+C 0x5FFB -> BC bytes de
+C 0x6001 la tabla de colores
+C 0x6007 -> BC bytes de
+C 0x600D la tabla de nombres
+C 0x6013 -> BC bytes de
+C 0x6019 los patrones de los sprites
+C 0x601F -> BC bytes de
+C 0x6024 0xDBA8: los dos puntos
+C 0x6027 0xDBAB: los otros dos puntos
+C 0x6039 -> WRTVRM
+C 0x603F -> WRTVRM
+C 0x604A -> WRTVRM
+C 0x6053 0xDEFF: el sprite del blanco o del barco
+C 0x6056 0xDF01: su Y
+C 0x607A -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x608F -> A <> 0
+C 0x6095 0xE5D9: el boton estaba apretado
+C 0x60A4 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x60AF 0xE5DA: el avion elegido, en numero de sprite
+C 0x60B4 -> WRTVRM
+C 0x60B8 -> WRTVRM
+C 0x60BE -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x60C4 -> WRTVRM
+C 0x60CB -> A <> 0
+C 0x60D1 0xE5D9: el boton estaba apretado
+C 0x60E3 -> A = distancia mayor entre los sprites B y C, mas 1, si es menor que D y E
+C 0x60F8 0xE5DA: el avion elegido, en numero de sprite
+C 0x6102 el sprite 0: la Y
+C 0x610B el sprite 0: la Y
+C 0x610E el sprite 31
+C 0x6111 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x6115 -> WRTVRM
+C 0x6120 -> WRTVRM
+C 0x6127 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x612C -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x6133 0xDEFE: la Y del cursor
+C 0x6138 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x615B 0xE5DE: a que lado en Y
+C 0x6160 0xE5DF: la distancia en X
+C 0x6164 0xE5E0: la distancia en Y
+C 0x616F 0xE5DE: a que lado en Y
+C 0x6216 0xE5DB: donde esta su sprite
+C 0x621F -> WRTVRM
+C 0x6231 0xDCD8: los rumbos
+C 0x623B 0xDCD8: los rumbos
+C 0x624C 0xE5DA: el avion elegido, en numero de sprite
+C 0x6251 el sprite 31
+C 0x6254 -> WRTVRM
+C 0x6258 -> que los registros, salvo A, vuelvan como estaban
+C 0x6261 el sprite 0: la Y
+C 0x6274 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x627E 0xE5E2: y la otra
+C 0x6286 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x628B -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x6296 0xE5E1: una distancia
+C 0x62A1 0xE5E2: y la otra
+C 0x62AE los patrones de los sprites
+C 0x62B5 -> BC bytes de
+C 0x62BE -> Llena de A BC bytes desde HL
+C 0x62D9 0xDBB2: el byte alto de esa Y
+C 0x62DF el sprite 9
+C 0x62E5 0xE6C5: la X del enemigo
+C 0x62ED 0xDBB0: el byte alto de esa X
+C 0x62F4 -> WRTVRM
+C 0x62F7 0xE6C2: el enemigo
+C 0x6307 -> WRTVRM
+C 0x6314 0xDCC4: los estados de los diez aviones
+C 0x6318 0xE663: el sitio de las barras
+C 0x6339 -> De 0 a 127, a los caracteres B0 a B7
+C 0x633D -> A en HL
+C 0x6344 su combustible
+C 0x634D -> De 0 a 127, a los caracteres B0 a B7
+C 0x6351 -> A en HL
+C 0x6368 -> A en HL
+C 0x636C -> A en HL
+C 0x637D -> dibuja el mapa de las islas
+C 0x6389 -> Lleva las decenas y pinta las ocho cifras de 0xDB97
+C 0x63A1 -> quedan aviones, bombarderos y bombas?
+C 0x63A4 -> 1 y 2 en las horas
+C 0x63B0 -> Uno cada vez, solo sobre las islas
+C 0x63B3 -> el disparo del enemigo
+C 0x63B6 -> Cada 56 vueltas elige a cual de los aviones va a por el
+C 0x63B9 -> Cada 32 vueltas, 22,5 grados hacia su presa
+C 0x63C8 -> Z si F1 esta apretada
+C 0x63D6 -> sin imagen mientras se dibuja
+C 0x63DC -> Los 32, fuera
+C 0x63E0 0xE699: el avion cogido, de 1 a 10
+C 0x63E6 0xE6A2: la bomba del 10 esta cayendo
+C 0x63ED 0xE6C3: su cuenta
+C 0x63F3 la tabla de nombres
+C 0x63F9 -> BC bytes de
+C 0x63FF 0xE6A5: los ocho misiles
+C 0x6402 0xE6A6: el segundo misil
+C 0x6409 -> Los de las dos cartas
+C 0x640F los patrones F8 a FB
+C 0x6415 -> BC bytes de
+C 0x6421 -> BC bytes de
+C 0x6435 -> BC y DE, limites en X e Y
+C 0x6438 -> Cambia el gancho H
+C 0x6466 -> A en HL
+C 0x6476 -> ya se puede ver
+C 0x6479 -> Aparece cuando no queda ni una casilla de tierra o de costa sin fotografiar
+C 0x6480 -> El camion, en su sitio y con sus limites
+C 0x6483 -> La pantalla del portaaviones, entera
+C 0x6486 -> Los aviones que hay abajo, en orden de subida
+C 0x6489 -> Al reves
+C 0x648D 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x6498 0xDD3D: el del segundo avion
+C 0x64AA 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x64B2 0xDD3C: los aceleradores
+C 0x64B5 0xDD3D: el del segundo avion
+C 0x64C4 -> D y E, fila y columna del sprite B, en casillas de 8
+C 0x64E1 0xDBB3: el mapa
+C 0x6500 -> Aparece cuando no queda ni una casilla de tierra o de costa sin fotografiar
+C 0x651C -> A en HL
+C 0x6530 -> A <> 0
+C 0x6535 0xE69A: el segundo boton estaba apretado
+C 0x653A -> A <> 0
+C 0x6543 0xE699: el avion cogido, de 1 a 10
+C 0x654F -> A <> 0
+C 0x6554 0xE69A: el segundo boton estaba apretado
+C 0x655A -> A <> 0
+C 0x655F 0xE69A: el segundo boton estaba apretado
+C 0x656B -> A = distancia mayor entre los sprites B y C, mas 1, si es menor que D y E
+C 0x6582 0xE699: el avion cogido, de 1 a 10
+C 0x658B 0xDCD8: los rumbos
+C 0x658F 0xE69B: donde esta su rumbo
+C 0x6594 0xE69E: el boton estaba apretado
+C 0x6597 0xE69D: la cuenta del acelerador
+C 0x659F -> WRTVRM
+C 0x65AA -> A <> 0
+C 0x65AD -> A, los bits de la palanca
+C 0x65B8 el sprite 9
+C 0x65BC el sprite 0: la Y
+C 0x65C8 0xE699: el avion cogido, de 1 a 10
+C 0x65D2 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x65D6 -> WRTVRM
+C 0x65F1 0xE69D: la cuenta del acelerador
+C 0x65F7 0xE69D: la cuenta del acelerador
+C 0x65FD 0xDCD8: los rumbos
+C 0x6603 0xDD3C: los aceleradores
+C 0x6611 0xE69D: la cuenta del acelerador
+C 0x6617 0xE69D: la cuenta del acelerador
+C 0x661A 0xE69B: donde esta su rumbo
+C 0x661D 0xDCD8: los rumbos
+C 0x6623 0xDD3C: los aceleradores
+C 0x662D 0xE69B: donde esta su rumbo
+C 0x6634 0xE69B: donde esta su rumbo
+C 0x6648 -> A <> 0
+C 0x664D 0xE69E: el boton estaba apretado
+C 0x6653 -> A <> 0
+C 0x6658 0xE69E: el boton estaba apretado
+C 0x665E 0xE69B: donde esta su rumbo
+C 0x66A2 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x66A6 -> WRTVRM
+C 0x66AC -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x66B0 -> WRTVRM
+C 0x66B6 -> WRTVRM
+C 0x66BC -> WRTVRM
+C 0x66C7 0xE69F: las bombas del avion 9
+C 0x66CB el patron del sprite 2
+C 0x66D5 -> Una de las que caen
+C 0x66EC -> A = 0 si el sprite C esta a menos de D y E del blanco de 0xDEFF
+C 0x6703 0xDD70: los danios
+C 0x6707 0xDD79: 1: hay que repintar la barra
+C 0x670D -> WRTVRM
+C 0x6713 -> WRTVRM
+C 0x6717 -> explota sin dar en el blanco
+C 0x671A -> Lo repone, y deja los dos sprites escritos
+C 0x6720 -> que los registros, salvo A, vuelvan como estaban
+C 0x6729 el sprite 0: la Y
+C 0x6731 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x6744 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x6765 0xE69B: donde esta su rumbo
+C 0x677A el sprite 20
+C 0x677F el sprite 0: la Y
+C 0x6786 -> WRTVRM
+C 0x678C -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x6790 -> WRTVRM
+C 0x6796 -> WRTVRM
+C 0x679C -> WRTVRM
+C 0x67AB 0xE6A5: los ocho misiles
+C 0x67AE el sprite 20
+C 0x67B4 0xE6C1: cual de los ocho es
+C 0x67B9 -> ese
+C 0x67CF -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x67E3 -> WRTVRM
+C 0x67F0 -> WRTVRM
+C 0x67F4 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x6802 -> WRTVRM
+C 0x6808 -> WRTVRM
+C 0x680E -> WRTVRM
+C 0x6818 0xE6C1: cual de los ocho es
+C 0x6822 -> A = 0 si los sprites B y C estan a menos de E en Y y de D en X
+C 0x682B -> Solo se ve si se mira esa pantalla
+C 0x6830 0xE6C4: la Y del enemigo
+C 0x6837 0xE716: 1: el enemigo ha disparado
+C 0x683A -> Sprites 30 y 31
+C 0x683F 0xE6C2: el enemigo
+C 0x6847 0xE718: su disparo
+C 0x689C -> De 0 a 124, de cuatro en cuatro
+C 0x68EC 0xE716: 1: el enemigo ha disparado
+C 0x68F4 -> Sprites 30 y 31
+C 0x68FC -> el enemigo
+C 0x6905 0xE6C2: el enemigo
+C 0x690E 0xE715: la cuenta de la busqueda
+C 0x6920 0xE708: lo lejos que esta cada uno
+C 0x6928 0xE6C4: la Y del enemigo
+C 0x692E 0xE712: donde esta el enemigo
+C 0x6932 0xE6E0: donde esta cada avion
+C 0x6953 0xE714: el rumbo que quiere
+C 0x696D 0xE708: lo lejos que esta cada uno
+C 0x6971 0xE6E0: donde esta cada avion
+C 0x69B7 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x69C5 -> Los 4 bytes del sprite A, a HL
+C 0x69CF 0xE6E0: donde esta cada avion
+C 0x69E3 su X, el byte alto
+C 0x69E6 0xDBAF: la X de la esquina de las islas
+C 0x6A0E su Y, el byte bajo
+C 0x6A11 su Y, el byte alto
+C 0x6A14 0xDBB1: la Y de la esquina de las islas
+C 0x6A22 -> HL / 64
+C 0x6A39 0xE716: 1: el enemigo ha disparado
+C 0x6A41 0xE716: 1: el enemigo ha disparado
+C 0x6A4D -> Dice la grabacion A
+C 0x6A52 -> Dice la grabacion A
+C 0x6A57 -> Dice la grabacion A
+C 0x6A5D 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x6A66 el patron del sprite 0
+C 0x6A69 -> WRTVRM
+C 0x6A6C -> El sprite C revienta
+C 0x6A71 -> WRTVRM
+C 0x6A76 0xE717: la cuenta del giro
+C 0x6A7D 0xE6C2: el enemigo
+C 0x6A85 0xE714: el rumbo que quiere
+C 0x6A8B 0xE6C2: el enemigo
+C 0x6AA8 0xE6C6: el patron del enemigo
+C 0x6AB4 0xE6C2: el enemigo
+C 0x6ABA 0xE71A: la cuenta para disparar
+C 0x6ABE 0xE71A: la cuenta para disparar
+C 0x6AC4 0xE71A: la cuenta para disparar
+C 0x6ACE 0xE708: lo lejos que esta cada uno
+C 0x6ADD 0xE718: su disparo
+C 0x6AE6 0xE6C8: la Y de su disparo
+C 0x6B00 0xE718: su disparo
+C 0x6B0A 0xE6C8: la Y de su disparo
+C 0x6B2D 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x6B32 -> Sprites 30 y 31
+C 0x6B35 0xE718: su disparo
+C 0x6B3A 0xE718: su disparo
+C 0x6B45 0xE6C2: el enemigo
+C 0x6B4D 0xE718: su disparo
+C 0x6B5B -> Al reves
+C 0x6B61 -> que los registros, salvo A, vuelvan como estaban
+C 0x6B64 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x6B6C 0xE6C8: la Y de su disparo
+C 0x6B98 0xE6E0: donde esta cada avion
+C 0x6B9C -> En las islas se comparan los sprites
+C 0x6BBC 0xDCC4: los estados de los diez aviones
+C 0x6BC2 -> Solo se ve si se mira esa pantalla
+C 0x6BCB el sprite 0: la Y
+C 0x6BD1 0xE6C8: la Y de su disparo
+C 0x6BD4 -> WRTVRM
+C 0x6BD7 -> a por cual va
+C 0x6BDA 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x6BDF -> Sprites 30 y 31
+C 0x6BE3 0xE716: 1: el enemigo ha disparado
+C 0x6BE6 0xE718: su disparo
+C 0x6BEB 0xE718: su disparo
+C 0x6BF7 0xDBB3: el mapa
+C 0x6C03 0xE71B: 1: ya ha salido el blanco
+C 0x6C08 -> Dice la grabacion A
+C 0x6C0D -> Dice la grabacion A
+C 0x6C10 0xDE29: la Y del blanco
+C 0x6C19 0xDF01: su Y
+C 0x6C1C -> WRTVRM
+C 0x6C1F 0xDE28: la X del blanco
+C 0x6C23 -> WRTVRM
+C 0x6C29 -> WRTVRM
+C 0x6C2F -> WRTVRM
+C 0x6C33 0xE71B: 1: ya ha salido el blanco
+C 0x6C38 0xE75C: la cuenta del blanco
+C 0x6C42 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x6C47 -> WRTVRM
+C 0x6C4B el sprite 0: la Y
+C 0x6C53 -> A = lo que hay en HL
+C 0x6C5C -> A en HL
+C 0x6C69 -> HL, el dibujo
+C 0x6C6F -> El cuadro vacio, verde
+C 0x6C7A -> HL, un texto acabado en $
+C 0x6C83 -> HL, un texto acabado en $
+C 0x6C8C -> A unidades
+C 0x6C95 -> HL, un texto acabado en $
+C 0x6C9E -> A unidades
+C 0x6CA7 -> HL, un texto acabado en $
+C 0x6CB0 -> A unidades
+C 0x6CC1 0xDCC4: los estados de los diez aviones
+C 0x6CD1 0xDBA6: el reloj con sus dos puntos
+C 0x6CE5 0xDD70: los danios
+C 0x6D06 0xD912: las letras
+C 0x6D0B -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x6D10 -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x6D23 0xDB97: el marcador
+C 0x6D2D 0xDB97: el marcador
+C 0x6D30 -> Lleva las decenas y pinta las ocho cifras de 0xDB97
+C 0x6D34 0xE75D: el pitido de la prima
+C 0x6D37 -> Los 14 registros desde HL
+C 0x6D3A -> cuatro cuadros
+C 0x6D51 los patrones de los sprites
+C 0x6D57 -> BC bytes de
+C 0x6D5D 0xE784: lo que dura el cuadro
+C 0x6D60 -> A, un numero al azar
+C 0x6D6D 0xE76C: el segundo
+C 0x6D70 0xE76D: el tercero
+C 0x6D7D -> Un paso
+C 0x6D81 -> quiza sale otro
+C 0x6D92 0xE76B: el primer cohete
+C 0x6DA8 el sprite 0: la Y
+C 0x6DBC -> WRTVRM
+C 0x6DC3 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x6DC7 -> WRTVRM
+C 0x6DD1 -> WRTVRM
+C 0x6DE2 el sprite 0: la Y
+C 0x6DEA -> A, un numero al azar
+C 0x6DF1 -> WRTVRM
+C 0x6DFC -> WRTVRM
+C 0x6E0A -> WRTVRM
+C 0x6E13 -> WRTVRM
+C 0x6E19 0xE76F: el sonido del cohete
+C 0x6E1C -> Los 14 registros desde HL
+C 0x6E22 -> la pantalla de la presentacion, con los puntos
+C 0x6E28 -> HL, el dibujo
+C 0x6E31 -> HL, un texto acabado en $
+C 0x6E3E -> Todo el cuadro del color A
+C 0x6E43 -> Todo el cuadro del color A
+C 0x6E48 -> Todo el cuadro del color A
+C 0x6E55 -> HL, un texto acabado en $
+C 0x6E5E -> HL, un texto acabado en $
+C 0x6E6A 0xDB97: el marcador
+C 0x6E70 -> Lleva las decenas y pinta las ocho cifras de 0xDB97
+C 0x6E76 0xDB97: el marcador
+C 0x6E79 0xE7CC: la mejor marca
+C 0x6E8F 0xE7CC: la mejor marca
+C 0x6E9A -> El cuadro vacio, azul oscuro
+C 0x6E9E 0xE7E3: el parpadeo del letrero
+C 0x6EA6 0xE7BD: el hueco del nombre
+C 0x6EA9 -> HL, un texto acabado en $
+C 0x6EAF 0xE7D5: la segunda letra
+C 0x6EC3 0xE7D4: el nombre
+C 0x6EC6 -> Con el letrero NEW HIGH SCORE parpadeando
+C 0x6F06 0xD902: las letras, con el hueco delante
+C 0x6F09 -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x6F24 0xD902: las letras, con el hueco delante
+C 0x6F27 -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x6F33 0xE787: los trozos de la musica
+C 0x6F37 -> HL, la lista de trozos
+C 0x6F3E 0xE7E3: el parpadeo del letrero
+C 0x6F45 0xE79F: NEW HIGH SCORE
+C 0x6F4A 0xE7AE: el hueco del letrero
+C 0x6F52 -> HL, un texto acabado en $
+C 0x6F65 -> Un ret al que llaman dos sitios
+C 0x6F6B -> La pantalla de la presentacion, sin nada en marcha
+C 0x6F74 -> La unica que tiene el juego
+C 0x6F77 -> el rotulo FLIGHT DECK
+C 0x6F7F 0xF1A6: cuadros por paso
+C 0x6F84 0xED26: cuadros por bajada de volumen
+C 0x6F89 0xED27: cuanto baja
+C 0x6F94 0xECCC: la tabla de frases
+C 0x6F97 -> 0xC834, para el motor de la musica
+C 0x6F9A 0xE787: los trozos de la musica
+C 0x6FA8 0xED2C: FF: suena
+C 0x6FAC 0xE787: los trozos de la musica
+C 0x6FAF -> HL, la lista de trozos
+C 0x6FB6 0xE784: lo que dura el cuadro
+C 0x6FC1 0xE786: el cuadro
+C 0x6FE2 0xE786: el cuadro
+C 0x6FEB 0xE780: la cuenta de las olas
+C 0x6FEF 0xE780: la cuenta de las olas
+C 0x6FF7 0xE780: la cuenta de las olas
+C 0x6FFE -> Desde la interrupcion
+C 0x7001 -> Fuera de la interrupcion
+C 0x7004 -> Quince rizos de espuma alrededor del barco
+C 0x7012 -> La quita y repone los sprites de siempre
+C 0x7017 0xE77F: 0: primera presentacion
+C 0x7023 0xE784: lo que dura el cuadro
+C 0x7032 la tabla de nombres
+C 0x7038 los patrones de los sprites
+C 0x7053 -> El cuadro vacio, azul oscuro
+C 0x705E -> HL, un texto acabado en $
+C 0x7067 -> Lleva las decenas y pinta las ocho cifras de 0xDB97
+C 0x7072 -> HL, un texto acabado en $
+C 0x7075 la tabla de nombres
+C 0x7078 0xE784: lo que dura el cuadro
+C 0x707F 0xE784: lo que dura el cuadro
+C 0x7087 -> De DE a la VRAM en HL
+C 0x7093 -> De DE a la VRAM en HL
+C 0x709C 0xF3E0: copia del registro 1
+C 0x70A8 -> A tinta, B fondo, C borde
+C 0x70AB -> El mismo fondo de la partida
+C 0x70AE -> Los ocho dibujos de la antena de la torre, y a girar
+C 0x70B8 la tabla de nombres
+C 0x70BB -> HL, parejas
+C 0x70C1 la tabla de colores
+C 0x70C4 la tabla de nombres
+C 0x70C7 -> HL, parejas
+C 0x70D2 -> HL, un texto acabado en $
+C 0x70D7 0xE781: FF: la foto esta en la pagina 0
+C 0x70E1 0xE781: FF: la foto esta en la pagina 0
+C 0x70F0 -> Igual, y deja las interrupciones cerradas
+C 0x70FE 0xE781: FF: la foto esta en la pagina 0
+C 0x712A 0xD902: las letras, con el hueco delante
+C 0x712D -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x7142 -> Llena de A BC bytes desde HL
+C 0x714C -> La pantalla de la presentacion, sin nada en marcha
+C 0x714F 0xDB97: el marcador
+C 0x7155 -> Lleva las decenas y pinta las ocho cifras de 0xDB97
+C 0x7159 -> Todos los registros a 0 y los tres canales cerrados
+C 0x715F -> el fondo
+C 0x7163 0xE786: el cuadro
+C 0x7169 0xEC1B: 1: no hay mar
+C 0x716C 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x7182 0xE883: el color
+C 0x7188 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x718E 0xE849: el sprite del avion en la cubierta
+C 0x7192 0xE848: una de cada 16
+C 0x719B 0xE84C: su estado
+C 0x71B7 0xE848: una de cada 16
+C 0x71BD -> un respiro
+C 0x71C3 -> HH
+C 0x71C6 -> la direccion del viento
+C 0x71C9 -> Cuanto mas tarde es, mas a menudo cambia
+C 0x71EE 0xD912: las letras
+C 0x71F1 -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x7200 -> Cuatro rectas que se van abriendo
+C 0x720C -> HH
+C 0x7215 0xE85D: las que se van abriendo
+C 0x7220 -> las pinta
+C 0x7237 0xE85D: las que se van abriendo
+C 0x7249 -> De
+C 0x725A -> que los registros, salvo A, vuelvan como estaban
+C 0x7267 -> A en HL
+C 0x726D -> A en HL
+C 0x7271 -> A en HL
+C 0x7283 -> A en HL
+C 0x7287 -> A en HL
+C 0x728D -> A en HL
+C 0x72AF 0xE870: el borde izquierdo
+C 0x72B2 -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x72B9 0xD912: las letras
+C 0x72BC -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x72CD 0xE878: el borde derecho
+C 0x72D0 -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x72EA -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x72F2 -> WRTVRM
+C 0x72FC -> Vacio y en blanco
+C 0x72FF -> El rotulo y la pista en perspectiva
+C 0x7309 -> Al reves
+C 0x730F 0xE88C: a cero, y nadie lo lee
+C 0x7313 0xE86E: el morro
+C 0x7316 0xE86F: la carrera
+C 0x731B 0xE86D: la desviacion
+C 0x7321 0xE88D: la espera de la carrera
+C 0x7324 0xE9B4: la espera de la palanca
+C 0x732C 0xE88D: la espera de la carrera
+C 0x7332 0xE86F: la carrera
+C 0x7340 0xE88D: la espera de la carrera
+C 0x7343 -> Prepara la fila, el color y el numero para unas cifras que nadie pinta
+C 0x7349 -> el avion, en su sitio y con sus avisos
+C 0x734C -> Dos columnas que se pintan con el color de cada linea
+C 0x7369 0xE84B: su X
+C 0x736D -> WRTVRM
+C 0x7371 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x7375 -> WRTVRM
+C 0x737D -> el tamanio que toca
+C 0x7381 -> que los registros, salvo A, vuelvan como estaban
+C 0x7390 -> que los registros, salvo A, vuelvan como estaban
+C 0x7393 0xE9A2: el sonido de la catapulta
+C 0x7396 -> Los 14 registros desde HL
+C 0x739E 0xE98F: los pasos que quedan
+C 0x73A1 0xE990: la espera entre pasos
+C 0x73A7 0xE992: la cuenta del vuelo
+C 0x73AB -> que los registros, salvo A, vuelvan como estaban
+C 0x73AE 0xE98F: los pasos que quedan
+C 0x73B2 0xE990: la espera entre pasos
+C 0x73D0 -> HL vueltas
+C 0x73D9 0xE98F: los pasos que quedan
+C 0x73DC 0xE990: la espera entre pasos
+C 0x73E0 -> Un paso
+C 0x73E3 0xE98F: los pasos que quedan
+C 0x73FF 0xE9BB: el tono del motor
+C 0x7404 0xE9BD: la cuenta del tono
+C 0x7408 -> el silbido de la catapulta
+C 0x7421 0xE9BB: el tono del motor
+C 0x7426 0xE9BD: la cuenta del tono
+C 0x742A 0xE994: el sonido de la frenada
+C 0x742D -> Los 14 registros desde HL
+C 0x743E 0xE9BB: el tono del motor
+C 0x7445 0xE9BB: el tono del motor
+C 0x744E 0xE9BB: el tono del motor
+C 0x7455 -> HL en los tres canales, algo desafinados
+C 0x7489 0xE992: la cuenta del vuelo
+C 0x748D 0xE992: la cuenta del vuelo
+C 0x7498 0xE992: la cuenta del vuelo
+C 0x749B -> HL, el estado del avion a remolque
+C 0x74A3 -> los misiles contra el barco
+C 0x74A6 -> HL, el estado del avion a remolque
+C 0x74AB -> HH
+C 0x74B9 -> El ultimo rugido, con envolvente
+C 0x74BC -> HL, el estado del avion a remolque
+C 0x74C2 el estado del avion
+C 0x74CA el estado del avion
+C 0x74D4 su combustible
+C 0x74DE 0xE849: el sprite del avion en la cubierta
+C 0x74E2 el sprite 0: la Y
+C 0x74F0 -> Igual, para el despegue que acaba mal
+C 0x74F4 0xE849: el sprite del avion en la cubierta
+C 0x7504 0xDB94: los tres sprites de cubierta
+C 0x750A 0xDCB5: el avion a remolque
+C 0x7510 -> Al reves
+C 0x7516 -> WRTVRM
+C 0x7519 -> Un ret
+C 0x7526 0xDD6D: el rumbo del barco
+C 0x753C 0xDD65: la X del barco
+C 0x7541 su X, el byte bajo
+C 0x7544 su X, el byte alto
+C 0x7547 0xDE56: los pasos del barco
+C 0x7554 su Y, el byte bajo
+C 0x7557 su Y, el byte alto
+C 0x7566 ya avisado del borde
+C 0x756D su rumbo
+C 0x7571 0xE86F: la carrera
+C 0x7585 0xE86E: el morro
+C 0x758D 0xE9B4: la espera de la palanca
+C 0x7596 0xE9B4: la espera de la palanca
+C 0x7599 0xE86D: la desviacion
+C 0x759D 0xE86E: el morro
+C 0x75A4 -> A <> 0
+C 0x75AA -> menos desviacion
+C 0x75B1 -> Hasta 224
+C 0x75B8 -> el morro baja
+C 0x75BE -> el morro sube
+C 0x75C2 0xE86E: el morro
+C 0x75C8 0xE86D: la desviacion
+C 0x75CF 0xE86D: la desviacion
+C 0x75D5 0xE86D: la desviacion
+C 0x75D9 0xE86D: la desviacion
+C 0x75E0 0xE86D: la desviacion
+C 0x75EA 0xE86E: el morro
+C 0x75EF 0xE86E: el morro
+C 0x75F2 -> Dos columnas que se pintan con el color de cada linea
+C 0x75F9 0xE9BD: la cuenta del tono
+C 0x75FD -> el motor, mas agudo
+C 0x7602 0xE86E: el morro
+C 0x7609 0xE86E: el morro
+C 0x760C -> Dos columnas que se pintan con el color de cada linea
+C 0x760F 0xE9BD: la cuenta del tono
+C 0x7613 0xE9BD: la cuenta del tono
+C 0x7617 -> el motor, mas grave
+C 0x7629 -> WRTVRM
+C 0x763A -> WRTVRM
+C 0x763E -> WRTVRM
+C 0x7642 -> WRTVRM
+C 0x7671 0xE86E: el morro
+C 0x769F -> WRTVRM
+C 0x76A6 -> WRTVRM
+C 0x76AA 0xE86F: la carrera
+C 0x76B2 0xE88F: los ocho tamanios
+C 0x76B6 los patrones BC a BF
+C 0x76BC -> BC bytes de
+C 0x76C0 0xDCB5: el avion a remolque
+C 0x76C7 0xDCC4: los estados de los diez aviones
+C 0x76CC -> HL, el estado del avion a remolque
+C 0x76D5 el sprite 2, el primero de cubierta
+C 0x7703 0xE9B6: el color de los indicadores
+C 0x770B -> WRTVRM
+C 0x772F 0xE9B6: el color de los indicadores
+C 0x7736 0xE9B6: el color de los indicadores
+C 0x773D 0xE9B6: el color de los indicadores
+C 0x7744 0xE9B6: el color de los indicadores
+C 0x774E 0xE9B7: la espera del viento
+C 0x7754 0xDE42: el viento de frente
+C 0x776A 0xE9B7: la espera del viento
+C 0x7789 0xE86D: la desviacion
+C 0x778C -> el avion, en su sitio y con sus avisos
+C 0x7795 0xE86D: la desviacion
+C 0x7798 -> el avion, en su sitio y con sus avisos
+C 0x77A8 0xE9BB: el tono del motor
+C 0x77AF 0xE9BD: la cuenta del tono
+C 0x77D4 -> HL, el estado del avion a remolque
+C 0x77DD -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x77EA 0xE9BF: el ruido
+C 0x77F4 -> WRTVRM
+C 0x77FC -> HH
+C 0x7808 -> 32 bytes por tamanio, ocho tamanios en 0xE88F
+C 0x7816 0xE9BF: el ruido
+C 0x7819 -> mas ruido y mas prisa
+C 0x781C 0xE9B9: la espera de la caida
+C 0x7822 0xE9B9: la espera de la caida
+C 0x782F 0xE9B9: la espera de la caida
+C 0x7836 0xE9B9: la espera de la caida
+C 0x783C -> El tono sube y baja 17 pasos
+C 0x784A 0xE9BB: el tono del motor
+C 0x784D 0xE9BE: sube o baja
+C 0x7851 0xE9BD: la cuenta del tono
+C 0x785C 0xE9BE: sube o baja
+C 0x7869 0xE9BE: sube o baja
+C 0x786C 0xE9BB: el tono del motor
+C 0x786F 0xE9BD: la cuenta del tono
+C 0x7878 0xE9BB: el tono del motor
+C 0x787D 0xE9BD: la cuenta del tono
+C 0x7881 -> un canal
+C 0x7887 -> un canal
+C 0x788E -> un canal
+C 0x78A1 -> que los registros, salvo A, vuelvan como estaban
+C 0x78B0 0xDB94: los tres sprites de cubierta
+C 0x78B6 0xE9CF: su plaza
+C 0x78B9 0xE9D0: donde se apunta
+C 0x78C5 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x78C9 -> WRTVRM
+C 0x78CD -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x78D1 -> WRTVRM
+C 0x78DC -> HH
+C 0x78EF 0xE9CF: su plaza
+C 0x78F2 0xE9D0: donde se apunta
+C 0x78FA el sprite 2, el primero de cubierta
+C 0x78FE 0xE9D2: su sprite en la cubierta
+C 0x7904 0xDCC4: los estados de los diez aviones
+C 0x790A 0xDD5A: el color de cada clase
+C 0x7917 0xE9C3: el color de su clase
+C 0x791D -> el motor
+C 0x7921 0xE9C5: lo que se aparta
+C 0x7924 0xE9C4: lo recorrido
+C 0x7927 0xE9C7: lo deprisa que sube o baja
+C 0x792A 0xE9CD: las vueltas en la linea buena
+C 0x7930 0xE9C6: la altura
+C 0x7936 0xE9CB: la espera del viento
+C 0x793C 0xE9C6: la altura
+C 0x7945 0xE9C6: la altura
+C 0x794A -> WRTVRM
+C 0x794E 0xE9C4: lo recorrido
+C 0x7951 -> WRTVRM
+C 0x7957 -> El registro 6, entre 16 y 31
+C 0x7978 0xE9D6: la cuenta del avance
+C 0x797C 0xE9D6: la cuenta del avance
+C 0x7987 0xE9C4: lo recorrido
+C 0x7991 -> la direccion del viento
+C 0x7994 -> Cuanto mas tarde es, mas a menudo cambia
+C 0x799D 0xE9CB: la espera del viento
+C 0x79A3 0xDE42: el viento de frente
+C 0x79B9 0xE9CB: la espera del viento
+C 0x79D1 0xE9C5: lo que se aparta
+C 0x79D7 0xE9C5: lo que se aparta
+C 0x79DB 0xE9C5: lo que se aparta
+C 0x79E1 0xE9C5: lo que se aparta
+C 0x79E4 -> las lamparas
+C 0x79E8 0xE9C5: lo que se aparta
+C 0x79F3 0xE9D7: la cuenta de la palanca
+C 0x79F9 0xE9D7: la cuenta de la palanca
+C 0x79FC 0xE9C8: la cuenta de la caida
+C 0x7A00 0xE9C8: la cuenta de la caida
+C 0x7A0C -> un paso a la derecha
+C 0x7A15 -> un paso a la izquierda
+C 0x7A1A -> A <> 0
+C 0x7A29 -> un paso a la izquierda
+C 0x7A3C 0xE9CA: una vez si y otra no
+C 0x7A42 0xE9CE: la altura, de repuesto
+C 0x7A47 0xE9C6: la altura
+C 0x7A55 0xE9C8: la cuenta de la caida
+C 0x7A5B el patron del sprite 0
+C 0x7A5E -> A en HL
+C 0x7A69 0xE9C6: la altura
+C 0x7A6D 0xE9C6: la altura
+C 0x7A7A -> un paso a la derecha
+C 0x7A7F -> el motor, mas grave
+C 0x7A82 0xE9C7: lo deprisa que sube o baja
+C 0x7A86 0xE9C7: lo deprisa que sube o baja
+C 0x7A91 -> un paso a la izquierda
+C 0x7A96 -> el motor, mas agudo
+C 0x7A99 0xE9C7: lo deprisa que sube o baja
+C 0x7A9D 0xE9C7: lo deprisa que sube o baja
+C 0x7AAE 0xEB66: la altura de la cubierta
+C 0x7AC7 0xEB66: la altura de la cubierta
+C 0x7B11 0xE9C5: lo que se aparta
+C 0x7B21 0xE9C5: lo que se aparta
+C 0x7B38 el color del sprite 0
+C 0x7B4C -> B sprites desde el E, del color D
+C 0x7B55 0xEA80: la linea de bajada
+C 0x7B59 0xE9C6: la altura
+C 0x7B6E -> Cada vez que va por la linea buena, un punto mas en la prima
+C 0x7B88 el color del sprite 0
+C 0x7B8F -> A en HL
+C 0x7B97 0xE9CD: las vueltas en la linea buena
+C 0x7B9B 0xE9CD: las vueltas en la linea buena
+C 0x7BAB -> Un pixel a la derecha, y uno arriba de cada ocho
+C 0x7BB9 -> el motor, mas grave
+C 0x7BC0 -> DE vueltas, sin parar el reloj
+C 0x7BC4 0xE9D2: su sprite en la cubierta
+C 0x7BC8 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x7BD2 0xE9D2: su sprite en la cubierta
+C 0x7BDA -> WRTVRM
+C 0x7BE1 0xE9CF: su plaza
+C 0x7BEA el estado del avion
+C 0x7BFA lo que le queda de taller
+C 0x7C08 0xDCB5: el avion a remolque
+C 0x7C14 0xDE8C: 1: el motor suena
+C 0x7C17 -> el motor del camion, en marcha
+C 0x7C1E -> 768 vueltas
+C 0x7C24 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x7C32 -> 768 vueltas
+C 0x7C35 el sprite 0: la Y
+C 0x7C38 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x7C42 -> 768 vueltas
+C 0x7C4A -> WRTVRM
+C 0x7C52 0xE9CD: las vueltas en la linea buena
+C 0x7C5F 0xDB97: el marcador
+C 0x7C62 -> Lleva las decenas y pinta las ocho cifras de 0xDB97
+C 0x7C65 0xE75D: el pitido de la prima
+C 0x7C68 -> Los 14 registros desde HL
+C 0x7C6B -> 768 vueltas
+C 0x7C6E 0xE9CD: las vueltas en la linea buena
+C 0x7C72 0xE9CD: las vueltas en la linea buena
+C 0x7C86 -> WRTVRM
+C 0x7C90 -> WRTVRM
+C 0x7CA6 -> WRTVRM
+C 0x7CB7 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x7CBC -> WRTVRM
+C 0x7CD6 -> El sprite C revienta
+C 0x7CDE 0xDD70: los danios
+C 0x7CE1 0xDD79: 1: hay que repintar la barra
+C 0x7CE9 0xE9CF: su plaza
+C 0x7CEF -> El sprite C revienta
+C 0x7CFC -> WRTVRM
+C 0x7CFF 0xE9C1: el avion que aterriza
+C 0x7D07 0xE9D4: la pila, para volver de golpe
+C 0x7D0D -> La pantalla del portaaviones, como estaba
+C 0x7D14 -> Un pixel a la derecha, y uno arriba de cada ocho
+C 0x7D24 -> el motor, mas agudo
+C 0x7D2B -> DE vueltas, sin parar el reloj
+C 0x7D32 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x7D3A -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x7D46 -> WRTVRM
+C 0x7D4C 0xE9C1: el avion que aterriza
+C 0x7D53 0xE9D4: la pila, para volver de golpe
+C 0x7D59 0xE9C9: la cuenta del rodaje
+C 0x7D60 0xE9D2: su sprite en la cubierta
+C 0x7D64 -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x7D68 -> WRTVRM
+C 0x7D6F -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x7D73 -> WRTVRM
+C 0x7D77 -> El camion, en su sitio y con sus limites
+C 0x7D7A -> La pantalla del portaaviones, entera
+C 0x7D80 el sprite 0: la Y
+C 0x7D86 -> BC bytes de
+C 0x7D8C los patrones de los sprites
+C 0x7D92 -> BC bytes de
+C 0x7D98 -> Los ocho dibujos de la antena de la torre, y a girar
+C 0x7D9C 0xEC1B: 1: no hay mar
+C 0x7D9F 0xDECC: 1: hay una foto en el cuadro verde
+C 0x7DA2 0xDB97: el marcador
+C 0x7DA8 -> Lleva las decenas y pinta las ocho cifras de 0xDB97
+C 0x7DB5 -> WRTVRM
+C 0x7DC8 -> WRTVRM
+C 0x7DCE 0xE9C1: el avion que aterriza
+C 0x7DDF -> WRTVRM
+C 0x7DE8 0xEC1B: 1: no hay mar
+C 0x7DEB 0xDECC: 1: hay una foto en el cuadro verde
+C 0x7DF1 0xE9D8: los sprites de la cubierta
+C 0x7DF7 -> BC bytes de la VRAM
+C 0x7E02 -> Llena de A BC bytes desde HL
+C 0x7E08 los patrones de los sprites
+C 0x7E0E -> BC bytes de
+C 0x7E18 -> Llena de A BC bytes desde HL
+C 0x7E23 -> Llena de A BC bytes desde HL
+C 0x7E30 -> A en HL
+C 0x7E34 -> A en HL
+C 0x7E38 -> A en HL
+C 0x7E46 -> Llena de A BC bytes desde HL
+C 0x7E56 -> A en HL
+C 0x7E65 la tabla de colores
+C 0x7E6B -> A en HL
+C 0x7E79 0xEA78: la lampara
+C 0x7E7E -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x7E97 -> BC bytes de
+C 0x7E9F -> WRTVRM
+C 0x7EA4 -> WRTVRM
+C 0x7EAA -> WRTVRM
+C 0x7EAE 0xE9C3: el color de su clase
+C 0x7EC3 -> WRTVRM
+C 0x7ED3 -> Un punto en X = D, Y = E
+C 0x7EE3 0xEBC1: el puerto para escribir
+C 0x7EF8 0xEBC1: el puerto para escribir
+C 0x7F0B -> Prepara la VRAM para escribir desde HL
+C 0x7F13 0xEBC1: el puerto para escribir
+C 0x7F28 0xEBC1: el puerto para escribir
+C 0x7F37 0xEBC1: el puerto para escribir
+C 0x7F43 0xEBC1: el puerto para escribir
+C 0x7F50 0xEBC0: el puerto para leer
+C 0x7F5B 0xEBC1: el puerto para escribir
+C 0x7F6A 0xEBC1: el puerto para escribir
+C 0x7F74 0xEBC1: el puerto para escribir
+C 0x7F81 0xEBC0: el puerto para leer
+C 0x7F8A 0xFCAF: el modo de pantalla
+C 0x7F92 -> el borde
+C 0x7FAB 0xF3E9: tinta
+C 0x7FB2 0xF3EA: fondo
+C 0x7FB9 0xF3EB: borde
+C 0x7FC7 0xEBC1: el puerto para escribir
+C 0x7FEB -> Prepara la VRAM para leer desde HL
+C 0x7FEE 0xEBC0: el puerto para leer
+C 0x8009 -> Prepara la VRAM para escribir desde HL
+C 0x800C 0xEBC1: el puerto para escribir
+C 0x8027 -> Prepara la VRAM para escribir desde HL
+C 0x802A 0xEBC1: el puerto para escribir
+C 0x803F 0xEBC0: el puerto para leer
+C 0x8066 -> HL, el sitio del sprite A en la VRAM
+C 0x806A -> RDVRM, salvo si se pide la Y del sprite 0 mientras parpadea
+C 0x8087 -> HL, el sitio del sprite A en la VRAM
+C 0x808C -> WRTVRM
+C 0x8094 -> A en HL
+C 0x80A5 0xF3E4: el byte alto de la tabla de atributos
+C 0x8101 0xEBD6: lo que falta por desempaquetar
+C 0x8116 0xEBE3: una de cada 16
+C 0x811C 0xEBE3: una de cada 16
+C 0x8127 0xEBE2: la cadencia
+C 0x812C 0xEBE1: lo que falta para el siguiente
+C 0x813A -> Dos pixeles por vuelta, o uno
+C 0x814F 0xEBE1: lo que falta para el siguiente
+C 0x815D 0xEBE2: la cadencia
+C 0x8160 0xEBE1: lo que falta para el siguiente
+C 0x8163 0xDD6F: si esta en la zona de las islas, y por que lados
+C 0x818A 0xDD65: la X del barco
+C 0x8193 0xDD65: la X del barco
+C 0x81AC 0xDD67: la Y del barco
+C 0x81B5 0xDD67: la Y del barco
+C 0x81B8 0xDBB1: la Y de la esquina de las islas
+C 0x81D6 -> De 0 a A - 1
+C 0x81E0 -> De 0 a A - 1
+C 0x81F0 -> un numero al azar que no llegue a A
+C 0x81FA -> un numero al azar que no llegue a A
+C 0x8243 -> su punto
+C 0x8249 0xDD70: los danios
+C 0x824E 0xDD70: los danios
+C 0x8251 0xDD79: 1: hay que repintar la barra
+C 0x8254 -> Los 14 registros, a 0xDF9C
+C 0x825D 0xFC9E: JIFFY
+C 0x827A 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x8289 -> WRTVRM
+C 0x8294 -> WRTVRM
+C 0x8299 -> WRTVRM
+C 0x829F los patrones BC a BF
+C 0x82A5 -> BC bytes de
+C 0x82B3 -> HH
+C 0x82BB -> BC bytes de
+C 0x82DA -> A = 0 si los sprites B y C estan a menos de E en Y y de D en X
+C 0x82E1 -> En el despegue no
+C 0x82E9 -> HH
+C 0x82F6 el sprite 0: la Y
+C 0x82FC -> WRTVRM
+C 0x8303 0xDB94: los tres sprites de cubierta
+C 0x830F 0xDCB5: el avion a remolque
+C 0x8312 0xDECC: 1: hay una foto en el cuadro verde
+C 0x8315 -> El cuadro vacio, verde
+C 0x8318 -> El barquito del centro del cuadro verde, en 16 rumbos
+C 0x8320 -> WRTVRM
+C 0x832F -> El de la plaza B
+C 0x833B -> los registros del PSG, como estaban
+C 0x833F 0xDE8C: 1: el motor suena
+C 0x8346 0xDE8C: 1: el motor suena
+C 0x8349 -> el motor del camion, en marcha
+C 0x834D -> Todos los registros a 0 y los tres canales cerrados
+C 0x837E -> HH
+C 0x83A7 0xDCC3: uno antes de los estados
+C 0x83B2 0xDCB9: la pantalla: 0 cubierta, 1 carta, 2 islas
+C 0x83B8 el sprite 2, el primero de cubierta
+C 0x83BE -> WRTVRM
+C 0x83E6 -> Un punto en X = D, Y = E
+C 0x8413 0xDD64: 1: nadie puede aterrizar
+C 0x8418 -> el ruido
+C 0x842A 0xEC17: la cuenta de las olas
+C 0x842E 0xEC17: la cuenta de las olas
+C 0x8434 0xEC17: la cuenta de las olas
+C 0x8437 -> los rizos, un dibujo mas pequenios
+C 0x8455 0xEC18: cada cuanto
+C 0x8469 0xEC19: la ola libre
+C 0x84AD 0xEC19: la ola libre
+C 0x84CC -> El caracter A de la fuente HL, en la columna E y la fila D, de color C
+C 0x84DA 0xFC9E: JIFFY
+C 0x84DE 0xFC9E: JIFFY
+C 0x84E6 0xECCB: el azar de antes
+C 0x84ED 0xECCC: la tabla de frases
+C 0x84F0 0xED3C: la tabla de frases
+C 0xEBC4 0xEBC9: dentro del call de 0xEBC8
+C 0xEBCC 0xEBD5: 0
+C 0xECD4 0xECCF: el cerrojo
+C 0xECEA 0xECCF: el cerrojo
+C 0xECF0 -> DE, el periodo de la nota A
+C 0xECF6 -> E en el registro A, sin perder el estado de las interrupciones
+C 0xED40 -> Igual que 0xDF4B
+C 0xED5F 0xED44: el registro 7, dentro del ld a
+C 0xED67 -> Igual que 0xDF4B
+C 0xED6A 0xED31: las notas de ahora
+C 0xED6D -> tres bytes a 0
+C 0xED70 -> Y las de antes, a 0xED37
+C 0xED73 0xED29: los tres volumenes
+C 0xED8A -> B, la octava, y A, la nota
+C 0xED91 0xED0A: los periodos
+C 0xEDAE 0xF076: las fichas
+C 0xEDB8 -> Igual que 0xDF4B
+C 0xEDCE -> E
+C 0xEDDA -> E
+C 0xEDF0 0xF1AD: la cuenta del instrumento
+C 0xEDF5 0xED24: el instrumento que sigue
+C 0xEDFA 0xED25: al soltar
+C 0xEE0A -> El tono de la nota A en el canal B
+C 0xEE1A -> E en el registro A, sin perder el estado de las interrupciones
+C 0xEE1F -> E
+C 0xEE27 -> el byte siguiente, al registro siguiente
+C 0xEE36 -> E en el registro A, sin perder el estado de las interrupciones
+C 0xEE3C 0xED34: las que suenan
+C 0xEE3F 0xED36: la tercera
+C 0xEE45 0xED37: las de antes
+C 0xEE48 0xED33: uno antes
+C 0xEE4C -> Escribe B dentro de la instruccion siguiente
+C 0xEE73 -> la suelta
+C 0xEE7D -> Busca canal para la nota A
+C 0xEE8D 0xED36: la tercera
+C 0xEE90 0xED28: el volumen de las notas
+C 0xEE9A -> Escribe B dentro de la instruccion siguiente
+C 0xEEAF 0xED28: el volumen de las notas
+C 0xEEC1 0xED36: la tercera
+C 0xEECF -> La nota A en el canal B
+C 0xEED2 0xED28: el volumen de las notas
+C 0xEED6 -> Escribe B dentro de la instruccion siguiente
+C 0xEEE2 -> La nota A en el canal B
+C 0xEEE9 0xED24: el instrumento que sigue
+C 0xEEEC 0xED25: al soltar
+C 0xEEEF 0xF1AD: la cuenta del instrumento
+C 0xEF03 -> lo que manda la ficha
+C 0xEF06 0xED28: el volumen de las notas
+C 0xEF0A -> Escribe B dentro de la instruccion siguiente
+C 0xEF10 0xED33: uno antes
+C 0xEF14 -> Escribe B dentro de la instruccion siguiente
+C 0xEF1B 0xF1AD: la cuenta del instrumento
+C 0xEF25 0xED2B: el del tercer canal
+C 0xEF35 -> lo que manda la ficha
+C 0xEF3F 0xED26: cuadros por bajada de volumen
+C 0xEF42 0xED2B: el del tercer canal
+C 0xEF47 0xF1AC: la cuenta de la bajada
+C 0xEF5D -> E
+C 0xEF61 0xED33: uno antes
+C 0xEF65 -> Escribe B dentro de la instruccion siguiente
+C 0xEF7B -> Igual que 0xDF4B
+C 0xEF7E -> Las cierra, y si estaban abiertas las abre al volver del que llama
+C 0xEF87 -> el trozo que sigue
+C 0xEF8B 0xED3E: la lista de trozos
+C 0xEF9A 0xED3E: la lista de trozos
+C 0xEF9D -> Principio y final, de numero de paso a direccion
+C 0xEFA5 -> Igual que 0xDF4B
+C 0xEFAB -> Las tres notas de ahora, a 0xED31
+C 0xEFAE -> Y las de antes, a 0xED37
+C 0xEFB5 -> Igual que 0xDF4B
+C 0xEFCA -> Las cierra, y si estaban abiertas las abre al volver del que llama
+C 0xEFDB 0xFD9A: el gancho H.KEYI
+C 0xF00A 0xED2D: el paso de ahora
+C 0xF00F -> C si no ha llegado al final
+C 0xF01D -> avanza DE bytes
+C 0xF022 -> Tres notas mas alla
+C 0xF026 -> el trozo que sigue
+C 0xF02B -> Igual que 0xDF4B
+C 0xF02E 0xED2D: el paso de ahora
+C 0xF036 -> Igual que 0xDF4B
+C 0xF039 0xED37: las de antes
+C 0xF03C 0xED31: las notas de ahora
+C 0xF047 0xEDBD: el volumen general, dentro del ld a
+C 0xF04B -> Las cierra, y si estaban abiertas las abre al volver del que llama
+C 0xF04E -> ninguna nota pendiente
+C 0xF051 -> Suelta las que ya no estan y pone las nuevas
+C 0xF054 -> ninguna nota pendiente
+C 0xF05A -> La nota A en el canal B
+C 0xF05F 0xEDBD: el volumen general, dentro del ld a
+C 0xF06C 0xF1A7: pasos pendientes
+C 0xF072 -> Las tres notas de ahora, a 0xED31
+C 0xF1B0 0xF1A8: las cuentas
+C 0xF1B9 0xF1A6: cuadros por paso
+C 0xF1C5 0xF1A7: pasos pendientes
+C 0xF1DC -> 0xC834 + 3 x DE
+C 0xF1DF 0xED2D: el paso de ahora
+C 0xF1E4 -> 0xC834 + 3 x DE
+C 0xF1E7 0xED2F: el ultimo paso
+C 0xF1EF 0xED3C: la tabla de frases
+C 0x4128 fila 2, columna 2
+C 0x416B fila 6 del teclado
+C 0x419B 256 bytes
+C 0x41B9 el sprite 31
+C 0x41C4 2048 bytes
+C 0x41CF 0?
+C 0x41DB es menor que 8
+C 0x41F0 llega a 224
+C 0x4209 0?
+C 0x421C el sprite 0
+C 0x4228 el sprite 0
+C 0x4264 0?
+C 0x4269 0?
+C 0x426F 8 bytes
+C 0x4293 el caracter 0
+C 0x42A4 es menor que 32
+C 0x42B3 es menor que 8
+C 0x4351 es distinto de 96
+C 0x4387 es igual a 4
+C 0x43B3 es igual a 10
+C 0x43BA blanco sobre negro
+C 0x43CC es distinto de 1
+C 0x43D2 es distinto de 2
+C 0x4446 8 bytes
+C 0x447E 10 bytes
+C 0x4487 10 bytes
+C 0x449D 10 bytes
+C 0x44A6 6 bytes
+C 0x44AF 9 bytes
+C 0x4586 es menor que 4
+C 0x469D 2048 bytes
+C 0x46AB el sprite 0
+C 0x4710 azul sobre negro
+C 0x4719 el caracter vacio
+C 0x4746 el caracter medio avion
+C 0x474F el caracter el otro medio
+C 0x4773 el del barco o el segundo boton
+C 0x47B9 0?
+C 0x47EE 0?
+C 0x480E 0?
+C 0x4820 0?
+C 0x485B llega a 100
+C 0x49D8 0?
+C 0x4A1C es menor que 13
+C 0x4A20 llega a 116
+C 0x4A30 es menor que 4
+C 0x4A35 llega a 107
+C 0x4A5B 0?
+C 0x4A62 0?
+C 0x4A69 es igual a 1
+C 0x4B0A la voz 8: "bajo", segun donde suena
+C 0x4B0F la voz 9: "ataque", segun donde suena
+C 0x4B1D 0?
+C 0x4B2E el valor que va a la VRAM: 14
+C 0x4B39 el valor que va a la VRAM: 128
+C 0x4B3F el valor que va a la VRAM: 132
+C 0x4BA4 rojo oscuro sobre negro
+C 0x4CB0 0?
+C 0x4CC4 0?
+C 0x4CDB el valor: 0xBF
+C 0x4CEE 0?
+C 0x4CF5 0?
+C 0x4D10 0?
+C 0x4D2A 0?
+C 0x4D3B es menor que 5
+C 0x4D42 es menor que 9
+C 0x4D76 32 bytes
+C 0x4D9E es igual a 6
+C 0x4E7E el valor que va a la VRAM: 0
+C 0x4EBF 32 bytes
+C 0x4EDF el valor que va a la VRAM: 224
+C 0x4EFA el valor que va a la VRAM: 176
+C 0x4F00 el valor que va a la VRAM: 240
+C 0x4F0B 0xD2: el sprite, fuera de la pantalla
+C 0x4F5A el valor que va a la VRAM: 200
+C 0x4F6E el valor que va a la VRAM: 216
+C 0x4F74 el valor que va a la VRAM: 88
+C 0x4F8C el valor que va a la VRAM: 92
+C 0x4F94 el valor que va a la VRAM: 64
+C 0x4FAA el valor que va a la VRAM: 68
+C 0x4FB2 el valor que va a la VRAM: 72
+C 0x4FEE el del jugador
+C 0x5019 0?
+C 0x5063 el valor que va a la VRAM: 72
+C 0x5069 el valor que va a la VRAM: 76
+C 0x5076 el valor que va a la VRAM: 0
+C 0x50A4 32 bytes
+C 0x50CA el sprite 0
+C 0x5157 32 bytes
+C 0x5160 128 bytes
+C 0x51E8 rojo oscuro sobre verde oscuro
+C 0x51DE fila 19, columna 15
+C 0x51DA el caracter 0x30
+C 0x5204 0?
+C 0x52BC 0xD2: el sprite, fuera de la pantalla
+C 0x52D1 el sprite 0
+C 0x52F8 llega a 9
+C 0x5318 0?
+C 0x536A 0?
+C 0x53BF 0?
+C 0x5424 256 bytes
+C 0x5430 0?
+C 0x5458 0?
+C 0x5480 0?
+C 0x54CC D2: ese sprite no se ve
+C 0x54DC D2: ese sprite no se ve
+C 0x54E7 D2: ese sprite no se ve
+C 0x5540 es distinto de 2
+C 0x556E 0?
+C 0x5589 es distinto de 224
+C 0x55A4 0?
+C 0x562C la voz 3: "fuera", segun donde suena
+C 0x5631 la voz 4: "de", segun donde suena
+C 0x5636 la voz 10: "combustible", segun donde suena
+C 0x5652 0?
+C 0x5658 0?
+C 0x565F 0?
+C 0x56AF es menor que 5
+C 0x56C9 0?
+C 0x56DD es menor que 5
+C 0x56E1 es menor que 124
+C 0x56FB 0?
+C 0x5702 la voz 6: "avion", segun donde suena
+C 0x5707 la voz 4: "de", segun donde suena
+C 0x570C la voz 2: "radar", segun donde suena
+C 0x572C la voz 6: "avion", segun donde suena
+C 0x5731 la voz 7: "dando vueltas", segun donde suena
+C 0x577F 0?
+C 0x5798 llega a 32
+C 0x57BC llega a 32
+C 0x581A llega a 32
+C 0x5850 llega a 14
+C 0x5858 llega a 16
+C 0x5878 0?
+C 0x587E 0?
+C 0x58CC es menor que 8
+C 0x58D6 0?
+C 0x58F2 0xD2: el sprite, fuera de la pantalla
+C 0x59A0 8 bytes
+C 0x59AC 8 bytes
+C 0x59E7 0?
+C 0x5A96 0?
+C 0x5BA4 es igual a 36
+C 0x5C36 registro 0: tono de A, byte bajo
+C 0x5C47 registro 7: mezclador
+C 0x5DE2 fila 2, columna 2
+C 0x5E52 la voz 0: "objetivo", segun donde suena
+C 0x5EE0 0?
+C 0x5FB0 32 bytes
+C 0x5FD4 296 bytes
+C 0x5FE0 1560 bytes
+C 0x5FDD a la VRAM, 0x0128
+C 0x5FEC 112 bytes
+C 0x5FE9 a la VRAM, 0x0490
+C 0x5FF8 192 bytes
+C 0x5FF5 a la VRAM, 0x0740
+C 0x6004 32 bytes
+C 0x6010 768 bytes
+C 0x601C 2048 bytes
+C 0x6074 el caracter 0xD0
+C 0x608A 0?
+C 0x609C 0?
+C 0x60B2 0xD2: el sprite, fuera de la pantalla
+C 0x60D7 0?
+C 0x60F0 es distinto de 20
+C 0x611E el valor que va a la VRAM: 15
+C 0x616B 0?
+C 0x6172 0?
+C 0x61C6 0?
+C 0x62D0 D2: ese sprite no se ve
+C 0x6304 el valor que va a la VRAM: 6
+C 0x6366 el valor que va a la VRAM: 36
+C 0x6386 fila 2, columna 2
+C 0x63F6 768 bytes
+C 0x6412 32 bytes
+C 0x641E 64 bytes
+C 0x641B a la VRAM, 0x3A00: el patron de sprite 0x40
+C 0x6490 la voz 1: "cubierta de vuelo", segun donde suena
+C 0x64AD la voz 2: "radar", segun donde suena
+C 0x64E7 llega a 104
+C 0x6526 0?
+C 0x652C 0?
+C 0x652F el del barco o el segundo boton
+C 0x654A 0?
+C 0x654D el del jugador
+C 0x6565 a menos de 16 pixeles en X y de 16 en Y
+C 0x6578 es distinto de 20
+C 0x659D el valor que va a la VRAM: 1
+C 0x65A6 0?
+C 0x65C3 D2: ese sprite no se ve
+C 0x663E 0?
+C 0x6643 0?
+C 0x6646 el del jugador
+C 0x6665 es menor que 4
+C 0x6673 0?
+C 0x668C llega a 2
+C 0x670B 0xD2: el sprite, fuera de la pantalla
+C 0x67E1 0xD2: el sprite, fuera de la pantalla
+C 0x6806 el valor que va a la VRAM: 184
+C 0x680C el valor que va a la VRAM: 1
+C 0x681B es menor que 4
+C 0x68DA llega a 126
+C 0x68E3 es menor que 126
+C 0x68F2 es igual a 2
+C 0x68FA es igual a 1
+C 0x6936 D2: ese sprite no se ve
+C 0x69BA es distinto de 2
+C 0x69C1 el sprite 10
+C 0x69D8 FF: perdido, o nada
+C 0x69F0 es menor que 32
+C 0x6A1E llega a 32
+C 0x6A3C 0?
+C 0x6A47 es igual a 2
+C 0x6A4B la voz 6: "avion", segun donde suena
+C 0x6A50 la voz 8: "bajo", segun donde suena
+C 0x6A55 la voz 9: "ataque", segun donde suena
+C 0x6A60 es distinto de 2
+C 0x6AD2 es menor que 32
+C 0x6B19 es menor que 66
+C 0x6B1D llega a 192
+C 0x6B22 es menor que 25
+C 0x6B26 es menor que 151
+C 0x6B30 es igual a 2
+C 0x6B59 el sprite 30
+C 0x6B67 es igual a 2
+C 0x6BAC es distinto de 20
+C 0x6BB4 0?
+C 0x6BCF 0xD2: el sprite, fuera de la pantalla
+C 0x6BDD es igual a 2
+C 0x6BF2 0?
+C 0x6BFB es menor que 104
+C 0x6C0B la voz 0: "objetivo", segun donde suena
+C 0x6C26 el valor que va a la VRAM: 64
+C 0x6C2C el valor que va a la VRAM: 6
+C 0x6C36 0?
+C 0x6C56 es distinto de 209
+C 0x6C5A 0xD2: el sprite, fuera de la pantalla
+C 0x6C74 fila 15, columna 10
+C 0x6C7D fila 17, columna 10
+C 0x6C8F fila 18, columna 10
+C 0x6CA1 fila 19, columna 10
+C 0x6D09 blanco sobre verde oscuro
+C 0x6D2A fila 2, columna 2
+C 0x6D54 512 bytes
+C 0x6D8C es menor que 4
+C 0x6DBA 0xD2: el sprite, fuera de la pantalla
+C 0x6E2F negro sobre rojo oscuro
+C 0x6E53 blanco sobre azul
+C 0x6E50 fila 19, columna 10
+C 0x6E5B fila 20, columna 10
+C 0x6E6D fila 2, columna 2
+C 0x6EA3 fila 18, columna 10
+C 0x6EA1 blanco sobre azul
+C 0x6E9D el caracter 0
+C 0x6EDE es menor que 58
+C 0x6EE4 es menor que 65
+C 0x6EF8 es igual a 46
+C 0x6EFE es menor que 10
+C 0x6F19 es igual a 14
+C 0x6F22 el caracter 0
+C 0x6F50 negro sobre azul
+C 0x6F4D fila 15, columna 10
+C 0x6FFD 0?
+C 0x7029 fila 14, columna 9 de la pantalla
+C 0x705C negro sobre azul
+C 0x7059 fila 15, columna 12
+C 0x7064 fila 17, columna 13
+C 0x7070 blanco sobre azul
+C 0x706D fila 19, columna 10
+C 0x7090 fila 14, columna 9 de la pantalla
+C 0x70D0 blanco sobre rojo
+C 0x70CD fila 23, columna 7
+C 0x70DB llega a 64
+C 0x7101 0?
+C 0x7115 es menor que 10
+C 0x711F es distinto de 2
+C 0x713F 128 bytes
+C 0x713B desde 0x2E48 de la VRAM
+C 0x7152 fila 2, columna 2
+C 0x71E7 fila 14, columna 10
+C 0x71F8 es distinto de 36
+C 0x7265 el valor que va a la VRAM: 255
+C 0x726B el valor que va a la VRAM: 17
+C 0x7281 el valor que va a la VRAM: 17
+C 0x728B el valor que va a la VRAM: 255
+C 0x72AE el caracter 0
+C 0x72B7 el caracter vacio
+C 0x72C1 es distinto de 24
+C 0x72CC el caracter 0
+C 0x72D6 es distinto de 22
+C 0x72F0 0xD2: el sprite, fuera de la pantalla
+C 0x7307 el sprite 6
+C 0x737B es igual a 1
+C 0x7384 registro 0: tono de A, byte bajo
+C 0x73B9 registro 0: tono de A, byte bajo
+C 0x73C2 registro 2: tono de B
+C 0x73CB registro 4: tono de C
+C 0x73E6 0?
+C 0x73EB registro 8: volumen de A
+C 0x73F0 registro 10: volumen de C
+C 0x73F7 registro 7: mezclador
+C 0x73F5 el valor: 0x90
+C 0x740D registro 8: volumen de A
+C 0x740B el valor: 0x0E
+C 0x7412 registro 10: volumen de C
+C 0x7419 registro 7: mezclador
+C 0x7417 el valor: 0x90
+C 0x7438 registro 6: periodo del ruido
+C 0x745A registro 10: volumen de C
+C 0x7458 el valor: 0x10
+C 0x745F registro 8: volumen de A
+C 0x7464 registro 9: volumen de B
+C 0x746B registro 12: periodo de la envolvente, byte alto
+C 0x7469 el valor: 0xFF
+C 0x7472 registro 13: forma de la envolvente
+C 0x7470 el valor: 0x09
+C 0x7514 0xD2: el sprite, fuera de la pantalla
+C 0x75A2 el del jugador
+C 0x75D2 0?
+C 0x75DD llega a 224
+C 0x75E7 es menor que 32
+C 0x7605 0?
+C 0x7636 el valor que va a la VRAM: 143
+C 0x7659 es menor que 24
+C 0x7669 es menor que 32
+C 0x7674 es menor que 8
+C 0x768E es menor que 24
+C 0x76B9 32 bytes
+C 0x7713 el valor que va a la VRAM: 15
+C 0x771D es distinto de 7
+C 0x7786 llega a 224
+C 0x77A0 registro 7: mezclador
+C 0x77B5 registro 8: volumen de A
+C 0x77B3 el valor: 0x10
+C 0x77C3 el valor: 0xFF
+C 0x77CC el valor: 0x09
+C 0x780F registro 6: periodo del ruido
+C 0x7858 es menor que 18
+C 0x7864 es menor que 17
+C 0x78A7 0?
+C 0x793F llega a 34
+C 0x7943 el valor que va a la VRAM: 34
+C 0x79EF 0?
+C 0x7AA6 es menor que 202
+C 0x7AC3 es menor que 218
+C 0x7AD4 es menor que 2
+C 0x7B02 es menor que 12
+C 0x7B77 es menor que 4
+C 0x7B7C es menor que 6
+C 0x7BCB es menor que 160
+C 0x7BD8 el valor que va a la VRAM: 6
+C 0x7C3B es menor que 39
+C 0x7C48 el valor que va a la VRAM: 64
+C 0x7C5C fila 2, columna 2
+C 0x7C84 el valor que va a la VRAM: 72
+C 0x7C8E el valor que va a la VRAM: 88
+C 0x7C99 el valor que va a la VRAM: 64
+C 0x7CA4 el valor que va a la VRAM: 80
+C 0x7CAA es igual a 1
+C 0x7CAE es igual a 2
+C 0x7CFA 0xD2: el sprite, fuera de la pantalla
+C 0x7D35 es menor que 27
+C 0x7D3D es menor que 240
+C 0x7D44 0xD2: el sprite, fuera de la pantalla
+C 0x7D83 128 bytes
+C 0x7D8F 2048 bytes
+C 0x7DA5 fila 2, columna 2
+C 0x7DB9 el valor que va a la VRAM: 48
+C 0x7DBF el valor que va a la VRAM: 16
+C 0x7DDD 0xD2: el sprite, fuera de la pantalla
+C 0x7E00 todo a 0xD2
+C 0x7DFD 128 bytes
+C 0x7E0B 2048 bytes
+C 0x7E17 todo a 0x00
+C 0x7E14 2304 bytes
+C 0x7E21 todo a 0xF5
+C 0x7E1B desde 0x2400 de la VRAM
+C 0x7E2E el valor que va a la VRAM: 245
+C 0x7E44 todo a 0xF5
+C 0x7E41 80 bytes
+C 0x7E3E desde 0x2358 de la VRAM
+C 0x7E55 el valor que va a la VRAM: 0
+C 0x7E69 el valor que va a la VRAM: 244
+C 0x7E7D el caracter 0
+C 0x7E77 celeste sobre negro
+C 0x7E84 es distinto de 16
+C 0x7E8A es distinto de 22
+C 0x7E94 64 bytes
+C 0x7E91 a la VRAM, 0x1B04
+C 0x7E9D 0xD2: el sprite, fuera de la pantalla
+C 0x7EA3 el valor que va a la VRAM: 0
+C 0x7EA8 el valor que va a la VRAM: 68
+C 0x7EB1 es distinto de 5
+C 0x7EC1 el valor que va a la VRAM: 9
+C 0x804E es distinto de 27
+C 0x8056 0?
+C 0x8122 0?
+C 0x8148 0?
+C 0x8157 es menor que 7
+C 0x8272 es menor que 80
+C 0x827D 0?
+C 0x8287 el valor que va a la VRAM: 1
+C 0x828D el valor que va a la VRAM: 188
+C 0x82A2 32 bytes
+C 0x82B8 32 bytes
+C 0x82C5 0?
+C 0x82D7 a menos de 10 pixeles en X y de 10 en Y
+C 0x82FA 0xD2: el sprite, fuera de la pantalla
+C 0x831E 0xD2: el sprite, fuera de la pantalla
+C 0x8338 0?
+C 0x8342 0?
+C 0x8365 llega a 10
+C 0x836F es menor que 10
+C 0x83B5 0?
+C 0x83BC 0xD2: el sprite, fuera de la pantalla
+C 0x83D5 0?
+C 0x83DA 0?
+C 0x8416 0?
+C 0x841F 0?
+C 0x8424 0?
+C 0x847A llega a 9
+C 0x84A1 es distinto de 31
+C 0xEBCF 0?
+C 0xED62 registro 7: mezclador
+C 0xEE18 registro 6: periodo del ruido
+C 0xEEDE FF: perdido, o nada
+C 0xEF1E 0?
+C 0xEF3C 0?
+C 0xEF4E es igual a 16
+C 0xF069 0?
+C 0x4024 copia
+C 0x42EC copia
+C 0x433A copia
+C 0x43E7 copia
+C 0x4441 copia
+C 0x4461 copia
+C 0x4465 al azar: el registro de refresco
+C 0x4498 copia
+C 0x44EC por 8
+C 0x450E por 2
+C 0x4708 por 2
+C 0x4737 por 2
+C 0x4794 entre 32
+C 0x47CA entre 32
+C 0x4834 por 8
+C 0x4849 al azar: el registro de refresco
+C 0x48B7 entre 2
+C 0x48EF entre 2
+C 0x48FB entre 2
+C 0x4923 al azar: el registro de refresco
+C 0x492B al azar: el registro de refresco
+C 0x4988 entre 4
+C 0x49F0 entre 8
+C 0x4B22 entre 4
+C 0x4B89 copia
+C 0x4B8F copia
+C 0x4B95 copia
+C 0x4BB7 entre 8
+C 0x4BD7 entre 8
+C 0x4C0A por 4
+C 0x4C6F entre 2
+C 0x4D68 por 4
+C 0x4DA5 entre 16
+C 0x4E0C entre 4
+C 0x4E5A por 2
+C 0x4E63 por 8
+C 0x4E72 por 8
+C 0x4ECA entre 4
+C 0x5053 por 4
+C 0x5259 entre 4
+C 0x5281 entre 4
+C 0x52B1 por 4
+C 0x52C2 entre 4
+C 0x53F3 por 4
+C 0x5463 copia
+C 0x546F copia
+C 0x548C copia
+C 0x54F7 al VDP
+C 0x54FE al VDP
+C 0x5505 al VDP
+C 0x55C9 entre 2
+C 0x55DB por 2
+C 0x5668 entre 16
+C 0x575B sin signo
+C 0x5770 sin signo
+C 0x579F el par, entre 2
+C 0x57C3 el par, entre 2
+C 0x588B por 4
+C 0x58AB entre 4
+C 0x58ED por 4
+C 0x58FF del reves
+C 0x5955 entre 8
+C 0x5983 por 2
+C 0x5987 por 2
+C 0x598B por 2
+C 0x5995 por 8
+C 0x59B7 por 32
+C 0x5AE9 por 4
+C 0x5AF2 entre 8
+C 0x5AFD entre 8
+C 0x5BB9 por 4
+C 0x5BC4 por 4
+C 0x5BE7 sin signo
+C 0x5C54 por 4
+C 0x5D12 entre 4
+C 0x5D31 el reparto de ranuras
+C 0x5D37 el reparto de ranuras
+C 0x5D3C del reves
+C 0x5D46 el reparto de ranuras
+C 0x5D4A el reparto de ranuras
+C 0x5D56 el reparto de ranuras
+C 0x5D60 entre 4
+C 0x5D65 entre 4
+C 0x5D84 el reparto de ranuras
+C 0x5D8A el reparto de ranuras
+C 0x5D8F del reves
+C 0x5D9B los registros de reserva
+C 0x5D9E los registros de reserva
+C 0x5D9F el reparto de ranuras
+C 0x5DA4 el reparto de ranuras
+C 0x5DAB el reparto de ranuras
+C 0x5DAD los registros de reserva
+C 0x5E87 entre 16
+C 0x5E98 por 4
+C 0x5EB2 por 4
+C 0x602E entre 4
+C 0x605D entre 8
+C 0x6069 entre 8
+C 0x60FB por 4
+C 0x625E por 4
+C 0x6269 por 4
+C 0x627A sin signo
+C 0x62E8 entre 4
+C 0x62FC por 4
+C 0x6407 copia
+C 0x64A0 copia
+C 0x64BD copia
+C 0x64D2 por 16
+C 0x6508 el par, entre 2
+C 0x650C el par, entre 2
+C 0x6510 el par, entre 2
+C 0x6696 por 4
+C 0x6727 por 4
+C 0x674F sin signo
+C 0x676A entre 16
+C 0x6897 al azar: el registro de refresco
+C 0x68AF por 4
+C 0x695D sin signo
+C 0x6965 sin signo
+C 0x6AEC copia
+C 0x6BC6 por 4
+C 0x6CD5 por 4
+C 0x6CDA por 2
+C 0x6CEE entre 2
+C 0x6D49 un cuadro
+C 0x6D85 un cuadro
+C 0x6D86 un cuadro
+C 0x6D87 un cuadro
+C 0x6DAC por 4
+C 0x6DCD por 4
+C 0x6E06 por 4
+C 0x6E37 un cuadro
+C 0x6E95 copia
+C 0x6EB7 copia
+C 0x6F71 un cuadro
+C 0x721B copia
+C 0x7335 entre 4
+C 0x7431 al azar: el registro de refresco
+C 0x74E9 entre 4
+C 0x74FD entre 4
+C 0x7529 entre 8
+C 0x7579 entre 2
+C 0x761F entre 2
+C 0x762F entre 8
+C 0x7652 sin signo
+C 0x76E0 entre 8
+C 0x775B sin signo
+C 0x775D por 4
+C 0x7766 por 8
+C 0x7770 entre 32
+C 0x7804 por 4
+C 0x790F entre 16
+C 0x79AA sin signo
+C 0x79AC por 4
+C 0x79B5 por 8
+C 0x79BF entre 8
+C 0x7A59 por 4
+C 0x7AD1 sin signo
+C 0x7B36 por 4
+C 0x7B86 por 4
+C 0x7BE4 por 4
+C 0x7BED al azar: el registro de refresco
+C 0x7BF7 por 2
+C 0x7C50 entre 2
+C 0x7DD4 por 4
+C 0x7EE9 al VDP
+C 0x7EEE al VDP
+C 0x7EFE al VDP
+C 0x7F18 al VDP
+C 0x7F2E al VDP
+C 0x7F35 al VDP
+C 0x7F3C al VDP
+C 0x7F49 al VDP
+C 0x7F4E al VDP
+C 0x7F61 al VDP
+C 0x7F68 al VDP
+C 0x7F6F al VDP
+C 0x7F7A al VDP
+C 0x7F7F al VDP
+C 0x7F9A por 16
+C 0x7FAE por 16
+C 0x7FCC al VDP
+C 0x7FD1 al VDP
+C 0x80AB el par, entre 2
+C 0x80B7 el par, entre 2
+C 0x80C7 el par, entre 2
+C 0x80D0 por 2
+C 0x80D4 por 2
+C 0x80E8 al VDP
+C 0x80EF al VDP
+C 0x80FA al VDP
+C 0x81D9 del reves
+C 0x81F3 del reves
+C 0x82AC un cuadro
+C 0x82AD un cuadro
+C 0x82AE un cuadro
+C 0x82AF un cuadro
+C 0x82CE entre 4
+C 0x82E7 un cuadro
+C 0x82F4 por 4
+C 0x8363 sin signo
+C 0x836D sin signo
+C 0x837C un cuadro
+C 0x83B0 por 4
+C 0x8407 al azar: el registro de refresco
+C 0x843D entre 2
+C 0x8443 entre 16
+C 0x84D7 al azar: el registro de refresco
+C 0xECF5 por 2
+C 0xED4A del reves
+C 0xED53 por 2
+C 0xED5A del reves
+C 0xEDAB por 8
+C 0xEFD6 copia
+C 0xEFE1 copia
+C 0xF042 copia
+C 0x430A de 0 a 15
+C 0x43EE de 0 a 1
+C 0x43F6 de 0 a 7
+C 0x4421 de 0 a 63
+C 0x4428 de 0 a 63
+C 0x4473 de 0 a 31
+C 0x44FA fuera los 3 bits de abajo
+C 0x450C de 0 a 3
+C 0x47B3 de 0 a 3
+C 0x47E8 de 0 a 3
+C 0x4846 de 0 a 3
+C 0x486E de 0 a 63
+C 0x4872 de 0 a 63
+C 0x48AD de 0 a 63
+C 0x48B1 de 0 a 63
+C 0x491C de 0 a 3
+C 0x4926 de 0 a 3
+C 0x492D de 0 a 1
+C 0x4993 de 0 a 15
+C 0x49F6 fuera los 1 bits de abajo
+C 0x4C24 de 0 a 31
+C 0x4C40 de 0 a 31
+C 0x4C42 de 0 a 31
+C 0x4C5F de 0 a 31
+C 0x4D9C de 0 a 15
+C 0x4DA3 fuera los 4 bits de abajo
+C 0x4E10 de 0 a 3
+C 0x4E40 fuera los 2 bits de abajo
+C 0x4E44 bits 2 y 3: el sprite
+C 0x4EC8 bits 2 y 3: el sprite
+C 0x4EDB bits 2 y 3: el sprite
+C 0x4F4A bits 2 y 3: el sprite
+C 0x5051 fuera los 4 bits de abajo
+C 0x5229 bits 2 y 3: el sprite
+C 0x5257 bits 2 y 3: el sprite
+C 0x527F bits 2 y 3: el sprite
+C 0x55B6 bits 2 y 3: el sprite
+C 0x55CB fuera los 1 bits de abajo
+C 0x568D de 0 a 15
+C 0x58AF fuera los 2 bits de abajo
+C 0x595D de 0 a 7
+C 0x5961 fuera los 3 bits de abajo
+C 0x5966 de 0 a 7
+C 0x5D1A de 0 a 3
+C 0x5D34 de 0 a 63
+C 0x5D4C de 0 a 63
+C 0x5D5D de 0 a 3
+C 0x5D67 de 0 a 3
+C 0x5D6D de 0 a 3
+C 0x5D87 de 0 a 63
+C 0x5E71 fuera los 4 bits de abajo
+C 0x5E7F de 0 a 15
+C 0x5E85 fuera los 4 bits de abajo
+C 0x5EB0 de 0 a 127
+C 0x5EEE de 0 a 15
+C 0x6032 fuera los 2 bits de abajo
+C 0x62FA de 0 a 15
+C 0x6462 de 0 a 127
+C 0x67CA de 0 a 15
+C 0x686B de 0 a 3
+C 0x68BD de 0 a 127
+C 0x6901 de 0 a 127
+C 0x6951 de 0 a 127
+C 0x6A83 de 0 a 127
+C 0x6A91 de 0 a 15
+C 0x6B03 de 0 a 15
+C 0x6DB1 de 0 a 7
+C 0x6DED de 0 a 31
+C 0x6DF8 de 0 a 127
+C 0x6E11 de 0 a 15
+C 0x7199 de 0 a 15
+C 0x71BA de 0 a 15
+C 0x72A9 de 0 a 15
+C 0x72C7 de 0 a 15
+C 0x7358 de 0 a 7
+C 0x7379 de 0 a 31
+C 0x7433 de 0 a 31
+C 0x74A9 a remolque
+C 0x74C6 de 0 a 15
+C 0x74FB de 0 a 15
+C 0x752F fuera los 1 bits de abajo
+C 0x7535 de 0 a 31
+C 0x76D0 bits 2 y 3: el sprite
+C 0x771B de 0 a 7
+C 0x7732 fuera los 4 bits de abajo
+C 0x7740 de 0 a 15
+C 0x797F de 0 a 3
+C 0x798D de 0 a 7
+C 0x7A03 de 0 a 15
+C 0x7D6B de 0 a 7
+C 0x7F01 de 0 a 63
+C 0x7F31 de 0 a 63
+C 0x7F4C de 0 a 63
+C 0x7F64 de 0 a 63
+C 0x7F7D de 0 a 63
+C 0x80EB de 0 a 63
+C 0x8261 de 0 a 127
+C 0x826E de 0 a 63
+C 0x82CC bits 2 y 3: el sprite
+C 0x8409 de 0 a 63
+C 0x844F de 0 a 15
+C 0x845B de 0 a 15
+C 0x8478 de 0 a 15
+C 0x8495 de 0 a 31
+C 0xED46 fuera los 6 bits de abajo
+C 0xED5B de 0 a 63
+C 0x4220 hasta acabar
+C 0x4298 lo que se guardo
+C 0x42AD los registros, a la pila
+C 0x42D6 y de vuelta
+C 0x4368 queda algo?
+C 0x4568 lo que se guardo
+C 0x471F hasta acabar
+C 0x4759 hasta acabar
+C 0x488F sin acarreo, para restar
+C 0x48CE sin acarreo, para restar
+C 0x49B1 lo que se guardo
+C 0x4AB1 sin acarreo, para restar
+C 0x4AC0 sin acarreo, para restar
+C 0x4AC6 sin acarreo, para restar
+C 0x4AD6 sin acarreo, para restar
+C 0x4ADE sin acarreo, para restar
+C 0x4AED sin acarreo, para restar
+C 0x4AF3 sin acarreo, para restar
+C 0x4B67 hasta acabar
+C 0x4BAC hasta acabar
+C 0x4C5A 2 bytes mas alla
+C 0x4C7C 2 bytes mas atras
+C 0x4CA1 queda algo?
+C 0x4CE8 hasta acabar
+C 0x4D24 hasta acabar
+C 0x4D4E lo guarda para luego
+C 0x4D53 lo que se guardo
+C 0x4DFA 2 bytes mas alla
+C 0x4EAD hasta acabar
+C 0x4EB6 los registros, a la pila
+C 0x4EE4 2 bytes mas atras
+C 0x4F10 y de vuelta
+C 0x4F99 2 bytes mas atras
+C 0x500D queda algo?
+C 0x5074 2 bytes mas alla
+C 0x5098 hasta acabar
+C 0x50B1 hasta acabar
+C 0x50C2 queda algo?
+C 0x514C y de vuelta
+C 0x5151 hasta acabar
+C 0x517B los registros, a la pila
+C 0x51CB y de vuelta
+C 0x51D0 2 bytes mas alla
+C 0x51F6 hasta acabar
+C 0x53FE 2 bytes mas alla
+C 0x5450 queda algo?
+C 0x54EF lo guarda para luego
+C 0x5583 hasta acabar
+C 0x5595 sin acarreo, para restar
+C 0x559E los registros, a la pila
+C 0x55A8 y de vuelta
+C 0x55FE lo guarda para luego
+C 0x5791 sin acarreo, para restar
+C 0x57B5 sin acarreo, para restar
+C 0x5810 sin acarreo, para restar
+C 0x5842 sin acarreo, para restar
+C 0x5883 lo guarda para luego
+C 0x58C0 sin acarreo, para restar
+C 0x58DF lo que se guardo
+C 0x58E4 lo que se guardo
+C 0x596F hasta acabar
+C 0x5978 lo guarda para luego
+C 0x59DD lo que se guardo
+C 0x5AD0 lo que se guardo
+C 0x5B5D lo guarda para luego
+C 0x5B90 hasta acabar
+C 0x5C94 sin acarreo, para restar
+C 0x5CC9 los registros, a la pila
+C 0x5CE0 y de vuelta
+C 0x5CE6 los registros, a la pila
+C 0x5CF2 y de vuelta
+C 0x5CF8 los registros, a la pila
+C 0x5D04 y de vuelta
+C 0x5EDB lo guarda para luego
+C 0x5F1A lo que se guardo
+C 0x6081 lo que se guardo
+C 0x6084 hasta acabar
+C 0x621D 2 bytes mas alla
+C 0x623E sin acarreo, para restar
+C 0x62C4 hasta acabar
+C 0x6356 2 bytes mas alla
+C 0x635A hasta acabar
+C 0x6503 lo que se guardo
+C 0x6600 sin acarreo, para restar
+C 0x6620 sin acarreo, para restar
+C 0x6661 sin acarreo, para restar
+C 0x66DA 4 bytes mas alla
+C 0x66DF hasta acabar
+C 0x66F6 2 bytes mas atras
+C 0x67BD 4 bytes mas alla
+C 0x67C2 hasta acabar
+C 0x67C5 los registros, a la pila
+C 0x67E6 y de vuelta
+C 0x6850 2 bytes mas atras
+C 0x6854 y de vuelta
+C 0x6942 3 bytes mas alla
+C 0x694A queda algo?
+C 0x6985 4 bytes mas alla
+C 0x69C8 hasta acabar
+C 0x69EA sin acarreo, para restar
+C 0x6A02 hasta acabar
+C 0x6A18 sin acarreo, para restar
+C 0x6AD7 hasta acabar
+C 0x6B5E hasta acabar
+C 0x6BA2 4 bytes mas alla
+C 0x6C60 hasta acabar
+C 0x6CBC lo guarda para luego
+C 0x6CCD lo que se guardo
+C 0x6CF5 los registros, a la pila
+C 0x6D3D lo que se guardo
+C 0x6D41 y de vuelta
+C 0x6D77 lo guarda para luego
+C 0x6D88 lo que se guardo
+C 0x6DCA 2 bytes mas alla
+C 0x6DE0 lo guarda para luego
+C 0x6E16 lo que se guardo
+C 0x6F2D los registros, a la pila
+C 0x6F5D y de vuelta
+C 0x6FB9 queda algo?
+C 0x707D lo guarda para luego
+C 0x717A los registros, a la pila
+C 0x7185 3 bytes mas atras
+C 0x71D0 hasta acabar
+C 0x7207 los registros, a la pila
+C 0x720F lo que se guardo
+C 0x721D lo que se guardo
+C 0x7234 hasta acabar
+C 0x7295 hasta acabar
+C 0x72F6 hasta acabar
+C 0x732F queda algo?
+C 0x738D hasta acabar
+C 0x744C lo guarda para luego
+C 0x747B queda algo?
+C 0x747F lo que se guardo
+C 0x7482 los registros, a la pila
+C 0x7493 sin acarreo, para restar
+C 0x74AF queda algo?
+C 0x74B3 y de vuelta
+C 0x74E5 sin acarreo, para restar
+C 0x7590 queda algo?
+C 0x7725 sin acarreo, para restar
+C 0x7747 hasta acabar
+C 0x7751 queda algo?
+C 0x77D2 lo que se guardo
+C 0x77E0 lo guarda para luego
+C 0x77ED lo que se guardo
+C 0x77F7 los registros, a la pila
+C 0x7826 y de vuelta
+C 0x7846 los registros, a la pila
+C 0x7874 los registros, a la pila
+C 0x7885 2 bytes mas atras
+C 0x7891 y de vuelta
+C 0x78E0 queda algo?
+C 0x7907 sin acarreo, para restar
+C 0x79A0 queda algo?
+C 0x7ADF C: si
+C 0x7B08 C: si
+C 0x7B93 hasta acabar
+C 0x7BB7 lo guarda para luego
+C 0x7BBC lo que se guardo
+C 0x7BD5 3 bytes mas alla
+C 0x7C03 sin acarreo, para restar
+C 0x7C97 2 bytes mas alla
+C 0x7CA2 2 bytes mas alla
+C 0x7D1F sin acarreo, para restar
+C 0x7D22 lo guarda para luego
+C 0x7D27 lo que se guardo
+C 0x7D57 C: si
+C 0x7DD1 sin acarreo, para restar
+C 0x7DDA sin acarreo, para restar
+C 0x7E50 queda algo?
+C 0x7E5D sin acarreo, para restar
+C 0x7EE1 lo guarda para luego
+C 0x7EF0 lo que se guardo
+C 0x7EF6 lo guarda para luego
+C 0x7F07 lo que se guardo
+C 0x7F1C queda algo?
+C 0x7F20 y de vuelta
+C 0x7F26 lo guarda para luego
+C 0x7F59 lo guarda para luego
+C 0x7FC3 lo guarda para luego
+C 0x7FDC y de vuelta
+C 0x7FE5 los registros, a la pila
+C 0x7FF2 lo que se guardo
+C 0x7FF7 queda algo?
+C 0x7FFB y de vuelta
+C 0x8002 los registros, a la pila
+C 0x8010 lo que se guardo
+C 0x8015 queda algo?
+C 0x8019 y de vuelta
+C 0x8020 los registros, a la pila
+C 0x802E lo que se guardo
+C 0x8033 queda algo?
+C 0x8037 y de vuelta
+C 0x8061 los registros, a la pila
+C 0x807B y de vuelta
+C 0x8082 los registros, a la pila
+C 0x809C y de vuelta
+C 0x80BC lo que se guardo
+C 0x80BF lo guarda para luego
+C 0x80D9 lo que se guardo
+C 0x8105 queda algo?
+C 0x8138 lo guarda para luego
+C 0x813D lo que se guardo
+C 0x813F 3 bytes mas alla
+C 0x8142 hasta acabar
+C 0x8182 los registros, a la pila
+C 0x819A sin acarreo, para restar
+C 0x81A0 sin acarreo, para restar
+C 0x81BC sin acarreo, para restar
+C 0x81C2 sin acarreo, para restar
+C 0x81CD y de vuelta
+C 0x8203 2 bytes mas atras
+C 0x820C 2 bytes mas atras
+C 0x82B0 los registros, a la pila
+C 0x82B6 lo que se guardo
+C 0x8323 y de vuelta
+C 0x8351 lo guarda para luego
+C 0x8373 lo que se guardo
+C 0x8386 lo guarda para luego
+C 0x838C lo guarda para luego
+C 0x839A lo que se guardo
+C 0x83C9 lo que se guardo
+C 0x83EB lo guarda para luego
+C 0x83F5 sin acarreo, para restar
+C 0x83F8 lo que se guardo
+C 0x846F 3 bytes mas alla
+C 0x8472 hasta acabar
+C 0x84D0 3 bytes mas alla
+C 0x84D3 hasta acabar
+C 0xED87 los registros, a la pila
+C 0xEDA0 y de vuelta
+C 0xEDA4 lo guarda para luego
+C 0xEDB2 lo que se guardo
+C 0xEE80 hasta acabar
+C 0xEF74 hasta acabar
+C 0xF029 C: si
+C 0xF178 los registros, a la pila
+C 0xF1D0 hasta acabar
+D 0x4099 0x40FA pregunta_inicial El texto del principio, para CHPUT, acabado en 0
+D 0x4539 0x453E gancho_reloj Lo que se copia a H.KEYI: jp 4B45 y dos ret
+F 0x4539 1,w1,2
+D 0x458E 0x45AD letrero_aviones ALL PLANES LOST GAME OVER, acabado en $. El [ es un espacio
+D 0x45AD 0x45CC letrero_bombas ALL BOMBS LOST GAME OVER
+D 0x45CC 0x45EB letrero_bombarderos ALL BOMBERS LOST GAME OVER
+D 0x45EB 0x460A letrero_barco SHIP DESTROYED GAME OVER
+D 0x460A 0x4628 letrero_hora DEADLINE REACHED GAME OVER
+D 0x5478 0x547D gancho_parpadeo Lo que se copia a H.KEYI: jp 54AE y dos ret
+F 0x5478 1,w1,2
+D 0x71D3 0x71E2 letrero_vista ENHANCED VIEW
+D 0xEF77 0xEF7B gancho_musica Lo que se copia a H.KEYI: jp ECCE y un ret; el quinto byte que se copia es ya el CD de 0xEF7B
+F 0xEF77 1,w1,1
+D 0x0000 0x0038 relleno_vectores Todo C9: si algo salta ahi con el cartucho en la pagina 0, vuelve
+D 0x0038 0x003B vector_rst38 jp 4010: la interrupcion mientras se lee la pagina 0. En el otro volcado japones, tres C9
+F 0x0038 1,w1
+D 0x003B 0x0080 relleno_vectores_2 Todo C9
+D 0x0080 0x013A firma Rotulo de la version japonesa: autor, version 1.01 y fecha, 5 de noviembre de 1986. No lo lee nadie
+D 0x013A 0x0400 relleno_c9 Todo C9
+D 0x0400 0x0800 cuadro_nueva_york_dibujo Nueva York, 128 x 64: 8 filas de 16 caracteres (0x702F, 0x6C66 y 0x6E25)
+D 0x0800 0x0C00 cuadro_nueva_york_color Sus colores, linea a linea
+D 0x0C00 0x1000 cuadro_flight_deck El rotulo FLIGHT DECK de la presentacion, solo dibujo (0x7026)
+D 0x1000 0x1800 mapas Ocho mapas de 16 x 16 casillas. 68 es agua, de 28 a 67 tierra, por debajo de 28 costa y por encima de 68 mas agua
+D 0x1800 0x1D21 voz_9 Grabacion 9
+D 0x1D21 0x2282 voz_0 Grabacion 0
+D 0x2282 0x25D9 voz_2 Grabacion 2
+D 0x25D9 0x2BB2 voz_7 Grabacion 7
+D 0x2BB2 0x321D voz_1 Grabacion 1
+D 0x321D 0x37AB voz_5 Grabacion 5
+D 0x37AB 0x3800 relleno_voces Sobras hasta 0x3800
+D 0x3800 0x3C00 cuadro_caza_dibujo La foto del caza (0x4D35 y 0x7038)
+D 0x3C00 0x4000 cuadro_caza_color Sus colores
+D 0x4000 0x4010 cabecera "AB", INIT en 0x4013 y lo demas a 0
+F 0x4000 2,w7
+D 0x5912 0x591A muerta_vuelta El final de 0x5903: la direccion 0x5912 la mete el mismo en la pila
+D 0x84F4 0x8500 relleno_1 Doce ceros
+D 0x8500 0x8698 voz_4 Grabacion 4
+D 0x8698 0x8BB1 voz_6 Grabacion 6
+D 0x8BB1 0x908F voz_10 Grabacion 10
+D 0x908F 0x948F voz_8 Grabacion 8
+D 0x948F 0x977F voz_3 Grabacion 3
+D 0x977F 0x9800 relleno_2 129 ceros
+D 0x9800 0x9BC9 fondo_color Los colores del fondo, 6.144 bytes empaquetados en parejas (veces, byte) (0x4688)
+F 0x9800 16
+D 0x9BC9 0xA834 fondo_dibujo Los dibujos del fondo, igual (0x467C)
+D 0xA834 0xAE34 sprites_1 Sprites de 16 x 16, patrones 00 a BC: 16 rumbos del avion, 8 del camion, 8 siluetas del barco dos veces, 6 rayas del despegue, 2 marcas, los ocho dibujos de la explosion del misil
+F 0xA834 16
+D 0xAE34 0xAF34 sprites_explosion La explosion del misil que da en el barco, ocho dibujos (0x829C)
+D 0xAF34 0xB034 sprites_circulos Patrones E0 a FF: ocho circulos, la bomba que cae (0x541E los repone)
+D 0xB034 0xB334 pantalla_cartas La tabla de nombres de la carta y de las islas (0x600A)
+F 0xB034 32
+D 0xB334 0xB634 pantalla_sin_uso Otra tabla de nombres: la carga 0x63F0 con la direccion equivocada (0xBA00) y no la usa nadie
+F 0xB334 32
+D 0xB634 0xB734 sprites_antena Los ocho dibujos de la antena del radar (0x4195)
+D 0xB734 0xB834 sprites_estallido Los ocho dibujos de la explosion de los aviones (0x53E6)
+D 0xB834 0xBC34 cuadro_explorador_dibujo La foto del explorador (0x4D3F y 0x7041)
+D 0xBC34 0xC034 cuadro_explorador_color Sus colores
+D 0xC034 0xC434 cuadro_bombardero_dibujo La foto del bombardero (0x4D46 y 0x704A)
+D 0xC434 0xC834 cuadro_bombardero_color Sus colores
+D 0xC834 0xD25B musica Los pasos de la musica: tres bytes, uno por canal (0x6F91)
+F 0xC834 3
+D 0xD25B 0xD880 sprites_vista Sprites del aterrizaje y de los fuegos artificiales: 16 de cohetes, 9 aviones de lado, 2 lamparas, 8 del chapuzon, 8 de los restos y 3 de la popa (0x6D4E y 0x7E05)
+D 0xD880 0xD882 mandos 0xD880, la ranura del cartucho; 0xD881, teclado (0) o mando (1)
+D 0xD882 0xD902 sprites_cubierta Los 32 sprites del principio de la partida (0x46A3)
+F 0xD882 4
+D 0xD902 0xD90A letra_hueco El caracter vacio y los dos puntos, delante de la fuente
+D 0xD90A 0xD912 letra_10 El numero 10 en una sola letra (0x43C4)
+D 0xD912 0xDA92 letras 36 cifras y letras, el espacio, 8 trozos de nube, sol, lluvia y rayo, el avion en dos letras y los dos puntos
+F 0xD912 8
+D 0xDA92 0xDAB2 carta_pequenia Hueco para las islas en 16 x 16 puntos (0x5154)
+D 0xDAB2 0xDABA letra_guion Un caracter suelto, 7E 00 00 7E
+D 0xDABA 0xDB3A sprites_ascensor El avion pequenio, en cuatro tamanios (0x5084)
+F 0xDABA 16
+D 0xDB3A 0xDB3D centros_de_aguja La X del centro de cada una: 20, 52 y 220
+D 0xDB3D 0xDB4E cuarto_de_circulo 9 x coseno, de 0 a 90 grados en 16 pasos
+D 0xDB4E 0xDB6C tiempo_por_hora Tres dibujos por hora, de las 0 a las 9 (0x5126)
+F 0xDB4E 3
+D 0xDB6C 0xDB94 pasos_viejos 24 veces 10 y una vuelta de 16 pasos (4, 3, 2, 1, 0, -1...). No la lee nada de lo ejecutado
+D 0xDB94 0xDB97 plazas Que avion lleva cada uno de los tres sprites de cubierta
+D 0xDB97 0xDBA0 marcador Ocho cifras del marcador, y una de sobra
+D 0xDBA0 0xDBA6 reloj HH MM SS, una cifra por byte
+D 0xDBA6 0xDBAE reloj_pintado Lo mismo con los dos puntos
+D 0xDBAE 0xDBB3 mapa_y_esquina El mapa en uso y la esquina de las islas en el mar
+D 0xDBB3 0xDCB5 mapa_en_uso Las 256 casillas; bit 7, fotografiada
+D 0xDCB5 0xDCB9 a_remolque 0xDCB5, el avion a remolque; los tres siguientes, los aparcados en 3, 2 y 1
+D 0xDCB9 0xDCBA que_pantalla 0, cubierta; 1, carta; 2, islas
+D 0xDCBA 0xDD32 columnas_de_avion Doce tablas de diez bytes, una por avion
+F 0xDCBA 10
+D 0xDD32 0xDD3C cola Los aviones que esperan abajo, por orden
+D 0xDD3C 0xDD46 aceleradores De -2 a 3
+D 0xDD46 0xDD5A estado_inicial Los diez estados del principio (bit 7: en el taller) y lo que tarda cada uno
+F 0xDD46 10
+D 0xDD5A 0xDD64 color_de_clase 5, caza; 13, explorador; 12, bombardero
+D 0xDD64 0xDD70 barco Sitio, paso, rumbo, velocidad y si esta en la zona de las islas
+D 0xDD70 0xDD7A danio Los puntos de danio y el dibujo de la barra
+D 0xDD7A 0xDD8A antena El sprite de la antena
+D 0xDD8A 0xDE0A sprites_guardados Los sprites de la cubierta mientras se mira otra pantalla
+D 0xDE0A 0xDE0B trampa_puesta FF: el enemigo no derriba (0x4397)
+D 0xDE0B 0xDE11 reloj_parado La hora mientras dura la pausa
+D 0xDE11 0xDE1F letrero_pausa PAUSED y su hueco
+D 0xDE1F 0xDE28 sitios_de_pausa Color, columna y fila en cada pantalla
+F 0xDE1F 3
+D 0xDE28 0xDE2A blanco X e Y del blanco en las islas
+D 0xDE2A 0xDE3A salidas Las cuatro esquinas de las que puede salir el barco: X, y luego Y
+F 0xDE2A w4
+D 0xDE3A 0xDE45 viento_y_cuentas
+D 0xDE45 0xDE51 agujas Las tres rectas pintadas ahora: dos puntas cada una
+F 0xDE45 4
+D 0xDE51 0xDE56 cuenta_y_voces La cuenta del barco, y las cuatro voces del borde del mar (0x4A49)
+D 0xDE56 0xDE76 pasos_del_barco 16 pasos, en palabras; la Y empieza 8 mas alla
+F 0xDE56 w4
+D 0xDE76 0xDE7D topes_del_reloj La cuenta, y 10 10 6 10 6 10
+D 0xDE7D 0xDE7E segundo_pintado
+D 0xDE7E 0xDE8C sonido_motor 14 registros del PSG (0x4CB7)
+D 0xDE8C 0xDE8D motor_en_marcha
+D 0xDE8D 0xDEC7 orillas Por donde puede ir el camion: ocho limites izquierdos y ocho derechos por filas, 21 de arriba y 21 de abajo por columnas
+F 0xDE8D 8,8,21
+D 0xDEC7 0xDECF ascensor_y_faena
+D 0xDECF 0xDED5 plazas_de_cubierta Columna y fila de las tres: (12, 7), (15, 7) y (18, 7)
+F 0xDECF 2
+D 0xDED5 0xDEDF hora_del_tiempo_y_colores La hora pintada y los colores de los dibujos del tiempo
+D 0xDEDF 0xDEE7 explosion_en_marcha
+D 0xDEE7 0xDEF6 sonido_explosion 14 registros del PSG (0x543A), y si hay parpadeo
+D 0xDEFB 0xDF02 parpadeo Los dos sprites que parpadean: direccion y Y
+D 0xDF02 0xDF12 sitio_del_remolque Para los ocho rumbos, cuanto se separa el avion del camion: dY, dX
+F 0xDF02 2
+D 0xDF12 0xDF1E vuelo_variables
+D 0xDF1E 0xDF3E pasos_de_avion 16 pasos en X y, 16 mas alla, su signo; la Y empieza en el 12
+F 0xDF1E 16
+D 0xDF3E 0xDF41 fuente_y_mando
+D 0xDF41 0xDF4B bits_de_palanca De GTSTCK a bits (0x5A27)
+D 0xDF62 0xDF6F recta_variables
+D 0xDF6F 0xDF9B tabla_de_voces Principio y final de las once grabaciones (0x5C4D)
+F 0xDF6F w2
+D 0xDF9B 0xDFC0 psg_guardado_y_cursor
+D 0xDFC0 0xDFE0 colores_carta 32 colores de SCREEN 1 (0x5FFE)
+D 0xDFE0 0xDFF8 caracteres_carta_1 Dos puntos, cuadro lleno y vacio
+F 0xDFE0 8
+D 0xDFF8 0xE068 caracteres_costa Caracteres 28 a 35: las 14 formas de la costa. Tambien van a los 92 a 9F, con otro color
+F 0xDFF8 8
+D 0xE068 0xE338 caracteres_tierra Caracteres 36 a 8F: las casillas del mapa. Los 24 primeros van tambien a los E8 a FF
+F 0xE068 8
+D 0xE338 0xE438 caracteres_mar Caracteres 90 a AF: 90 el agua y 91 la tierra sin fotografiar
+F 0xE338 8
+D 0xE438 0xE478 caracteres_barra Caracteres B0 a B7: las barras de combustible
+F 0xE438 8
+D 0xE478 0xE538 caracteres_cartas Caracteres B8 a CF
+F 0xE478 8
+D 0xE538 0xE5B9 carta_grande Hueco para las islas en 32 x 32 puntos (0x5154): los caracteres D0 a DF
+D 0xE5B9 0xE5D9 sprite_mira La mira del cursor en la carta
+F 0xE5B9 16
+D 0xE5D9 0xE5E3 rumbo_variables
+D 0xE5E3 0xE663 flechas_8x8 16 rumbos de 8 x 8 (0x62AB)
+F 0xE5E3 8
+D 0xE663 0xE677 sitio_del_combustible Donde va la barra de cada avion en la pantalla
+F 0xE663 w5
+D 0xE677 0xE678 cuenta_combustible
+D 0xE678 0xE698 sprite_punto El cursor de las islas
+F 0xE678 16
+D 0xE698 0xE6AD islas_variables Avion cogido, bombas y los ocho misiles
+D 0xE6AD 0xE6C1 pasos_de_misil 16 pasos en Y; la X, cuatro mas alla
+D 0xE6C1 0xE6CC enemigo_variables
+D 0xE6CC 0xE6E0 pasos_del_enemigo Los mismos
+D 0xE6E0 0xE71C enemigo_presas
+D 0xE71C 0xE75C sprite_blanco Las dos caras del blanco (0x6418)
+F 0xE71C 16
+D 0xE75C 0xE75D cuenta_blanco
+D 0xE75D 0xE76B sonido_prima 14 registros (0x6D34 y 0x7C65)
+D 0xE76B 0xE76F cohetes
+D 0xE76F 0xE77D sonido_cohete 14 registros (0x6E19)
+D 0xE77D 0xE787 presentacion_variables
+D 0xE787 0xE79F lista_musica Cinco trozos, principio y final en pasos: 1-360, 2-180, 100-6A8, 348-6A8 y 348-4C8 (en hexadecimal), y 0000
+F 0xE787 w2
+D 0xE79F 0xE7AE letrero_marca NEW HIGH SCORE
+D 0xE7AE 0xE7BD letrero_marca_vacio
+D 0xE7BD 0xE7CC letrero_puntos Catorce huecos para el nombre
+D 0xE7CC 0xE7D4 mejor_marca Ocho cifras, a cero al encender
+D 0xE7D4 0xE7E4 nombre_de_la_marca RODNEY, el que viene de fabrica
+D 0xE7E4 0xE7EE letrero_bonus BONUS
+D 0xE7EE 0xE7FB letrero_planes PLANES..200X
+D 0xE7FB 0xE808 letrero_hours HOURS...100X
+D 0xE808 0xE815 letrero_damage DAMAGE...20X
+D 0xE815 0xE824 letrero_new_york NEW YORK  LOST
+D 0xE824 0xE833 letrero_mission MISSION FAILED
+D 0xE833 0xE848 letrero_firma BY D.ARON AND B.KOKX. En el volcado de Zemina, [[[[[[ZEMINA[[[[[[[[
+D 0xE848 0xE84D despegue_variables
+D 0xE84D 0xE86D pista_en_perspectiva Las cuatro rectas del despegue, y hueco para ir abriendolas
+F 0xE84D 4
+D 0xE86D 0xE870 desvio_morro_carrera
+D 0xE870 0xE880 bordes_del_cuadro Las dos rayas de los lados
+F 0xE870 8
+D 0xE880 0xE88C sprites_despegue El avion visto por detras y sus dos avisos
+F 0xE880 4
+D 0xE88C 0xE88F despegue_cuentas
+D 0xE88F 0xE98F avion_por_detras Ocho tamanios de 32 bytes, del mas grande al mas pequenio
+F 0xE88F 16
+D 0xE98F 0xE994 tono_variables
+D 0xE994 0xE9A2 sonido_frenada 14 registros (0x742A)
+D 0xE9A2 0xE9B0 sonido_catapulta_datos 14 registros (0x7393)
+D 0xE9B0 0xE9D8 aterrizaje_variables
+D 0xE9D8 0xEA58 sprites_de_cubierta_guardados
+D 0xEA58 0xEA78 puntos_de_luz Direcciones de la VRAM de los destellos del cielo y del mar
+F 0xEA58 w4
+D 0xEA78 0xEA80 lampara Un caracter redondo
+D 0xEA80 0xEB80 linea_de_bajada La altura buena para cada uno de los 256 puntos del recorrido
+D 0xEB80 0xEBC0 sprites_de_luces 13 lamparas y los tres trozos de la popa
+F 0xEB80 4
+D 0xEBC0 0xEBC2 puertos_vdp
+D 0xEBD5 0xEBE4 misiles_variables
+D 0xEBE4 0xEBEA sitio_de_las_plazas Y y X de las tres, para las explosiones
+F 0xEBE4 2
+D 0xEBEA 0xEC1C olas_variables
+D 0xEC1C 0xEC64 dibujos_de_ola Nueve dibujos, del vacio al mas grande
+F 0xEC1C 8
+D 0xEC64 0xECCB columnas_de_mar Nueve listas, una por fila: las columnas donde hay mar. 1F acaba cada una
+D 0xECCB 0xECCE azar_y_frases
+D 0xED0A 0xED24 periodos Los periodos de la octava mas grave (y un DO de la siguiente)
+F 0xED0A w6
+D 0xED24 0xED40 musica_variables
+D 0xF076 0xF176 instrumentos 32 fichas de 8 bytes: la nota que sigue, lo que pasa al acabar, la nota, tono y ruido, y la envolvente
+F 0xF076 8
+D 0xF1A6 0xF1B0 cuentas_musica Cuadros por paso y las seis cuentas
+D 0xF203 0x10000 relleno_final Todo 00
+D 0xDEF7 0xDEFB gancho_guardado El resto del gancho H.KEYI que habia (0x545A)

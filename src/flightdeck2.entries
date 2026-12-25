@@ -1,0 +1,23 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+0x4013   # INIT (0x4002)
+0x4010   # RST 38h de la pagina 0 del cartucho (0x0038: jp 4010)
+0x4b45   # gancho de H.TIMI 'jp 4B45' (0x4539), que 0x4439 copia a 0xFD9A
+0x54ae   # gancho de H.TIMI 'jp 54AE' (0x5478), que 0x5464 copia a 0xFD9A
+0xecce   # gancho de H.TIMI 'jp ECCE' (0xEF77), que 0xEFD8 copia a 0xFD9A
+0xf19d   # vuelta que 0xF180 mete en la pila: recupera los registros de 0xF176
+0xf201   # vuelta que 0xF1F8 mete en la pila: ei y ret
+# Rutinas a las que no llega nadie: ni un call, ni un salto, ni su direccion en ningun sitio (tools/huerfanas.py)
+0x51da   # detras del ret de 0x51D9: pondria un dibujo de 2 x 2 caracteres
+0x5903   # llama a la rutina que diga IX guardando los registros
+0x5ba0   # texto acabado en $ con las letras de 0xD912
+0x5bef   # rellena la pantalla con el byte de A
+0x5d49   # el final de 0x5D59 suelto
+0x7ede   # call EBC2 suelto delante de 0x7EE1
+0x7ef3   # call EBC2 suelto delante de 0x7EF6
+0x7f59   # copia sin di/ei de 0x7F26
+0x7f73   # copia sin di/ei de 0x7F42
+0x7fe1   # jp 013E (RDVDP de la BIOS) suelto
+0x80a1   # dos ret sueltos
+0x80a2   # el segundo
+0x80a3   # de direccion de patron de sprite a numero
+0xebc2   # solo la llaman 0x7EDE y 0x7EF3
